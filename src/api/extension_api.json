@@ -245593,6 +245593,46 @@
 						{
 							"name": "SUPPORTS_HDR_OUTPUT",
 							"value": 13
+						},
+						{
+							"name": "SUPPORTS_BUFFER_FLOAT32_ATOMICS",
+							"value": 14
+						},
+						{
+							"name": "SUPPORTS_BUFFER_FLOAT32_ATOMIC_ADD",
+							"value": 15
+						},
+						{
+							"name": "SUPPORTS_SHARED_FLOAT32_ATOMICS",
+							"value": 16
+						},
+						{
+							"name": "SUPPORTS_SHARED_FLOAT32_ATOMIC_ADD",
+							"value": 17
+						},
+						{
+							"name": "SUPPORTS_IMAGE_FLOAT32_ATOMICS",
+							"value": 18
+						},
+						{
+							"name": "SUPPORTS_IMAGE_FLOAT32_ATOMIC_ADD",
+							"value": 19
+						},
+						{
+							"name": "SUPPORTS_SHADER_SUBGROUP_BASIC",
+							"value": 20
+						},
+						{
+							"name": "SUPPORTS_SHADER_SUBGROUP_VOTE",
+							"value": 21
+						},
+						{
+							"name": "SUPPORTS_SHADER_SUBGROUP_ARITHMETIC",
+							"value": 22
+						},
+						{
+							"name": "SUPPORTS_SHADER_SUBGROUP_BALLOT",
+							"value": 23
 						}
 					]
 				},

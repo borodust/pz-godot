@@ -5337,7 +5337,11 @@
 (defgenum (rendering-device+features :class 'rendering-device)
  (:metalfx-spatial 3) (:metalfx-temporal 4) (:buffer-device-address 6)
  (:image-atomic-32-bit 7) (:ray-query 11) (:raytracing-pipeline 12)
- (:hdr-output 13))
+ (:hdr-output 13) (:buffer-float32-atomics 14) (:buffer-float32-atomic-add 15)
+ (:shared-float32-atomics 16) (:shared-float32-atomic-add 17)
+ (:image-float32-atomics 18) (:image-float32-atomic-add 19)
+ (:shader-subgroup-basic 20) (:shader-subgroup-vote 21)
+ (:shader-subgroup-arithmetic 22) (:shader-subgroup-ballot 23))
 
 
 (defgenum (rendering-device+limit :class 'rendering-device)

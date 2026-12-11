@@ -137,6 +137,11 @@
  :void (index int) (checked bool))
 
 (defgmethod
+ (popup-menu+set-item-indeterminate :class 'popup-menu :bind
+  "set_item_indeterminate" :hash 300928843)
+ :void (index int) (indeterminate bool))
+
+(defgmethod
  (popup-menu+set-item-id :class 'popup-menu :bind "set_item_id" :hash
   3937882851)
  :void (index int) (id int))
@@ -264,6 +269,11 @@
 (defgmethod
  (popup-menu+is-item-checked :class 'popup-menu :bind "is_item_checked" :hash
   1116898809)
+ bool (index int))
+
+(defgmethod
+ (popup-menu+is-item-indeterminate :class 'popup-menu :bind
+  "is_item_indeterminate" :hash 1116898809)
  bool (index int))
 
 (defgmethod

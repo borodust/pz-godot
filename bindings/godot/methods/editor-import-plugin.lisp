@@ -2,6 +2,13 @@
 
 
 (defgmethod
+ (editor-import-plugin+append-import-external-resource :class
+  'editor-import-plugin :bind "append_import_external_resource" :hash
+  320493106)
+ error (path string) (custom-options dictionary) (custom-importer string)
+ (generator-parameters variant))
+
+(defgmethod
  (editor-import-plugin+%get-importer-name :class 'editor-import-plugin :bind
   "_get_importer_name" :hash 201670096 :virtual common-lisp:t)
  string)
@@ -71,10 +78,3 @@
  (editor-import-plugin+%can-import-threaded :class 'editor-import-plugin :bind
   "_can_import_threaded" :hash 36873697 :virtual common-lisp:t)
  bool)
-
-(defgmethod
- (editor-import-plugin+append-import-external-resource :class
-  'editor-import-plugin :bind "append_import_external_resource" :hash
-  320493106)
- error (path string) (custom-options dictionary) (custom-importer string)
- (generator-parameters variant))

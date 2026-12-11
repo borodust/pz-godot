@@ -53,6 +53,8 @@
 
 (defgsingleton theme-db 'theme-db)
 
+(defgsingleton texture-streaming 'texture-streaming)
+
 (defgsingleton editor-interface 'editor-interface)
 
 (defgsingleton gdscript-language-protocol 'gdscript-language-protocol)

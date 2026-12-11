@@ -2,21 +2,6 @@
 
 
 (defgmethod
- (tile-map-layer+%use-tile-data-runtime-update :class 'tile-map-layer :bind
-  "_use_tile_data_runtime_update" :hash 3715736492 :virtual common-lisp:t)
- bool (coords vector-2i))
-
-(defgmethod
- (tile-map-layer+%tile-data-runtime-update :class 'tile-map-layer :bind
-  "_tile_data_runtime_update" :hash 1627322126 :virtual common-lisp:t)
- :void (coords vector-2i) (tile-data tile-data))
-
-(defgmethod
- (tile-map-layer+%update-cells :class 'tile-map-layer :bind "_update_cells"
-  :hash 3156113851 :virtual common-lisp:t)
- :void (coords array) (forced-cleanup bool))
-
-(defgmethod
  (tile-map-layer+set-cell :class 'tile-map-layer :bind "set_cell" :hash
   2428518503)
  :void (coords vector-2i) (source-id int) (atlas-coords vector-2i)
@@ -293,3 +278,18 @@
  (tile-map-layer+get-navigation-visibility-mode :class 'tile-map-layer :bind
   "get_navigation_visibility_mode" :hash 338220793)
  tile-map-layer+debug-visibility-mode)
+
+(defgmethod
+ (tile-map-layer+%use-tile-data-runtime-update :class 'tile-map-layer :bind
+  "_use_tile_data_runtime_update" :hash 3715736492 :virtual common-lisp:t)
+ bool (coords vector-2i))
+
+(defgmethod
+ (tile-map-layer+%tile-data-runtime-update :class 'tile-map-layer :bind
+  "_tile_data_runtime_update" :hash 1627322126 :virtual common-lisp:t)
+ :void (coords vector-2i) (tile-data tile-data))
+
+(defgmethod
+ (tile-map-layer+%update-cells :class 'tile-map-layer :bind "_update_cells"
+  :hash 3156113851 :virtual common-lisp:t)
+ :void (coords array) (forced-cleanup bool))

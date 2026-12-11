@@ -17,9 +17,10 @@
 (defgmethod
  (open-xrspatial-entity-extension+create-spatial-context :class
   'open-xrspatial-entity-extension :bind "create_spatial_context" :hash
-  1874506473)
+  1586751596)
  open-xrfuture-result (capability-configurations array)
- (next open-xrstructure-base) (user-callback callable))
+ (next open-xrstructure-base) (user-callback callable)
+ (failed-callback callable))
 
 (defgmethod
  (open-xrspatial-entity-extension+get-spatial-context-ready :class

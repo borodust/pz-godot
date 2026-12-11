@@ -2,6 +2,11 @@
 
 
 (defgmethod
+ (visual-shader-node-custom+get-option-index :class 'visual-shader-node-custom
+  :bind "get_option_index" :hash 923996154)
+ int (option int))
+
+(defgmethod
  (visual-shader-node-custom+%get-name :class 'visual-shader-node-custom :bind
   "_get_name" :hash 201670096 :virtual common-lisp:t)
  string)
@@ -119,8 +124,3 @@
  (visual-shader-node-custom+%is-available :class 'visual-shader-node-custom
   :bind "_is_available" :hash 1932120545 :virtual common-lisp:t)
  bool (mode shader+mode) (type visual-shader+type))
-
-(defgmethod
- (visual-shader-node-custom+get-option-index :class 'visual-shader-node-custom
-  :bind "get_option_index" :hash 923996154)
- int (option int))

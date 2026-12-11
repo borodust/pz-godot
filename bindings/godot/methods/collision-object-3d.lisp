@@ -2,22 +2,6 @@
 
 
 (defgmethod
- (collision-object-3d+%input-event :class 'collision-object-3d :bind
-  "_input_event" :hash 2310605070 :virtual common-lisp:t)
- :void (camera camera-3d) (event input-event) (event-position vector-3)
- (normal vector-3) (shape-idx int))
-
-(defgmethod
- (collision-object-3d+%mouse-enter :class 'collision-object-3d :bind
-  "_mouse_enter" :hash 3218959716 :virtual common-lisp:t)
- :void)
-
-(defgmethod
- (collision-object-3d+%mouse-exit :class 'collision-object-3d :bind
-  "_mouse_exit" :hash 3218959716 :virtual common-lisp:t)
- :void)
-
-(defgmethod
  (collision-object-3d+set-collision-layer :class 'collision-object-3d :bind
   "set_collision_layer" :hash 1286410249)
  :void (layer int))
@@ -176,3 +160,19 @@
  (collision-object-3d+shape-find-owner :class 'collision-object-3d :bind
   "shape_find_owner" :hash 923996154)
  int (shape-index int))
+
+(defgmethod
+ (collision-object-3d+%input-event :class 'collision-object-3d :bind
+  "_input_event" :hash 2310605070 :virtual common-lisp:t)
+ :void (camera camera-3d) (event input-event) (event-position vector-3)
+ (normal vector-3) (shape-idx int))
+
+(defgmethod
+ (collision-object-3d+%mouse-enter :class 'collision-object-3d :bind
+  "_mouse_enter" :hash 3218959716 :virtual common-lisp:t)
+ :void)
+
+(defgmethod
+ (collision-object-3d+%mouse-exit :class 'collision-object-3d :bind
+  "_mouse_exit" :hash 3218959716 :virtual common-lisp:t)
+ :void)

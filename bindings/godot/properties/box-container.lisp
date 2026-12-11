@@ -6,3 +6,6 @@
 
 (defgproperty box-container+vertical 'box-container :get
  'box-container+is-vertical :set 'box-container+set-vertical)
+
+(defgproperty box-container+reverse-sort 'box-container :get
+ 'box-container+is-reverse-sort :set 'box-container+set-reverse-sort)

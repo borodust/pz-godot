@@ -345,6 +345,9 @@
 (defgproperty base-material-3d+billboard-keep-scale 'base-material-3d :index 5
  :get 'base-material-3d+get-flag :set 'base-material-3d+set-flag)
 
+(defgproperty base-material-3d+particles-anim-enabled 'base-material-3d :index
+ 13 :get 'base-material-3d+get-feature :set 'base-material-3d+set-feature)
+
 (defgproperty base-material-3d+particles-anim-h-frames 'base-material-3d :get
  'base-material-3d+get-particles-anim-h-frames :set
  'base-material-3d+set-particles-anim-h-frames)

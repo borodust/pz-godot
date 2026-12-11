@@ -269,3 +269,23 @@
  (grid-map+make-baked-meshes :class 'grid-map :bind "make_baked_meshes" :hash
   3609286057)
  :void (gen-lightmap-uv bool) (lightmap-uv-texel-size float))
+
+(defgmethod
+ (grid-map+set-debug-show-octants :class 'grid-map :bind
+  "set_debug_show_octants" :hash 2586408642)
+ :void (enable bool))
+
+(defgmethod
+ (grid-map+get-debug-show-octants :class 'grid-map :bind
+  "get_debug_show_octants" :hash 36873697)
+ bool)
+
+(defgmethod
+ (grid-map+set-debug-octant-color :class 'grid-map :bind
+  "set_debug_octant_color" :hash 2920490490)
+ :void (color color))
+
+(defgmethod
+ (grid-map+get-debug-octant-color :class 'grid-map :bind
+  "get_debug_octant_color" :hash 3444240500)
+ color)

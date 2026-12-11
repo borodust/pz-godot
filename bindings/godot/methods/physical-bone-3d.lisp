@@ -2,11 +2,6 @@
 
 
 (defgmethod
- (physical-bone-3d+%integrate-forces :class 'physical-bone-3d :bind
-  "_integrate_forces" :hash 420958145 :virtual common-lisp:t)
- :void (state physics-direct-body-state-3d))
-
-(defgmethod
  (physical-bone-3d+apply-central-impulse :class 'physical-bone-3d :bind
   "apply_central_impulse" :hash 3460891852)
  :void (impulse vector-3))
@@ -25,6 +20,11 @@
  (physical-bone-3d+get-joint-type :class 'physical-bone-3d :bind
   "get_joint_type" :hash 931347320)
  physical-bone-3d+joint-type)
+
+(defgmethod
+ (physical-bone-3d+get-joint-rid :class 'physical-bone-3d :bind "get_joint_rid"
+  :hash 2944877500)
+ rid)
 
 (defgmethod
  (physical-bone-3d+set-joint-offset :class 'physical-bone-3d :bind
@@ -190,3 +190,8 @@
  (physical-bone-3d+is-able-to-sleep :class 'physical-bone-3d :bind
   "is_able_to_sleep" :hash 36873697)
  bool)
+
+(defgmethod
+ (physical-bone-3d+%integrate-forces :class 'physical-bone-3d :bind
+  "_integrate_forces" :hash 420958145 :virtual common-lisp:t)
+ :void (state physics-direct-body-state-3d))

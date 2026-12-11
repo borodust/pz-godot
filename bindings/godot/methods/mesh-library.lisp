@@ -12,6 +12,11 @@
  :void (id int) (name string))
 
 (defgmethod
+ (mesh-library+set-item-category :class 'mesh-library :bind "set_item_category"
+  :hash 3780747571)
+ :void (id int) (category string-name))
+
+(defgmethod
  (mesh-library+set-item-mesh :class 'mesh-library :bind "set_item_mesh" :hash
   969122797)
  :void (id int) (mesh mesh))
@@ -56,6 +61,11 @@
  (mesh-library+get-item-name :class 'mesh-library :bind "get_item_name" :hash
   844755477)
  string (id int))
+
+(defgmethod
+ (mesh-library+get-item-category :class 'mesh-library :bind "get_item_category"
+  :hash 659327637)
+ string-name (id int))
 
 (defgmethod
  (mesh-library+get-item-mesh :class 'mesh-library :bind "get_item_mesh" :hash

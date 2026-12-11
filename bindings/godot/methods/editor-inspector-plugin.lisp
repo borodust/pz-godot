@@ -2,6 +2,22 @@
 
 
 (defgmethod
+ (editor-inspector-plugin+add-custom-control :class 'editor-inspector-plugin
+  :bind "add_custom_control" :hash 1496901182)
+ :void (control control))
+
+(defgmethod
+ (editor-inspector-plugin+add-property-editor :class 'editor-inspector-plugin
+  :bind "add_property_editor" :hash 2042698479)
+ :void (property string) (editor control) (add-to-end bool) (label string))
+
+(defgmethod
+ (editor-inspector-plugin+add-property-editor-for-multiple-properties :class
+  'editor-inspector-plugin :bind "add_property_editor_for_multiple_properties"
+  :hash 788598683)
+ :void (label string) (properties packed-string-array) (editor control))
+
+(defgmethod
  (editor-inspector-plugin+%can-handle :class 'editor-inspector-plugin :bind
   "_can_handle" :hash 397768994 :virtual common-lisp:t)
  bool (object object))
@@ -32,19 +48,3 @@
  (editor-inspector-plugin+%parse-end :class 'editor-inspector-plugin :bind
   "_parse_end" :hash 3975164845 :virtual common-lisp:t)
  :void (object object))
-
-(defgmethod
- (editor-inspector-plugin+add-custom-control :class 'editor-inspector-plugin
-  :bind "add_custom_control" :hash 1496901182)
- :void (control control))
-
-(defgmethod
- (editor-inspector-plugin+add-property-editor :class 'editor-inspector-plugin
-  :bind "add_property_editor" :hash 2042698479)
- :void (property string) (editor control) (add-to-end bool) (label string))
-
-(defgmethod
- (editor-inspector-plugin+add-property-editor-for-multiple-properties :class
-  'editor-inspector-plugin :bind "add_property_editor_for_multiple_properties"
-  :hash 788598683)
- :void (label string) (properties packed-string-array) (editor control))

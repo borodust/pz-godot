@@ -2,26 +2,6 @@
 
 
 (defgmethod
- (camera-feed+%activate-feed :class 'camera-feed :bind "_activate_feed" :hash
-  2240911060 :virtual common-lisp:t)
- bool)
-
-(defgmethod
- (camera-feed+%deactivate-feed :class 'camera-feed :bind "_deactivate_feed"
-  :hash 3218959716 :virtual common-lisp:t)
- :void)
-
-(defgmethod
- (camera-feed+%set-format :class 'camera-feed :bind "_set_format" :hash
-  31872775 :virtual common-lisp:t)
- bool (index int) (parameters dictionary))
-
-(defgmethod
- (camera-feed+%get-formats :class 'camera-feed :bind "_get_formats" :hash
-  3995934104 :virtual common-lisp:t)
- array)
-
-(defgmethod
  (camera-feed+get-id :class 'camera-feed :bind "get_id" :hash 3905245786) int)
 
 (defgmethod
@@ -99,3 +79,23 @@
 (defgmethod
  (camera-feed+set-format :class 'camera-feed :bind "set_format" :hash 31872775)
  bool (index int) (parameters dictionary))
+
+(defgmethod
+ (camera-feed+%activate-feed :class 'camera-feed :bind "_activate_feed" :hash
+  2240911060 :virtual common-lisp:t)
+ bool)
+
+(defgmethod
+ (camera-feed+%deactivate-feed :class 'camera-feed :bind "_deactivate_feed"
+  :hash 3218959716 :virtual common-lisp:t)
+ :void)
+
+(defgmethod
+ (camera-feed+%set-format :class 'camera-feed :bind "_set_format" :hash
+  31872775 :virtual common-lisp:t)
+ bool (index int) (parameters dictionary))
+
+(defgmethod
+ (camera-feed+%get-formats :class 'camera-feed :bind "_get_formats" :hash
+  3995934104 :virtual common-lisp:t)
+ array)

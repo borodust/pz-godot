@@ -77,6 +77,11 @@
  int)
 
 (defgmethod
+ (open-xrapiextension+get-primary-view-count :class 'open-xrapiextension :bind
+  "get_primary_view_count" :hash 3905245786)
+ int)
+
+(defgmethod
  (open-xrapiextension+get-view-configuration :class 'open-xrapiextension :bind
   "get_view_configuration" :hash 3905245786)
  int)

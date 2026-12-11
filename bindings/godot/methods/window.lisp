@@ -1,11 +1,6 @@
 (common-lisp:in-package :%godot)
 
 
-(defgmethod
- (window+%get-contents-minimum-size :class 'window :bind
-  "_get_contents_minimum_size" :hash 3341600327 :virtual common-lisp:t)
- vector-2)
-
 (defgmethod (window+set-title :class 'window :bind "set_title" :hash 83702148)
  :void (title string))
 
@@ -107,6 +102,16 @@
  float)
 
 (defgmethod
+ (window+set-fullscreen-shortcut-enabled :class 'window :bind
+  "set_fullscreen_shortcut_enabled" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (window+is-fullscreen-shortcut-enabled :class 'window :bind
+  "is_fullscreen_shortcut_enabled" :hash 36873697)
+ bool)
+
+(defgmethod
  (window+is-maximize-allowed :class 'window :bind "is_maximize_allowed" :hash
   36873697)
  bool)
@@ -195,6 +200,10 @@
  (window+set-ime-position :class 'window :bind "set_ime_position" :hash
   1130785943)
  :void (position vector-2i))
+
+(defgmethod
+ (window+set-ime-rect :class 'window :bind "set_ime_rect" :hash 1763793166)
+ :void (rect rect-2i))
 
 (defgmethod
  (window+is-embedded :class 'window :bind "is_embedded" :hash 36873697) bool)
@@ -367,6 +376,11 @@
  :void (name string-name) (constant int))
 
 (defgmethod
+ (window+add-theme-sound-override :class 'window :bind
+  "add_theme_sound_override" :hash 3407455952)
+ :void (name string-name) (sound audio-stream))
+
+(defgmethod
  (window+remove-theme-icon-override :class 'window :bind
   "remove_theme_icon_override" :hash 3304788590)
  :void (name string-name))
@@ -397,6 +411,11 @@
  :void (name string-name))
 
 (defgmethod
+ (window+remove-theme-sound-override :class 'window :bind
+  "remove_theme_sound_override" :hash 3304788590)
+ :void (name string-name))
+
+(defgmethod
  (window+get-theme-icon :class 'window :bind "get_theme_icon" :hash 3163973443)
  texture-2d (name string-name) (theme-type string-name))
 
@@ -423,6 +442,11 @@
  (window+get-theme-constant :class 'window :bind "get_theme_constant" :hash
   1327056374)
  int (name string-name) (theme-type string-name))
+
+(defgmethod
+ (window+get-theme-sound :class 'window :bind "get_theme_sound" :hash
+  1579966710)
+ audio-stream (name string-name) (theme-type string-name))
 
 (defgmethod
  (window+has-theme-icon-override :class 'window :bind "has_theme_icon_override"
@@ -455,6 +479,11 @@
  bool (name string-name))
 
 (defgmethod
+ (window+has-theme-sound-override :class 'window :bind
+  "has_theme_sound_override" :hash 2619796661)
+ bool (name string-name))
+
+(defgmethod
  (window+has-theme-icon :class 'window :bind "has_theme_icon" :hash 866386512)
  bool (name string-name) (theme-type string-name))
 
@@ -479,6 +508,11 @@
 
 (defgmethod
  (window+has-theme-constant :class 'window :bind "has_theme_constant" :hash
+  866386512)
+ bool (name string-name) (theme-type string-name))
+
+(defgmethod
+ (window+has-theme-sound :class 'window :bind "has_theme_sound" :hash
   866386512)
  bool (name string-name) (theme-type string-name))
 
@@ -606,3 +640,8 @@
  (window+popup-exclusive-centered-clamped :class 'window :bind
   "popup_exclusive_centered_clamped" :hash 2612708785)
  :void (from-node node) (minsize vector-2i) (fallback-ratio float))
+
+(defgmethod
+ (window+%get-contents-minimum-size :class 'window :bind
+  "_get_contents_minimum_size" :hash 3341600327 :virtual common-lisp:t)
+ vector-2)

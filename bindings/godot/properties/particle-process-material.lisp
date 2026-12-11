@@ -31,6 +31,11 @@
  'particle-process-material+get-particle-flag :set
  'particle-process-material+set-particle-flag)
 
+(defgproperty particle-process-material+particle-flag-preserve-color
+ 'particle-process-material :index 5 :get
+ 'particle-process-material+get-particle-flag :set
+ 'particle-process-material+set-particle-flag)
+
 (defgproperty particle-process-material+emission-shape-offset
  'particle-process-material :get
  'particle-process-material+get-emission-shape-offset :set

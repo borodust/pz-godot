@@ -188,6 +188,11 @@
  bool (point-index int))
 
 (defgmethod
+ (soft-body-3d+get-point-count :class 'soft-body-3d :bind "get_point_count"
+  :hash 3905245786)
+ int)
+
+(defgmethod
  (soft-body-3d+set-ray-pickable :class 'soft-body-3d :bind "set_ray_pickable"
   :hash 2586408642)
  :void (ray-pickable bool))

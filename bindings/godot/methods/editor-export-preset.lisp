@@ -113,6 +113,11 @@
  string)
 
 (defgmethod
+ (editor-export-preset+resolve-encryption-key :class 'editor-export-preset
+  :bind "resolve_encryption_key" :hash 2115431945)
+ packed-byte-array)
+
+(defgmethod
  (editor-export-preset+get-script-export-mode :class 'editor-export-preset
   :bind "get_script_export_mode" :hash 2835358398)
  editor-export-preset+script-export-mode)

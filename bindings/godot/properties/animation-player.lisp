@@ -43,3 +43,7 @@
 (defgproperty animation-player+movie-quit-on-finish 'animation-player :get
  'animation-player+is-movie-quit-on-finish-enabled :set
  'animation-player+set-movie-quit-on-finish-enabled)
+
+(defgproperty animation-player+clear-cache-on-stop 'animation-player :get
+ 'animation-player+is-clear-cache-on-stop-enabled :set
+ 'animation-player+set-clear-cache-on-stop-enabled)

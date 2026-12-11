@@ -345,6 +345,10 @@
            #:+animation-node-blend-tree+connection-error-same-node+
            #:+animation-node-blend-tree+connection-error-connection-exists+
            #:animation-node-extension
+           #:animation-node-observer
+           #:animation-node-observer-blend-space
+           #:animation-node-observer-one-shot
+           #:animation-node-observer-transition
            #:animation-node-one-shot
            #:animation-node-one-shot+one-shot-request
            #:animation-node-one-shot+mix-mode
@@ -494,6 +498,7 @@
            #:bone-constraint-3d
            #:bone-constraint-3d+reference-type
            #:bone-map
+           #:bone-space-adjuster-3d
            #:bone-twist-disperser-3d
            #:bone-twist-disperser-3d+disperse-mode
            #:box-container
@@ -680,6 +685,7 @@
            #:+display-server+main-window-id+
            #:+display-server+invalid-window-id+
            #:+display-server+invalid-indicator-id+
+           #:+display-server+invalid-notification-id+
            #:display-server+feature
            #:display-server+accessibility-role
            #:display-server+accessibility-popup-type
@@ -690,6 +696,7 @@
            #:display-server+accessibility-scroll-hint
            #:display-server+mouse-mode
            #:display-server+screen-orientation
+           #:display-server+sensor-orientation
            #:display-server+virtual-keyboard-type
            #:display-server+cursor-shape
            #:display-server+file-dialog-mode
@@ -698,6 +705,7 @@
            #:display-server+window-flags
            #:display-server+window-event
            #:display-server+window-resize-edge
+           #:display-server+notification-status
            #:display-server+vsync-mode
            #:display-server+handle-type
            #:display-server+ttsutterance-event
@@ -836,6 +844,8 @@
            #:font-file
            #:font-variation
            #:framebuffer-cache-rd
+           #:fuzzy-search
+           #:fuzzy-search-match
            #:gdextension
            #:gdextension+initialization-level
            #:gdextension-manager
@@ -963,6 +973,7 @@
            #:image+compress-mode
            #:image+used-channels
            #:image+compress-source
+           #:image+compress-profile
            #:image+astcformat
            #:image-format-loader
            #:image-format-loader+loader-flags
@@ -1047,6 +1058,10 @@
            #:line-2d+line-joint-mode
            #:line-2d+line-cap-mode
            #:line-2d+line-texture-mode
+           #:line-base-3d
+           #:line-base-3d+mesh-alignment
+           #:line-base-3d+tiling-mode
+           #:line-base-3d+material-mode
            #:line-edit
            #:line-edit+menu-items
            #:line-edit+virtual-keyboard-type
@@ -1271,6 +1286,7 @@
            #:open-xrdpad-binding-modifier
            #:open-xrextension-wrapper
            #:open-xrextension-wrapper-extension
+           #:open-xrfoveated-inset-viewport
            #:open-xrframe-synthesis-extension
            #:open-xrfuture-extension
            #:open-xrfuture-result
@@ -1290,6 +1306,7 @@
            #:open-xrinteraction-profile-metadata
            #:open-xrinterface
            #:open-xrinterface+session-state
+           #:open-xrinterface+view-configuration
            #:open-xrinterface+hand
            #:open-xrinterface+hand-motion-range
            #:open-xrinterface+hand-tracked-source
@@ -1330,13 +1347,19 @@
            #:open-xrspatial-component-plane-semantic-label-list
            #:open-xrspatial-component-plane-semantic-label-list+plane-semantic-label
            #:open-xrspatial-component-polygon-2dlist
+           #:open-xrspatial-container-extension
+           #:open-xrspatial-container-self-rendering-extension
+           #:open-xrspatial-container-state
+           #:open-xrspatial-container-state+bounds-mode
            #:open-xrspatial-context-persistence-config
            #:open-xrspatial-entity-extension
            #:open-xrspatial-entity-extension+capability
            #:open-xrspatial-entity-extension+component-type
+           #:open-xrspatial-entity-extension+tracking-state
            #:open-xrspatial-entity-tracker
            #:open-xrspatial-entity-tracker+entity-tracking-state
            #:open-xrspatial-marker-tracking-capability
+           #:open-xrspatial-marker-tracking-capability+marker-type-flags
            #:open-xrspatial-plane-tracking-capability
            #:open-xrspatial-query-result-data
            #:open-xrstructure-base
@@ -1382,6 +1405,10 @@
            #:physical-sky-material
            #:physics-body-2d
            #:physics-body-3d
+           #:physics-cast-motion-result-2d
+           #:physics-cast-motion-result-3d
+           #:physics-collide-shape-result-2d
+           #:physics-collide-shape-result-3d
            #:physics-direct-body-state-2d
            #:physics-direct-body-state-2dextension
            #:physics-direct-body-state-3d
@@ -1390,6 +1417,14 @@
            #:physics-direct-space-state-2dextension
            #:physics-direct-space-state-3d
            #:physics-direct-space-state-3dextension
+           #:physics-get-rest-info-result-2d
+           #:physics-get-rest-info-result-3d
+           #:physics-intersect-point-result-2d
+           #:physics-intersect-point-result-3d
+           #:physics-intersect-ray-result-2d
+           #:physics-intersect-ray-result-3d
+           #:physics-intersect-shape-result-2d
+           #:physics-intersect-shape-result-3d
            #:physics-material
            #:physics-point-query-parameters-2d
            #:physics-point-query-parameters-3d
@@ -1687,6 +1722,7 @@
            #:resource-importer-svg
            #:resource-importer-scene
            #:resource-importer-shader-file
+           #:resource-importer-streamed-texture
            #:resource-importer-texture
            #:resource-importer-texture-atlas
            #:resource-importer-wav
@@ -1708,6 +1744,7 @@
            #:rich-text-label+menu-items
            #:rich-text-label+meta-underline
            #:rich-text-label+image-update-mask
+           #:rich-text-label+resource-access-flag
            #:rich-text-label+image-unit
            #:rigid-body-2d
            #:rigid-body-2d+freeze-mode
@@ -1720,6 +1757,7 @@
            #:rigid-body-3d+damp-mode
            #:root-motion-view
            #:scene-multiplayer
+           #:scene-paint-2deditor
            #:scene-replication-config
            #:scene-replication-config+replication-mode
            #:scene-state
@@ -1829,6 +1867,7 @@
            #:stream-peer-tls
            #:stream-peer-tls+status
            #:stream-peer-uds
+           #:streamed-texture-2d
            #:style-box
            #:style-box-empty
            #:style-box-flat
@@ -1849,6 +1888,7 @@
            #:tlsoptions
            #:tab-bar
            #:tab-bar+alignment-mode
+           #:tab-bar+sizing-mode
            #:tab-bar+close-button-display-policy
            #:tab-container
            #:tab-container+tab-position
@@ -1906,6 +1946,7 @@
            #:texture-rect
            #:texture-rect+expand-mode
            #:texture-rect+stretch-mode
+           #:texture-streaming
            #:theme
            #:theme+data-type
            #:theme-db
@@ -1938,6 +1979,8 @@
            #:torus-mesh
            #:touch-screen-button
            #:touch-screen-button+visibility-mode
+           #:trail-3d
+           #:trail-3d+limit-mode
            #:translation
            #:translation-domain
            #:translation-server
@@ -2009,6 +2052,7 @@
            #:visual-shader+type
            #:visual-shader+varying-mode
            #:visual-shader+varying-type
+           #:visual-shader-group
            #:visual-shader-node
            #:visual-shader-node+port-type
            #:visual-shader-node-billboard
@@ -2055,7 +2099,10 @@
            #:visual-shader-node-frame
            #:visual-shader-node-fresnel
            #:visual-shader-node-global-expression
+           #:visual-shader-node-group
            #:visual-shader-node-group-base
+           #:visual-shader-node-group-input
+           #:visual-shader-node-group-output
            #:visual-shader-node-if
            #:visual-shader-node-input
            #:visual-shader-node-int-constant
@@ -2288,6 +2335,7 @@
            #:resource-uid
            #:worker-thread-pool
            #:theme-db
+           #:texture-streaming
            #:editor-interface
            #:gdscript-language-protocol
            #:java-class-wrapper
@@ -2606,6 +2654,7 @@
            #:vector-2+is-equal-approx
            #:vector-2+is-zero-approx
            #:vector-2+is-finite
+           #:vector-2+inverse
            #:vector-2+posmod
            #:vector-2+posmodv
            #:vector-2+project
@@ -3479,9 +3528,6 @@
            #:aescontext+update
            #:aescontext+get-iv-state
            #:aescontext+finish
-           #:astar-2d+%filter-neighbor
-           #:astar-2d+%estimate-cost
-           #:astar-2d+%compute-cost
            #:astar-2d+get-available-point-id
            #:astar-2d+add-point
            #:astar-2d+get-point-position
@@ -3507,9 +3553,9 @@
            #:astar-2d+get-closest-position-in-segment
            #:astar-2d+get-point-path
            #:astar-2d+get-id-path
-           #:astar-3d+%filter-neighbor
-           #:astar-3d+%estimate-cost
-           #:astar-3d+%compute-cost
+           #:astar-2d+%filter-neighbor
+           #:astar-2d+%estimate-cost
+           #:astar-2d+%compute-cost
            #:astar-3d+get-available-point-id
            #:astar-3d+add-point
            #:astar-3d+get-point-position
@@ -3535,8 +3581,9 @@
            #:astar-3d+get-closest-position-in-segment
            #:astar-3d+get-point-path
            #:astar-3d+get-id-path
-           #:astar-grid-2d+%estimate-cost
-           #:astar-grid-2d+%compute-cost
+           #:astar-3d+%filter-neighbor
+           #:astar-3d+%estimate-cost
+           #:astar-3d+%compute-cost
            #:astar-grid-2d+set-region
            #:astar-grid-2d+get-region
            #:astar-grid-2d+set-size
@@ -3570,6 +3617,8 @@
            #:astar-grid-2d+get-point-data-in-region
            #:astar-grid-2d+get-point-path
            #:astar-grid-2d+get-id-path
+           #:astar-grid-2d+%estimate-cost
+           #:astar-grid-2d+%compute-cost
            #:accept-dialog+get-ok-button
            #:accept-dialog+get-label
            #:accept-dialog+set-hide-on-ok
@@ -3827,7 +3876,6 @@
            #:animation-library+get-animation
            #:animation-library+get-animation-list
            #:animation-library+get-animation-list-size
-           #:animation-mixer+%post-process-key-value
            #:animation-mixer+add-animation-library
            #:animation-mixer+remove-animation-library
            #:animation-mixer+rename-animation-library
@@ -3868,14 +3916,7 @@
            #:animation-mixer+is-reset-on-save-enabled
            #:animation-mixer+find-animation
            #:animation-mixer+find-animation-library
-           #:animation-node+%get-child-nodes
-           #:animation-node+%get-parameter-list
-           #:animation-node+%get-child-by-name
-           #:animation-node+%get-parameter-default-value
-           #:animation-node+%is-parameter-read-only
-           #:animation-node+%process
-           #:animation-node+%get-caption
-           #:animation-node+%has-filter
+           #:animation-mixer+%post-process-key-value
            #:animation-node+add-input
            #:animation-node+remove-input
            #:animation-node+set-input-name
@@ -3893,6 +3934,14 @@
            #:animation-node+blend-input
            #:animation-node+set-parameter
            #:animation-node+get-parameter
+           #:animation-node+%get-child-nodes
+           #:animation-node+%get-parameter-list
+           #:animation-node+%get-child-by-name
+           #:animation-node+%get-parameter-default-value
+           #:animation-node+%is-parameter-read-only
+           #:animation-node+%process
+           #:animation-node+%get-caption
+           #:animation-node+%has-filter
            #:animation-node-animation+set-animation
            #:animation-node-animation+get-animation
            #:animation-node-animation+set-play-mode
@@ -3983,9 +4032,9 @@
            #:animation-node-blend-tree+get-node-position
            #:animation-node-blend-tree+set-graph-offset
            #:animation-node-blend-tree+get-graph-offset
-           #:animation-node-extension+%process-animation-node
            #:animation-node-extension+is-looping
            #:animation-node-extension+get-remaining-time
+           #:animation-node-extension+%process-animation-node
            #:animation-node-one-shot+set-fadein-time
            #:animation-node-one-shot+get-fadein-time
            #:animation-node-one-shot+set-fadein-curve
@@ -4120,6 +4169,8 @@
            #:animation-player+get-autoplay
            #:animation-player+set-movie-quit-on-finish-enabled
            #:animation-player+is-movie-quit-on-finish-enabled
+           #:animation-player+set-clear-cache-on-stop-enabled
+           #:animation-player+is-clear-cache-on-stop-enabled
            #:animation-player+get-current-animation-position
            #:animation-player+get-current-animation-length
            #:animation-player+set-section-with-markers
@@ -4505,6 +4556,12 @@
            #:audio-server+set-enable-tagging-used-audio-streams
            #:audio-server+is-stream-registered-as-sample
            #:audio-server+register-stream-as-sample
+           #:audio-stream+get-length
+           #:audio-stream+is-monophonic
+           #:audio-stream+instantiate-playback
+           #:audio-stream+can-be-sampled
+           #:audio-stream+generate-sample
+           #:audio-stream+is-meta-stream
            #:audio-stream+%instantiate-playback
            #:audio-stream+%get-stream-name
            #:audio-stream+%get-length
@@ -4515,12 +4572,6 @@
            #:audio-stream+%get-parameter-list
            #:audio-stream+%has-loop
            #:audio-stream+%get-bar-beats
-           #:audio-stream+get-length
-           #:audio-stream+is-monophonic
-           #:audio-stream+instantiate-playback
-           #:audio-stream+can-be-sampled
-           #:audio-stream+generate-sample
-           #:audio-stream+is-meta-stream
            #:audio-stream-generator+set-mix-rate
            #:audio-stream-generator+get-mix-rate
            #:audio-stream-generator+set-mix-rate-mode
@@ -4586,6 +4637,15 @@
            #:audio-stream-ogg-vorbis+get-bar-beats
            #:audio-stream-ogg-vorbis+set-tags
            #:audio-stream-ogg-vorbis+get-tags
+           #:audio-stream-playback+set-sample-playback
+           #:audio-stream-playback+get-sample-playback
+           #:audio-stream-playback+mix-audio
+           #:audio-stream-playback+start
+           #:audio-stream-playback+seek
+           #:audio-stream-playback+stop
+           #:audio-stream-playback+get-loop-count
+           #:audio-stream-playback+get-playback-position
+           #:audio-stream-playback+is-playing
            #:audio-stream-playback+%start
            #:audio-stream-playback+%stop
            #:audio-stream-playback+%is-playing
@@ -4596,15 +4656,6 @@
            #:audio-stream-playback+%tag-used-streams
            #:audio-stream-playback+%set-parameter
            #:audio-stream-playback+%get-parameter
-           #:audio-stream-playback+set-sample-playback
-           #:audio-stream-playback+get-sample-playback
-           #:audio-stream-playback+mix-audio
-           #:audio-stream-playback+start
-           #:audio-stream-playback+seek
-           #:audio-stream-playback+stop
-           #:audio-stream-playback+get-loop-count
-           #:audio-stream-playback+get-playback-position
-           #:audio-stream-playback+is-playing
            #:audio-stream-playback-interactive+switch-to-clip-by-name
            #:audio-stream-playback-interactive+switch-to-clip
            #:audio-stream-playback-interactive+get-current-clip-index
@@ -4613,9 +4664,9 @@
            #:audio-stream-playback-polyphonic+set-stream-pitch-scale
            #:audio-stream-playback-polyphonic+is-stream-playing
            #:audio-stream-playback-polyphonic+stop-stream
+           #:audio-stream-playback-resampled+begin-resample
            #:audio-stream-playback-resampled+%mix-resampled
            #:audio-stream-playback-resampled+%get-stream-sampling-rate
-           #:audio-stream-playback-resampled+begin-resample
            #:audio-stream-player+set-stream
            #:audio-stream-player+get-stream
            #:audio-stream-player+set-volume-db
@@ -4788,11 +4839,10 @@
            #:back-buffer-copy+get-rect
            #:back-buffer-copy+set-copy-mode
            #:back-buffer-copy+get-copy-mode
-           #:base-button+%pressed
-           #:base-button+%toggled
+           #:base-button+press
            #:base-button+set-pressed
-           #:base-button+is-pressed
            #:base-button+set-pressed-no-signal
+           #:base-button+is-pressed
            #:base-button+is-hovered
            #:base-button+set-toggle-mode
            #:base-button+is-toggle-mode
@@ -4813,6 +4863,8 @@
            #:base-button+get-shortcut
            #:base-button+set-button-group
            #:base-button+get-button-group
+           #:base-button+%pressed
+           #:base-button+%toggled
            #:base-material-3d+set-albedo
            #:base-material-3d+get-albedo
            #:base-material-3d+set-transparency
@@ -5027,6 +5079,19 @@
            #:bone-map+get-skeleton-bone-name
            #:bone-map+set-skeleton-bone-name
            #:bone-map+find-profile-bone-name
+           #:bone-space-adjuster-3d+set-use-bone-skin-scale-for-all-bones
+           #:bone-space-adjuster-3d+are-all-bones-using-bone-skin-scale
+           #:bone-space-adjuster-3d+set-bone-name
+           #:bone-space-adjuster-3d+get-bone-name
+           #:bone-space-adjuster-3d+set-bone
+           #:bone-space-adjuster-3d+get-bone
+           #:bone-space-adjuster-3d+set-use-bone-skin-scale
+           #:bone-space-adjuster-3d+is-using-bone-skin-scale
+           #:bone-space-adjuster-3d+set-bone-scale
+           #:bone-space-adjuster-3d+get-bone-scale
+           #:bone-space-adjuster-3d+set-setting-size
+           #:bone-space-adjuster-3d+get-setting-size
+           #:bone-space-adjuster-3d+clear-setting
            #:bone-twist-disperser-3d+set-setting-count
            #:bone-twist-disperser-3d+get-setting-count
            #:bone-twist-disperser-3d+clear-settings
@@ -5066,6 +5131,8 @@
            #:box-container+get-alignment
            #:box-container+set-vertical
            #:box-container+is-vertical
+           #:box-container+set-reverse-sort
+           #:box-container+is-reverse-sort
            #:box-mesh+set-size
            #:box-mesh+get-size
            #:box-mesh+set-subdivide-width
@@ -5526,10 +5593,6 @@
            #:camera-attributes-practical+get-auto-exposure-max-sensitivity
            #:camera-attributes-practical+set-auto-exposure-min-sensitivity
            #:camera-attributes-practical+get-auto-exposure-min-sensitivity
-           #:camera-feed+%activate-feed
-           #:camera-feed+%deactivate-feed
-           #:camera-feed+%set-format
-           #:camera-feed+%get-formats
            #:camera-feed+get-id
            #:camera-feed+is-active
            #:camera-feed+set-active
@@ -5547,6 +5610,10 @@
            #:camera-feed+get-datatype
            #:camera-feed+get-formats
            #:camera-feed+set-format
+           #:camera-feed+%activate-feed
+           #:camera-feed+%deactivate-feed
+           #:camera-feed+%set-format
+           #:camera-feed+%get-formats
            #:camera-server+set-monitoring-feeds
            #:camera-server+is-monitoring-feeds
            #:camera-server+get-feed
@@ -5566,7 +5633,6 @@
            #:canvas-group+get-clear-margin
            #:canvas-group+set-use-mipmaps
            #:canvas-group+is-using-mipmaps
-           #:canvas-item+%draw
            #:canvas-item+get-canvas-item
            #:canvas-item+set-visible
            #:canvas-item+is-visible
@@ -5660,6 +5726,7 @@
            #:canvas-item+get-clip-children-mode
            #:canvas-item+set-oversampling-with-scale
            #:canvas-item+get-oversampling-with-scale
+           #:canvas-item+%draw
            #:canvas-item-material+set-blend-mode
            #:canvas-item-material+get-blend-mode
            #:canvas-item-material+set-light-mode
@@ -5904,9 +5971,7 @@
            #:class-db+class-get-integer-constant-enum
            #:class-db+is-class-enum-bitfield
            #:class-db+is-class-enabled
-           #:code-edit+%confirm-code-completion
-           #:code-edit+%request-code-completion
-           #:code-edit+%filter-code-completion-candidates
+           #:class-db+is-class-exposed
            #:code-edit+set-indent-size
            #:code-edit+get-indent-size
            #:code-edit+set-indent-using-spaces
@@ -6021,6 +6086,9 @@
            #:code-edit+join-lines
            #:code-edit+duplicate-selection
            #:code-edit+duplicate-lines
+           #:code-edit+%confirm-code-completion
+           #:code-edit+%request-code-completion
+           #:code-edit+%filter-code-completion-candidates
            #:code-highlighter+add-keyword-color
            #:code-highlighter+remove-keyword-color
            #:code-highlighter+has-keyword-color
@@ -6049,11 +6117,6 @@
            #:code-highlighter+get-symbol-color
            #:code-highlighter+set-member-variable-color
            #:code-highlighter+get-member-variable-color
-           #:collision-object-2d+%input-event
-           #:collision-object-2d+%mouse-enter
-           #:collision-object-2d+%mouse-exit
-           #:collision-object-2d+%mouse-shape-enter
-           #:collision-object-2d+%mouse-shape-exit
            #:collision-object-2d+get-rid
            #:collision-object-2d+set-collision-layer
            #:collision-object-2d+get-collision-layer
@@ -6090,9 +6153,11 @@
            #:collision-object-2d+shape-owner-remove-shape
            #:collision-object-2d+shape-owner-clear-shapes
            #:collision-object-2d+shape-find-owner
-           #:collision-object-3d+%input-event
-           #:collision-object-3d+%mouse-enter
-           #:collision-object-3d+%mouse-exit
+           #:collision-object-2d+%input-event
+           #:collision-object-2d+%mouse-enter
+           #:collision-object-2d+%mouse-exit
+           #:collision-object-2d+%mouse-shape-enter
+           #:collision-object-2d+%mouse-shape-exit
            #:collision-object-3d+set-collision-layer
            #:collision-object-3d+get-collision-layer
            #:collision-object-3d+set-collision-mask
@@ -6125,6 +6190,9 @@
            #:collision-object-3d+shape-owner-remove-shape
            #:collision-object-3d+shape-owner-clear-shapes
            #:collision-object-3d+shape-find-owner
+           #:collision-object-3d+%input-event
+           #:collision-object-3d+%mouse-enter
+           #:collision-object-3d+%mouse-exit
            #:collision-polygon-2d+set-polygon
            #:collision-polygon-2d+get-polygon
            #:collision-polygon-2d+set-build-mode
@@ -6215,7 +6283,6 @@
            #:color-rect+get-color
            #:compositor+set-compositor-effects
            #:compositor+get-compositor-effects
-           #:compositor-effect+%render-callback
            #:compositor-effect+set-enabled
            #:compositor-effect+get-enabled
            #:compositor-effect+set-effect-callback-type
@@ -6230,6 +6297,7 @@
            #:compositor-effect+get-needs-normal-roughness
            #:compositor-effect+set-needs-separate-specular
            #:compositor-effect+get-needs-separate-specular
+           #:compositor-effect+%render-callback
            #:compressed-texture-2d+load
            #:compressed-texture-2d+get-load-path
            #:compressed-texture-3d+load
@@ -6264,26 +6332,12 @@
            #:confirmation-dialog+get-cancel-button
            #:confirmation-dialog+set-cancel-button-text
            #:confirmation-dialog+get-cancel-button-text
-           #:container+%get-allowed-size-flags-horizontal
-           #:container+%get-allowed-size-flags-vertical
            #:container+queue-sort
            #:container+fit-child-in-rect
            #:container+set-accessibility-region
            #:container+is-accessibility-region
-           #:control+%has-point
-           #:control+%structured-text-parser
-           #:control+%get-maximum-size
-           #:control+%get-minimum-size
-           #:control+%get-tooltip
-           #:control+%get-tooltip-auto-translate-mode-at
-           #:control+%get-drag-data
-           #:control+%can-drop-data
-           #:control+%drop-data
-           #:control+%make-custom-tooltip
-           #:control+%get-cursor-shape
-           #:control+%accessibility-get-contextual-info
-           #:control+%get-accessibility-container-name
-           #:control+%gui-input
+           #:container+%get-allowed-size-flags-horizontal
+           #:container+%get-allowed-size-flags-vertical
            #:control+accept-event
            #:control+get-maximum-size
            #:control+get-combined-maximum-size
@@ -6341,6 +6395,7 @@
            #:control+find-prev-valid-focus
            #:control+find-next-valid-focus
            #:control+find-valid-focus-neighbor
+           #:control+play-theme-sound
            #:control+set-h-size-flags
            #:control+get-h-size-flags
            #:control+set-stretch-ratio
@@ -6375,30 +6430,35 @@
            #:control+add-theme-font-size-override
            #:control+add-theme-color-override
            #:control+add-theme-constant-override
+           #:control+add-theme-sound-override
            #:control+remove-theme-icon-override
            #:control+remove-theme-stylebox-override
            #:control+remove-theme-font-override
            #:control+remove-theme-font-size-override
            #:control+remove-theme-color-override
            #:control+remove-theme-constant-override
+           #:control+remove-theme-sound-override
            #:control+get-theme-icon
            #:control+get-theme-stylebox
            #:control+get-theme-font
            #:control+get-theme-font-size
            #:control+get-theme-color
            #:control+get-theme-constant
+           #:control+get-theme-sound
            #:control+has-theme-icon-override
            #:control+has-theme-stylebox-override
            #:control+has-theme-font-override
            #:control+has-theme-font-size-override
            #:control+has-theme-color-override
            #:control+has-theme-constant-override
+           #:control+has-theme-sound-override
            #:control+has-theme-icon
            #:control+has-theme-stylebox
            #:control+has-theme-font
            #:control+has-theme-font-size
            #:control+has-theme-color
            #:control+has-theme-constant
+           #:control+has-theme-sound
            #:control+get-theme-default-base-scale
            #:control+get-theme-default-font
            #:control+get-theme-default-font-size
@@ -6465,6 +6525,20 @@
            #:control+is-auto-translating
            #:control+set-localize-numeral-system
            #:control+is-localizing-numeral-system
+           #:control+%has-point
+           #:control+%structured-text-parser
+           #:control+%get-maximum-size
+           #:control+%get-minimum-size
+           #:control+%get-tooltip
+           #:control+%get-tooltip-auto-translate-mode-at
+           #:control+%get-drag-data
+           #:control+%can-drop-data
+           #:control+%drop-data
+           #:control+%make-custom-tooltip
+           #:control+%get-cursor-shape
+           #:control+%accessibility-get-contextual-info
+           #:control+%get-accessibility-container-name
+           #:control+%gui-input
            #:convert-transform-modifier-3d+set-apply-transform-mode
            #:convert-transform-modifier-3d+get-apply-transform-mode
            #:convert-transform-modifier-3d+set-apply-axis
@@ -6481,6 +6555,8 @@
            #:convert-transform-modifier-3d+get-reference-range-min
            #:convert-transform-modifier-3d+set-reference-range-max
            #:convert-transform-modifier-3d+get-reference-range-max
+           #:convert-transform-modifier-3d+set-global
+           #:convert-transform-modifier-3d+is-global
            #:convert-transform-modifier-3d+set-relative
            #:convert-transform-modifier-3d+is-relative
            #:convert-transform-modifier-3d+set-additive
@@ -6514,6 +6590,8 @@
            #:copy-transform-modifier-3d+is-axis-y-inverted
            #:copy-transform-modifier-3d+set-axis-z-inverted
            #:copy-transform-modifier-3d+is-axis-z-inverted
+           #:copy-transform-modifier-3d+set-global
+           #:copy-transform-modifier-3d+is-global
            #:copy-transform-modifier-3d+set-relative
            #:copy-transform-modifier-3d+is-relative
            #:copy-transform-modifier-3d+set-additive
@@ -6893,6 +6971,7 @@
            #:display-server+window-set-exclusive
            #:display-server+window-set-ime-active
            #:display-server+window-set-ime-position
+           #:display-server+window-set-ime-rect
            #:display-server+window-set-vsync-mode
            #:display-server+window-get-vsync-mode
            #:display-server+window-is-hdr-output-supported
@@ -6998,6 +7077,8 @@
            #:display-server+cursor-set-shape
            #:display-server+cursor-get-shape
            #:display-server+cursor-set-custom-image
+           #:display-server+send-toast-notification
+           #:display-server+hide-toast-notification
            #:display-server+get-swap-cancel-ok
            #:display-server+enable-for-stealing-focus
            #:display-server+dialog-show
@@ -7087,19 +7168,20 @@
            #:enet-packet-peer+is-active
            #:editor-command-palette+add-command
            #:editor-command-palette+remove-command
-           #:editor-context-menu-plugin+%popup-menu
            #:editor-context-menu-plugin+add-menu-shortcut
            #:editor-context-menu-plugin+add-context-menu-item
            #:editor-context-menu-plugin+add-context-menu-item-from-shortcut
            #:editor-context-menu-plugin+add-context-submenu-item
+           #:editor-context-menu-plugin+%get-menu-options
+           #:editor-context-menu-plugin+%popup-menu
+           #:editor-debugger-plugin+get-session
+           #:editor-debugger-plugin+get-sessions
            #:editor-debugger-plugin+%setup-session
            #:editor-debugger-plugin+%has-capture
            #:editor-debugger-plugin+%capture
            #:editor-debugger-plugin+%goto-script-line
            #:editor-debugger-plugin+%breakpoints-cleared-in-tree
            #:editor-debugger-plugin+%breakpoint-set-in-tree
-           #:editor-debugger-plugin+get-session
-           #:editor-debugger-plugin+get-sessions
            #:editor-debugger-session+send-message
            #:editor-debugger-session+toggle-profiler
            #:editor-debugger-session+is-breaked
@@ -7108,9 +7190,6 @@
            #:editor-debugger-session+add-session-tab
            #:editor-debugger-session+remove-session-tab
            #:editor-debugger-session+set-breakpoint
-           #:editor-dock+%update-layout
-           #:editor-dock+%save-layout-to-config
-           #:editor-dock+%load-layout-from-config
            #:editor-dock+open
            #:editor-dock+make-visible
            #:editor-dock+close
@@ -7124,6 +7203,8 @@
            #:editor-dock+is-transient
            #:editor-dock+set-closable
            #:editor-dock+is-closable
+           #:editor-dock+set-allow-switch-screen
+           #:editor-dock+is-allow-switch-screen
            #:editor-dock+set-icon-name
            #:editor-dock+get-icon-name
            #:editor-dock+set-dock-icon
@@ -7138,6 +7219,10 @@
            #:editor-dock+get-default-slot
            #:editor-dock+set-available-layouts
            #:editor-dock+get-available-layouts
+           #:editor-dock+%update-layout-and-slot
+           #:editor-dock+%save-layout-to-config
+           #:editor-dock+%load-layout-from-config
+           #:editor-dock+%update-layout
            #:editor-export-platform+get-os-name
            #:editor-export-platform+create-preset
            #:editor-export-platform+find-export-template
@@ -7165,6 +7250,10 @@
            #:editor-export-platform+ssh-push-to-remote
            #:editor-export-platform+get-internal-export-files
            #:editor-export-platform+get-forced-export-files
+           #:editor-export-platform-extension+set-config-error
+           #:editor-export-platform-extension+get-config-error
+           #:editor-export-platform-extension+set-config-missing-templates
+           #:editor-export-platform-extension+get-config-missing-templates
            #:editor-export-platform-extension+%get-preset-features
            #:editor-export-platform-extension+%is-executable
            #:editor-export-platform-extension+%get-export-options
@@ -7196,10 +7285,28 @@
            #:editor-export-platform-extension+%get-platform-features
            #:editor-export-platform-extension+%get-debug-protocol
            #:editor-export-platform-extension+%initialize
-           #:editor-export-platform-extension+set-config-error
-           #:editor-export-platform-extension+get-config-error
-           #:editor-export-platform-extension+set-config-missing-templates
-           #:editor-export-platform-extension+get-config-missing-templates
+           #:editor-export-plugin+add-shared-object
+           #:editor-export-plugin+add-file
+           #:editor-export-plugin+add-apple-embedded-platform-project-static-lib
+           #:editor-export-plugin+add-apple-embedded-platform-framework
+           #:editor-export-plugin+add-apple-embedded-platform-embedded-framework
+           #:editor-export-plugin+add-apple-embedded-platform-plist-content
+           #:editor-export-plugin+add-apple-embedded-platform-linker-flags
+           #:editor-export-plugin+add-apple-embedded-platform-bundle-file
+           #:editor-export-plugin+add-apple-embedded-platform-cpp-code
+           #:editor-export-plugin+add-apple-embedded-platform-spm-package
+           #:editor-export-plugin+add-ios-project-static-lib
+           #:editor-export-plugin+add-ios-framework
+           #:editor-export-plugin+add-ios-embedded-framework
+           #:editor-export-plugin+add-ios-plist-content
+           #:editor-export-plugin+add-ios-linker-flags
+           #:editor-export-plugin+add-ios-bundle-file
+           #:editor-export-plugin+add-ios-cpp-code
+           #:editor-export-plugin+add-macos-plugin-file
+           #:editor-export-plugin+skip
+           #:editor-export-plugin+get-option
+           #:editor-export-plugin+get-export-preset
+           #:editor-export-plugin+get-export-platform
            #:editor-export-plugin+%export-file
            #:editor-export-plugin+%export-begin
            #:editor-export-plugin+%export-end
@@ -7226,27 +7333,6 @@
            #:editor-export-plugin+%get-android-manifest-application-element-contents
            #:editor-export-plugin+%get-android-manifest-element-contents
            #:editor-export-plugin+%update-android-prebuilt-manifest
-           #:editor-export-plugin+add-shared-object
-           #:editor-export-plugin+add-file
-           #:editor-export-plugin+add-apple-embedded-platform-project-static-lib
-           #:editor-export-plugin+add-apple-embedded-platform-framework
-           #:editor-export-plugin+add-apple-embedded-platform-embedded-framework
-           #:editor-export-plugin+add-apple-embedded-platform-plist-content
-           #:editor-export-plugin+add-apple-embedded-platform-linker-flags
-           #:editor-export-plugin+add-apple-embedded-platform-bundle-file
-           #:editor-export-plugin+add-apple-embedded-platform-cpp-code
-           #:editor-export-plugin+add-ios-project-static-lib
-           #:editor-export-plugin+add-ios-framework
-           #:editor-export-plugin+add-ios-embedded-framework
-           #:editor-export-plugin+add-ios-plist-content
-           #:editor-export-plugin+add-ios-linker-flags
-           #:editor-export-plugin+add-ios-bundle-file
-           #:editor-export-plugin+add-ios-cpp-code
-           #:editor-export-plugin+add-macos-plugin-file
-           #:editor-export-plugin+skip
-           #:editor-export-plugin+get-option
-           #:editor-export-plugin+get-export-preset
-           #:editor-export-plugin+get-export-platform
            #:editor-export-preset+has
            #:editor-export-preset+get-files-to-export
            #:editor-export-preset+get-customized-files
@@ -7269,6 +7355,7 @@
            #:editor-export-preset+get-encrypt-pck
            #:editor-export-preset+get-encrypt-directory
            #:editor-export-preset+get-encryption-key
+           #:editor-export-preset+resolve-encryption-key
            #:editor-export-preset+get-script-export-mode
            #:editor-export-preset+get-or-env
            #:editor-export-preset+get-version
@@ -7313,6 +7400,7 @@
            #:editor-file-system-import-format-support-query+%is-active
            #:editor-file-system-import-format-support-query+%get-file-extensions
            #:editor-file-system-import-format-support-query+%query
+           #:editor-import-plugin+append-import-external-resource
            #:editor-import-plugin+%get-importer-name
            #:editor-import-plugin+%get-visible-name
            #:editor-import-plugin+%get-preset-count
@@ -7327,7 +7415,6 @@
            #:editor-import-plugin+%get-option-visibility
            #:editor-import-plugin+%import
            #:editor-import-plugin+%can-import-threaded
-           #:editor-import-plugin+append-import-external-resource
            #:editor-inspector+edit
            #:editor-inspector+get-selected-path
            #:editor-inspector+get-edited-object
@@ -7336,15 +7423,18 @@
            #:editor-inspector+expand-revertable
            #:editor-inspector+instantiate-property-editor
            #:editor-inspector+create-default-inspector
+           #:editor-inspector+set-property-clipboard
+           #:editor-inspector+get-property-clipboard
+           #:editor-inspector-plugin+add-custom-control
+           #:editor-inspector-plugin+add-property-editor
+           #:editor-inspector-plugin+add-property-editor-for-multiple-properties
            #:editor-inspector-plugin+%can-handle
            #:editor-inspector-plugin+%parse-begin
            #:editor-inspector-plugin+%parse-category
            #:editor-inspector-plugin+%parse-group
            #:editor-inspector-plugin+%parse-property
            #:editor-inspector-plugin+%parse-end
-           #:editor-inspector-plugin+add-custom-control
-           #:editor-inspector-plugin+add-property-editor
-           #:editor-inspector-plugin+add-property-editor-for-multiple-properties
+           #:editor-interface+is-exiting
            #:editor-interface+restart-editor
            #:editor-interface+get-command-palette
            #:editor-interface+get-resource-filesystem
@@ -7354,16 +7444,18 @@
            #:editor-interface+get-editor-settings
            #:editor-interface+get-editor-toaster
            #:editor-interface+get-editor-undo-redo
+           #:editor-interface+get-scene-paint-2d
            #:editor-interface+make-mesh-previews
            #:editor-interface+set-plugin-enabled
            #:editor-interface+is-plugin-enabled
            #:editor-interface+get-editor-theme
            #:editor-interface+get-base-control
-           #:editor-interface+get-editor-main-screen
            #:editor-interface+get-script-editor
            #:editor-interface+get-editor-viewport-2d
            #:editor-interface+get-editor-viewport-3d
+           #:editor-interface+get-editor-main-screen
            #:editor-interface+set-main-screen-editor
+           #:editor-interface+get-dock-by-name
            #:editor-interface+set-distraction-free-mode
            #:editor-interface+is-distraction-free-mode-enabled
            #:editor-interface+is-multi-window-enabled
@@ -7416,18 +7508,6 @@
            #:editor-interface+get-playing-scene
            #:editor-interface+set-movie-maker-enabled
            #:editor-interface+is-movie-maker-enabled
-           #:editor-node-3dgizmo+%redraw
-           #:editor-node-3dgizmo+%get-handle-name
-           #:editor-node-3dgizmo+%is-handle-highlighted
-           #:editor-node-3dgizmo+%get-handle-value
-           #:editor-node-3dgizmo+%begin-handle-action
-           #:editor-node-3dgizmo+%set-handle
-           #:editor-node-3dgizmo+%commit-handle
-           #:editor-node-3dgizmo+%subgizmos-intersect-ray
-           #:editor-node-3dgizmo+%subgizmos-intersect-frustum
-           #:editor-node-3dgizmo+%set-subgizmo-transform
-           #:editor-node-3dgizmo+%get-subgizmo-transform
-           #:editor-node-3dgizmo+%commit-subgizmos
            #:editor-node-3dgizmo+add-lines
            #:editor-node-3dgizmo+add-mesh
            #:editor-node-3dgizmo+add-collision-segments
@@ -7441,6 +7521,24 @@
            #:editor-node-3dgizmo+set-hidden
            #:editor-node-3dgizmo+is-subgizmo-selected
            #:editor-node-3dgizmo+get-subgizmo-selection
+           #:editor-node-3dgizmo+is-selected
+           #:editor-node-3dgizmo+%redraw
+           #:editor-node-3dgizmo+%get-handle-name
+           #:editor-node-3dgizmo+%is-handle-highlighted
+           #:editor-node-3dgizmo+%get-handle-value
+           #:editor-node-3dgizmo+%begin-handle-action
+           #:editor-node-3dgizmo+%set-handle
+           #:editor-node-3dgizmo+%commit-handle
+           #:editor-node-3dgizmo+%subgizmos-intersect-ray
+           #:editor-node-3dgizmo+%subgizmos-intersect-frustum
+           #:editor-node-3dgizmo+%set-subgizmo-transform
+           #:editor-node-3dgizmo+%get-subgizmo-transform
+           #:editor-node-3dgizmo+%commit-subgizmos
+           #:editor-node-3dgizmo-plugin+create-material
+           #:editor-node-3dgizmo-plugin+create-icon-material
+           #:editor-node-3dgizmo-plugin+create-handle-material
+           #:editor-node-3dgizmo-plugin+add-material
+           #:editor-node-3dgizmo-plugin+get-material
            #:editor-node-3dgizmo-plugin+%has-gizmo
            #:editor-node-3dgizmo-plugin+%create-gizmo
            #:editor-node-3dgizmo-plugin+%get-gizmo-name
@@ -7460,42 +7558,12 @@
            #:editor-node-3dgizmo-plugin+%get-subgizmo-transform
            #:editor-node-3dgizmo-plugin+%set-subgizmo-transform
            #:editor-node-3dgizmo-plugin+%commit-subgizmos
-           #:editor-node-3dgizmo-plugin+create-material
-           #:editor-node-3dgizmo-plugin+create-icon-material
-           #:editor-node-3dgizmo-plugin+create-handle-material
-           #:editor-node-3dgizmo-plugin+add-material
-           #:editor-node-3dgizmo-plugin+get-material
            #:editor-paths+get-data-dir
            #:editor-paths+get-config-dir
            #:editor-paths+get-cache-dir
            #:editor-paths+is-self-contained
            #:editor-paths+get-self-contained-file
            #:editor-paths+get-project-settings-dir
-           #:editor-plugin+%forward-canvas-gui-input
-           #:editor-plugin+%forward-canvas-draw-over-viewport
-           #:editor-plugin+%forward-canvas-force-draw-over-viewport
-           #:editor-plugin+%forward-3d-gui-input
-           #:editor-plugin+%forward-3d-draw-over-viewport
-           #:editor-plugin+%forward-3d-force-draw-over-viewport
-           #:editor-plugin+%get-plugin-name
-           #:editor-plugin+%get-plugin-icon
-           #:editor-plugin+%has-main-screen
-           #:editor-plugin+%make-visible
-           #:editor-plugin+%edit
-           #:editor-plugin+%handles
-           #:editor-plugin+%get-state
-           #:editor-plugin+%set-state
-           #:editor-plugin+%clear
-           #:editor-plugin+%get-unsaved-status
-           #:editor-plugin+%save-external-data
-           #:editor-plugin+%apply-changes
-           #:editor-plugin+%get-breakpoints
-           #:editor-plugin+%set-window-layout
-           #:editor-plugin+%get-window-layout
-           #:editor-plugin+%build
-           #:editor-plugin+%run-scene
-           #:editor-plugin+%enable-plugin
-           #:editor-plugin+%disable-plugin
            #:editor-plugin+add-dock
            #:editor-plugin+remove-dock
            #:editor-plugin+add-control-to-container
@@ -7524,16 +7592,10 @@
            #:editor-plugin+remove-translation-parser-plugin
            #:editor-plugin+add-import-plugin
            #:editor-plugin+remove-import-plugin
-           #:editor-plugin+add-scene-format-importer-plugin
-           #:editor-plugin+remove-scene-format-importer-plugin
-           #:editor-plugin+add-scene-post-import-plugin
-           #:editor-plugin+remove-scene-post-import-plugin
            #:editor-plugin+add-export-plugin
            #:editor-plugin+remove-export-plugin
            #:editor-plugin+add-export-platform
            #:editor-plugin+remove-export-platform
-           #:editor-plugin+add-node-3d-gizmo-plugin
-           #:editor-plugin+remove-node-3d-gizmo-plugin
            #:editor-plugin+add-inspector-plugin
            #:editor-plugin+remove-inspector-plugin
            #:editor-plugin+add-resource-conversion-plugin
@@ -7542,13 +7604,42 @@
            #:editor-plugin+set-force-draw-over-forwarding-enabled
            #:editor-plugin+add-context-menu-plugin
            #:editor-plugin+remove-context-menu-plugin
+           #:editor-plugin+add-node-3d-gizmo-plugin
+           #:editor-plugin+remove-node-3d-gizmo-plugin
+           #:editor-plugin+add-scene-format-importer-plugin
+           #:editor-plugin+remove-scene-format-importer-plugin
+           #:editor-plugin+add-scene-post-import-plugin
+           #:editor-plugin+remove-scene-post-import-plugin
            #:editor-plugin+get-editor-interface
            #:editor-plugin+get-script-create-dialog
            #:editor-plugin+add-debugger-plugin
            #:editor-plugin+remove-debugger-plugin
            #:editor-plugin+get-plugin-version
-           #:editor-property+%update-property
-           #:editor-property+%set-read-only
+           #:editor-plugin+%forward-canvas-gui-input
+           #:editor-plugin+%forward-canvas-draw-over-viewport
+           #:editor-plugin+%forward-canvas-force-draw-over-viewport
+           #:editor-plugin+%forward-3d-gui-input
+           #:editor-plugin+%forward-3d-draw-over-viewport
+           #:editor-plugin+%forward-3d-force-draw-over-viewport
+           #:editor-plugin+%get-plugin-name
+           #:editor-plugin+%get-plugin-icon
+           #:editor-plugin+%has-main-screen
+           #:editor-plugin+%make-visible
+           #:editor-plugin+%edit
+           #:editor-plugin+%handles
+           #:editor-plugin+%get-state
+           #:editor-plugin+%set-state
+           #:editor-plugin+%clear
+           #:editor-plugin+%get-unsaved-status
+           #:editor-plugin+%save-external-data
+           #:editor-plugin+%apply-changes
+           #:editor-plugin+%get-breakpoints
+           #:editor-plugin+%set-window-layout
+           #:editor-plugin+%get-window-layout
+           #:editor-plugin+%build
+           #:editor-plugin+%run-scene
+           #:editor-plugin+%enable-plugin
+           #:editor-plugin+%disable-plugin
            #:editor-property+set-label
            #:editor-property+get-label
            #:editor-property+set-read-only
@@ -7584,11 +7675,11 @@
            #:editor-property+set-object-and-property
            #:editor-property+set-label-reference
            #:editor-property+emit-changed
+           #:editor-property+%update-property
+           #:editor-property+%set-read-only
            #:editor-resource-conversion-plugin+%converts-to
            #:editor-resource-conversion-plugin+%handles
            #:editor-resource-conversion-plugin+%convert
-           #:editor-resource-picker+%set-create-options
-           #:editor-resource-picker+%handle-menu-selected
            #:editor-resource-picker+set-base-type
            #:editor-resource-picker+get-base-type
            #:editor-resource-picker+get-allowed-types
@@ -7599,28 +7690,33 @@
            #:editor-resource-picker+set-toggle-pressed
            #:editor-resource-picker+set-editable
            #:editor-resource-picker+is-editable
+           #:editor-resource-picker+%set-create-options
+           #:editor-resource-picker+%handle-menu-selected
            #:editor-resource-preview+queue-resource-preview
            #:editor-resource-preview+queue-edited-resource-preview
            #:editor-resource-preview+add-preview-generator
            #:editor-resource-preview+remove-preview-generator
            #:editor-resource-preview+check-for-invalidation
+           #:editor-resource-preview-generator+request-draw-and-wait
            #:editor-resource-preview-generator+%handles
            #:editor-resource-preview-generator+%generate
            #:editor-resource-preview-generator+%generate-from-path
            #:editor-resource-preview-generator+%generate-small-preview-automatically
            #:editor-resource-preview-generator+%can-generate-small-preview
-           #:editor-resource-preview-generator+request-draw-and-wait
+           #:editor-resource-tooltip-plugin+request-thumbnail
            #:editor-resource-tooltip-plugin+%handles
            #:editor-resource-tooltip-plugin+%make-tooltip-for-path
-           #:editor-resource-tooltip-plugin+request-thumbnail
+           #:editor-scene-format-importer+add-import-option
+           #:editor-scene-format-importer+add-import-option-advanced
            #:editor-scene-format-importer+%get-extensions
            #:editor-scene-format-importer+%import-scene
            #:editor-scene-format-importer+%get-import-options
            #:editor-scene-format-importer+%get-option-visibility
-           #:editor-scene-format-importer+add-import-option
-           #:editor-scene-format-importer+add-import-option-advanced
-           #:editor-scene-post-import+%post-import
            #:editor-scene-post-import+get-source-file
+           #:editor-scene-post-import+%post-import
+           #:editor-scene-post-import-plugin+get-option-value
+           #:editor-scene-post-import-plugin+add-import-option
+           #:editor-scene-post-import-plugin+add-import-option-advanced
            #:editor-scene-post-import-plugin+%get-internal-import-options
            #:editor-scene-post-import-plugin+%get-internal-option-visibility
            #:editor-scene-post-import-plugin+%get-internal-option-update-view-required
@@ -7629,13 +7725,10 @@
            #:editor-scene-post-import-plugin+%get-option-visibility
            #:editor-scene-post-import-plugin+%pre-process
            #:editor-scene-post-import-plugin+%post-process
-           #:editor-scene-post-import-plugin+get-option-value
-           #:editor-scene-post-import-plugin+add-import-option
-           #:editor-scene-post-import-plugin+add-import-option-advanced
-           #:editor-script+%run
            #:editor-script+add-root-node
            #:editor-script+get-scene
            #:editor-script+get-editor-interface
+           #:editor-script+%run
            #:editor-script-picker+set-script-owner
            #:editor-script-picker+get-script-owner
            #:editor-selection+clear
@@ -7702,6 +7795,14 @@
            #:editor-undo-redo-manager+get-object-history-id
            #:editor-undo-redo-manager+get-history-undo-redo
            #:editor-undo-redo-manager+clear-history
+           #:editor-vcsinterface+create-diff-line
+           #:editor-vcsinterface+create-diff-hunk
+           #:editor-vcsinterface+create-diff-file
+           #:editor-vcsinterface+create-commit
+           #:editor-vcsinterface+create-status-file
+           #:editor-vcsinterface+add-diff-hunks-into-diff-file
+           #:editor-vcsinterface+add-line-diffs-into-diff-hunk
+           #:editor-vcsinterface+popup-error
            #:editor-vcsinterface+%initialize
            #:editor-vcsinterface+%set-credentials
            #:editor-vcsinterface+%get-modified-files-data
@@ -7726,14 +7827,6 @@
            #:editor-vcsinterface+%push
            #:editor-vcsinterface+%fetch
            #:editor-vcsinterface+%get-line-diff
-           #:editor-vcsinterface+create-diff-line
-           #:editor-vcsinterface+create-diff-hunk
-           #:editor-vcsinterface+create-diff-file
-           #:editor-vcsinterface+create-commit
-           #:editor-vcsinterface+create-status-file
-           #:editor-vcsinterface+add-diff-hunks-into-diff-file
-           #:editor-vcsinterface+add-line-diffs-into-diff-hunk
-           #:editor-vcsinterface+popup-error
            #:encoded-object-as-id+set-object-id
            #:encoded-object-as-id+get-object-id
            #:engine+set-physics-ticks-per-second
@@ -8133,8 +8226,6 @@
            #:file-dialog+set-current-dir
            #:file-dialog+set-current-file
            #:file-dialog+set-current-path
-           #:file-dialog+set-mode-overrides-title
-           #:file-dialog+is-mode-overriding-title
            #:file-dialog+set-file-mode
            #:file-dialog+get-file-mode
            #:file-dialog+set-display-mode
@@ -8160,6 +8251,8 @@
            #:file-dialog+set-get-thumbnail-callback
            #:file-dialog+popup-file-dialog
            #:file-dialog+invalidate
+           #:file-dialog+set-mode-overrides-title
+           #:file-dialog+is-mode-overriding-title
            #:file-system-dock+navigate-to-path
            #:file-system-dock+add-resource-tooltip-plugin
            #:file-system-dock+remove-resource-tooltip-plugin
@@ -8209,6 +8302,8 @@
            #:foldable-container+set-title-position
            #:foldable-container+get-title-position
            #:foldable-container+add-title-bar-control
+           #:foldable-container+get-title-bar-control
+           #:foldable-container+get-title-bar-control-count
            #:foldable-container+remove-title-bar-control
            #:foldable-group+get-expanded-container
            #:foldable-group+get-containers
@@ -8376,6 +8471,31 @@
            #:font-variation+get-palette-custom-colors
            #:font-variation+set-palette-custom-colors
            #:framebuffer-cache-rd+get-cache-multipass
+           #:fuzzy-search+set-start-offset
+           #:fuzzy-search+get-start-offset
+           #:fuzzy-search+set-max-results
+           #:fuzzy-search+get-max-results
+           #:fuzzy-search+set-max-misses
+           #:fuzzy-search+get-max-misses
+           #:fuzzy-search+set-use-exact-tokens
+           #:fuzzy-search+get-use-exact-tokens
+           #:fuzzy-search+set-case-sensitive
+           #:fuzzy-search+get-case-sensitive
+           #:fuzzy-search+set-filter-low-scores
+           #:fuzzy-search+get-filter-low-scores
+           #:fuzzy-search+set-filter-factor
+           #:fuzzy-search+get-filter-factor
+           #:fuzzy-search+set-filter-cutoff
+           #:fuzzy-search+get-filter-cutoff
+           #:fuzzy-search+search
+           #:fuzzy-search+search-all
+           #:fuzzy-search-match+set-target
+           #:fuzzy-search-match+get-target
+           #:fuzzy-search-match+set-score
+           #:fuzzy-search-match+get-score
+           #:fuzzy-search-match+set-original-index
+           #:fuzzy-search-match+get-original-index
+           #:fuzzy-search-match+get-matched-substrings
            #:gdextension+is-library-open
            #:gdextension+get-minimum-library-initialization-level
            #:gdextension-manager+load-extension
@@ -8408,10 +8528,7 @@
            #:gdscript-text-document+rename
            #:gdscript-text-document+preparerename
            #:gdscript-text-document+references
-           #:gdscript-text-document+foldingrange
-           #:gdscript-text-document+codelens
            #:gdscript-text-document+documentlink
-           #:gdscript-text-document+colorpresentation
            #:gdscript-text-document+hover
            #:gdscript-text-document+definition
            #:gdscript-text-document+declaration
@@ -8960,6 +9077,10 @@
            #:generic-6dofjoint-3d+get-flag-y
            #:generic-6dofjoint-3d+set-flag-z
            #:generic-6dofjoint-3d+get-flag-z
+           #:generic-6dofjoint-3d+set-angular-target-rotation
+           #:generic-6dofjoint-3d+get-angular-target-rotation
+           #:generic-6dofjoint-3d+has-target-rotation
+           #:generic-6dofjoint-3d+clear-angular-target-rotation
            #:geometry-2d+is-point-in-circle
            #:geometry-2d+segment-intersects-circle
            #:geometry-2d+segment-intersects-segment
@@ -9076,10 +9197,6 @@
            #:gradient-texture-2d+get-fill-to
            #:gradient-texture-2d+set-repeat
            #:gradient-texture-2d+get-repeat
-           #:graph-edit+%is-in-input-hotzone
-           #:graph-edit+%is-in-output-hotzone
-           #:graph-edit+%get-connection-line
-           #:graph-edit+%is-node-hover-valid
            #:graph-edit+connect-node
            #:graph-edit+is-node-connected
            #:graph-edit+disconnect-node
@@ -9155,6 +9272,10 @@
            #:graph-edit+get-menu-hbox
            #:graph-edit+arrange-nodes
            #:graph-edit+set-selected
+           #:graph-edit+%is-in-input-hotzone
+           #:graph-edit+%is-in-output-hotzone
+           #:graph-edit+%get-connection-line
+           #:graph-edit+%is-node-hover-valid
            #:graph-element+set-resizable
            #:graph-element+is-resizable
            #:graph-element+set-draggable
@@ -9180,7 +9301,6 @@
            #:graph-frame+is-tint-color-enabled
            #:graph-frame+set-tint-color
            #:graph-frame+get-tint-color
-           #:graph-node+%draw-port
            #:graph-node+set-title
            #:graph-node+get-title
            #:graph-node+get-titlebar-hbox
@@ -9223,6 +9343,7 @@
            #:graph-node+get-output-port-type
            #:graph-node+get-output-port-color
            #:graph-node+get-output-port-slot
+           #:graph-node+%draw-port
            #:grid-container+set-columns
            #:grid-container+get-columns
            #:grid-map+set-collision-layer
@@ -9281,6 +9402,10 @@
            #:grid-map+get-bake-mesh-instance
            #:grid-map+clear-baked-meshes
            #:grid-map+make-baked-meshes
+           #:grid-map+set-debug-show-octants
+           #:grid-map+get-debug-show-octants
+           #:grid-map+set-debug-octant-color
+           #:grid-map+get-debug-octant-color
            #:grid-map-editor-plugin+get-current-grid-map
            #:grid-map-editor-plugin+set-selection
            #:grid-map-editor-plugin+clear-selection
@@ -9333,6 +9458,10 @@
            #:httprequest+get-max-redirects
            #:httprequest+set-download-file
            #:httprequest+get-download-file
+           #:httprequest+set-keep-partial-download
+           #:httprequest+is-keeping-partial-download
+           #:httprequest+set-append-to-download-file
+           #:httprequest+is-appending-to-download-file
            #:httprequest+get-downloaded-bytes
            #:httprequest+get-body-size
            #:httprequest+set-timeout
@@ -9449,10 +9578,10 @@
            #:image+load-exr-from-buffer
            #:image+load-svg-from-buffer
            #:image+load-svg-from-string
-           #:image-format-loader-extension+%get-recognized-extensions
-           #:image-format-loader-extension+%load-image
            #:image-format-loader-extension+add-format-loader
            #:image-format-loader-extension+remove-format-loader
+           #:image-format-loader-extension+%get-recognized-extensions
+           #:image-format-loader-extension+%load-image
            #:image-texture+create-from-image
            #:image-texture+set-image
            #:image-texture+update
@@ -9554,6 +9683,7 @@
            #:input+get-accelerometer
            #:input+get-magnetometer
            #:input+get-gyroscope
+           #:input+get-device-orientation
            #:input+get-joy-accelerometer
            #:input+get-joy-gravity
            #:input+get-joy-gyroscope
@@ -9568,10 +9698,17 @@
            #:input+set-joy-motion-sensors-calibration
            #:input+is-joy-motion-sensors-calibrated
            #:input+is-joy-motion-sensors-calibrating
+           #:input+set-joy-motion-sensors-auto-calibration-enabled
+           #:input+is-joy-motion-sensors-auto-calibration-enabled
+           #:input+get-joy-touchpad-finger-position
+           #:input+get-joy-touchpad-finger-pressure
+           #:input+get-joy-touchpad-fingers
+           #:input+get-joy-num-touchpads
            #:input+set-gravity
            #:input+set-accelerometer
            #:input+set-magnetometer
            #:input+set-gyroscope
+           #:input+set-device-orientation
            #:input+set-joy-light
            #:input+has-joy-light
            #:input+get-last-mouse-velocity
@@ -9721,6 +9858,8 @@
            #:input-event-screen-touch+set-canceled
            #:input-event-screen-touch+set-double-tap
            #:input-event-screen-touch+is-double-tap
+           #:input-event-screen-touch+set-long-press
+           #:input-event-screen-touch+is-long-press
            #:input-event-shortcut+set-shortcut
            #:input-event-shortcut+get-shortcut
            #:input-event-with-modifiers+set-command-or-control-autoremap
@@ -9859,6 +9998,8 @@
            #:iterate-ik3d+get-joint-limitation-right-axis-vector
            #:iterate-ik3d+set-joint-limitation-rotation-offset
            #:iterate-ik3d+get-joint-limitation-rotation-offset
+           #:iterate-ik3d+set-joint-use-rest-for-limitation
+           #:iterate-ik3d+is-joint-using-rest-for-limitation
            #:jnisingleton+has-java-method
            #:json+stringify
            #:json+parse-string
@@ -9992,6 +10133,13 @@
            #:label+get-structured-text-bidi-override
            #:label+set-structured-text-bidi-override-options
            #:label+get-structured-text-bidi-override-options
+           #:label+set-resize-font-to-fit
+           #:label+is-resize-font-to-fit-enabled
+           #:label+set-minimum-font-size
+           #:label+get-minimum-font-size
+           #:label+set-maximum-font-size
+           #:label+get-maximum-font-size
+           #:label+get-rendered-font-size
            #:label+get-character-bounds
            #:label-3d+set-horizontal-alignment
            #:label-3d+get-horizontal-alignment
@@ -10150,6 +10298,8 @@
            #:light-3d+get-shadow-reverse-cull-face
            #:light-3d+set-shadow-caster-mask
            #:light-3d+get-shadow-caster-mask
+           #:light-3d+set-allow-contact-shadows
+           #:light-3d+get-allow-contact-shadows
            #:light-3d+set-bake-mode
            #:light-3d+get-bake-mode
            #:light-3d+set-projector
@@ -10207,6 +10357,8 @@
            #:lightmap-gi+is-using-texture-for-bounces
            #:lightmap-gi+set-camera-attributes
            #:lightmap-gi+get-camera-attributes
+           #:lightmap-gi+set-specular-intensity
+           #:lightmap-gi+get-specular-intensity
            #:lightmap-gidata+set-lightmap-textures
            #:lightmap-gidata+get-lightmap-textures
            #:lightmap-gidata+set-shadowmask-textures
@@ -10422,6 +10574,8 @@
            #:look-at-modifier-3d+is-using-angle-limitation
            #:look-at-modifier-3d+set-symmetry-limitation
            #:look-at-modifier-3d+is-limitation-symmetry
+           #:look-at-modifier-3d+set-use-rest-for-limitation
+           #:look-at-modifier-3d+is-using-rest-for-limitation
            #:look-at-modifier-3d+set-primary-limit-angle
            #:look-at-modifier-3d+get-primary-limit-angle
            #:look-at-modifier-3d+set-primary-damp-threshold
@@ -10463,16 +10617,16 @@
            #:marshalls+base64-to-raw
            #:marshalls+utf8-to-base64
            #:marshalls+base64-to-utf8
-           #:material+%get-shader-rid
-           #:material+%get-shader-mode
-           #:material+%can-do-next-pass
-           #:material+%can-use-render-priority
            #:material+set-next-pass
            #:material+get-next-pass
            #:material+set-render-priority
            #:material+get-render-priority
            #:material+inspect-native-shader-code
            #:material+create-placeholder
+           #:material+%get-shader-rid
+           #:material+%get-shader-mode
+           #:material+%can-do-next-pass
+           #:material+%can-use-render-priority
            #:menu-bar+set-switch-on-hover
            #:menu-bar+is-switch-on-hover
            #:menu-bar+set-disable-shortcuts
@@ -10504,6 +10658,20 @@
            #:menu-button+set-disable-shortcuts
            #:menu-button+set-item-count
            #:menu-button+get-item-count
+           #:mesh+set-lightmap-size-hint
+           #:mesh+get-lightmap-size-hint
+           #:mesh+get-aabb
+           #:mesh+get-faces
+           #:mesh+get-surface-count
+           #:mesh+surface-get-arrays
+           #:mesh+surface-get-blend-shape-arrays
+           #:mesh+surface-set-material
+           #:mesh+surface-get-material
+           #:mesh+create-placeholder
+           #:mesh+create-outline
+           #:mesh+generate-triangle-mesh
+           #:mesh+create-trimesh-shape
+           #:mesh+create-convex-shape
            #:mesh+%get-surface-count
            #:mesh+%surface-get-array-len
            #:mesh+%surface-get-array-index-len
@@ -10518,20 +10686,6 @@
            #:mesh+%get-blend-shape-name
            #:mesh+%set-blend-shape-name
            #:mesh+%get-aabb
-           #:mesh+set-lightmap-size-hint
-           #:mesh+get-lightmap-size-hint
-           #:mesh+get-aabb
-           #:mesh+get-faces
-           #:mesh+get-surface-count
-           #:mesh+surface-get-arrays
-           #:mesh+surface-get-blend-shape-arrays
-           #:mesh+surface-set-material
-           #:mesh+surface-get-material
-           #:mesh+create-placeholder
-           #:mesh+create-trimesh-shape
-           #:mesh+create-convex-shape
-           #:mesh+create-outline
-           #:mesh+generate-triangle-mesh
            #:mesh-convex-decomposition-settings+set-max-concavity
            #:mesh-convex-decomposition-settings+get-max-concavity
            #:mesh-convex-decomposition-settings+set-symmetry-planes-clipping-bias
@@ -10623,6 +10777,7 @@
            #:mesh-instance-3d+bake-mesh-from-current-skeleton-pose
            #:mesh-library+create-item
            #:mesh-library+set-item-name
+           #:mesh-library+set-item-category
            #:mesh-library+set-item-mesh
            #:mesh-library+set-item-mesh-transform
            #:mesh-library+set-item-mesh-cast-shadow
@@ -10632,6 +10787,7 @@
            #:mesh-library+set-item-shapes
            #:mesh-library+set-item-preview
            #:mesh-library+get-item-name
+           #:mesh-library+get-item-category
            #:mesh-library+get-item-mesh
            #:mesh-library+get-item-mesh-transform
            #:mesh-library+get-item-mesh-cast-shadow
@@ -10691,6 +10847,7 @@
            #:modifier-bone-target-3d+get-bone-name
            #:modifier-bone-target-3d+set-bone
            #:modifier-bone-target-3d+get-bone
+           #:movie-writer+add-writer
            #:movie-writer+%get-audio-mix-rate
            #:movie-writer+%get-audio-speaker-mode
            #:movie-writer+%handles-file
@@ -10698,7 +10855,6 @@
            #:movie-writer+%write-begin
            #:movie-writer+%write-frame
            #:movie-writer+%write-end
-           #:movie-writer+add-writer
            #:multi-mesh+set-mesh
            #:multi-mesh+get-mesh
            #:multi-mesh+set-use-colors
@@ -10861,6 +11017,7 @@
            #:native-menu+find-item-index-with-tag
            #:native-menu+find-item-index-with-submenu
            #:native-menu+is-item-checked
+           #:native-menu+is-item-indeterminate
            #:native-menu+is-item-checkable
            #:native-menu+is-item-radio-checkable
            #:native-menu+get-item-callback
@@ -10877,6 +11034,7 @@
            #:native-menu+get-item-icon
            #:native-menu+get-item-indentation-level
            #:native-menu+set-item-checked
+           #:native-menu+set-item-indeterminate
            #:native-menu+set-item-checkable
            #:native-menu+set-item-radio-checkable
            #:native-menu+set-item-callback
@@ -11715,18 +11873,6 @@
            #:nine-patch-rect+get-h-axis-stretch-mode
            #:nine-patch-rect+set-v-axis-stretch-mode
            #:nine-patch-rect+get-v-axis-stretch-mode
-           #:node+%process
-           #:node+%physics-process
-           #:node+%enter-tree
-           #:node+%exit-tree
-           #:node+%ready
-           #:node+%get-configuration-warnings
-           #:node+%get-accessibility-configuration-warnings
-           #:node+%input
-           #:node+%shortcut-input
-           #:node+%unhandled-input
-           #:node+%unhandled-key-input
-           #:node+%get-focused-accessibility-element
            #:node+print-orphan-nodes
            #:node+get-orphan-node-ids
            #:node+add-sibling
@@ -11848,6 +11994,18 @@
            #:node+call-thread-safe
            #:node+set-thread-safe
            #:node+notify-thread-safe
+           #:node+%process
+           #:node+%physics-process
+           #:node+%enter-tree
+           #:node+%exit-tree
+           #:node+%ready
+           #:node+%get-configuration-warnings
+           #:node+%get-accessibility-configuration-warnings
+           #:node+%input
+           #:node+%shortcut-input
+           #:node+%unhandled-input
+           #:node+%unhandled-key-input
+           #:node+%get-focused-accessibility-element
            #:node-2d+set-position
            #:node-2d+set-rotation
            #:node-2d+set-rotation-degrees
@@ -12050,6 +12208,7 @@
            #:os+delay-usec
            #:os+delay-msec
            #:os+get-locale
+           #:os+get-preferred-locales
            #:os+get-locale-language
            #:os+get-model-name
            #:os+is-userfs-persistent
@@ -12170,6 +12329,7 @@
            #:open-xrapiextension+end-debug-label-region
            #:open-xrapiextension+insert-debug-label
            #:open-xrapiextension+get-view-count
+           #:open-xrapiextension+get-primary-view-count
            #:open-xrapiextension+get-view-configuration
            #:open-xrapiextension+is-initialized
            #:open-xrapiextension+is-running
@@ -12331,6 +12491,8 @@
            #:open-xrdpad-binding-modifier+get-on-haptic
            #:open-xrdpad-binding-modifier+set-off-haptic
            #:open-xrdpad-binding-modifier+get-off-haptic
+           #:open-xrextension-wrapper+get-openxr-api
+           #:open-xrextension-wrapper+register-extension-wrapper
            #:open-xrextension-wrapper+%get-requested-extensions
            #:open-xrextension-wrapper+%set-system-properties-and-get-next-pointer
            #:open-xrextension-wrapper+%set-instance-create-info-and-get-next-pointer
@@ -12342,7 +12504,9 @@
            #:open-xrextension-wrapper+%set-frame-end-info-and-get-next-pointer
            #:open-xrextension-wrapper+%set-projection-layer-and-get-next-pointer
            #:open-xrextension-wrapper+%set-view-locate-info-and-get-next-pointer
+           #:open-xrextension-wrapper+%set-spatial-container-views-locate-info-and-get-next-pointer
            #:open-xrextension-wrapper+%set-reference-space-create-info-and-get-next-pointer
+           #:open-xrextension-wrapper+%set-spatial-container-create-info-and-get-next-pointer
            #:open-xrextension-wrapper+%prepare-view-configuration
            #:open-xrextension-wrapper+%set-view-configuration-and-get-next-pointer
            #:open-xrextension-wrapper+%print-view-configuration-info
@@ -12376,8 +12540,10 @@
            #:open-xrextension-wrapper+%get-viewport-composition-layer-extension-property-defaults
            #:open-xrextension-wrapper+%on-viewport-composition-layer-destroyed
            #:open-xrextension-wrapper+%set-android-surface-swapchain-create-info-and-get-next-pointer
-           #:open-xrextension-wrapper+get-openxr-api
-           #:open-xrextension-wrapper+register-extension-wrapper
+           #:open-xrextension-wrapper+%get-camera-projections
+           #:open-xrextension-wrapper+%get-camera-offsets
+           #:open-xrfoveated-inset-viewport+get-xr-origin3d
+           #:open-xrfoveated-inset-viewport+get-xr-camera3d
            #:open-xrframe-synthesis-extension+is-available
            #:open-xrframe-synthesis-extension+is-enabled
            #:open-xrframe-synthesis-extension+set-enabled
@@ -12441,8 +12607,10 @@
            #:open-xrinterface+get-session-state
            #:open-xrinterface+is-user-presence-supported
            #:open-xrinterface+is-user-present
+           #:open-xrinterface+get-active-view-configuration
            #:open-xrinterface+get-display-refresh-rate
            #:open-xrinterface+set-display-refresh-rate
+           #:open-xrinterface+get-recommended-target-size
            #:open-xrinterface+get-render-target-size-multiplier
            #:open-xrinterface+set-render-target-size-multiplier
            #:open-xrinterface+is-foveation-supported
@@ -12491,6 +12659,8 @@
            #:open-xrplane-tracker+set-mesh-data
            #:open-xrplane-tracker+clear-mesh-data
            #:open-xrplane-tracker+get-mesh-offset
+           #:open-xrplane-tracker+get-vertices
+           #:open-xrplane-tracker+get-indices
            #:open-xrplane-tracker+get-mesh
            #:open-xrplane-tracker+get-shape
            #:open-xrrender-model+get-top-level-path
@@ -12533,10 +12703,10 @@
            #:open-xrspatial-capability-configuration-aruco+get-enabled-components
            #:open-xrspatial-capability-configuration-aruco+set-aruco-dict
            #:open-xrspatial-capability-configuration-aruco+get-aruco-dict
-           #:open-xrspatial-capability-configuration-base-header+%has-valid-configuration
-           #:open-xrspatial-capability-configuration-base-header+%get-configuration
            #:open-xrspatial-capability-configuration-base-header+has-valid-configuration
            #:open-xrspatial-capability-configuration-base-header+get-configuration
+           #:open-xrspatial-capability-configuration-base-header+%has-valid-configuration
+           #:open-xrspatial-capability-configuration-base-header+%get-configuration
            #:open-xrspatial-capability-configuration-micro-qr-code+get-enabled-components
            #:open-xrspatial-capability-configuration-plane-tracking+supports-mesh-2d
            #:open-xrspatial-capability-configuration-plane-tracking+supports-polygons
@@ -12548,11 +12718,11 @@
            #:open-xrspatial-component-bounded-2dlist+get-size
            #:open-xrspatial-component-bounded-3dlist+get-center-pose
            #:open-xrspatial-component-bounded-3dlist+get-size
+           #:open-xrspatial-component-data+set-capacity
+           #:open-xrspatial-component-data+get-component-type
            #:open-xrspatial-component-data+%set-capacity
            #:open-xrspatial-component-data+%get-component-type
            #:open-xrspatial-component-data+%get-structure-data
-           #:open-xrspatial-component-data+set-capacity
-           #:open-xrspatial-component-data+get-component-type
            #:open-xrspatial-component-marker-list+get-marker-type
            #:open-xrspatial-component-marker-list+get-marker-id
            #:open-xrspatial-component-marker-list+get-marker-data
@@ -12568,6 +12738,17 @@
            #:open-xrspatial-component-plane-semantic-label-list+get-plane-semantic-label
            #:open-xrspatial-component-polygon-2dlist+get-transform
            #:open-xrspatial-component-polygon-2dlist+get-vertices
+           #:open-xrspatial-container-extension+is-enabled
+           #:open-xrspatial-container-extension+is-spatial-container-active
+           #:open-xrspatial-container-extension+get-supported-bounds-modes
+           #:open-xrspatial-container-extension+get-spatial-container-state
+           #:open-xrspatial-container-extension+get-spatial-container-bounds
+           #:open-xrspatial-container-extension+request-spatial-container-bounds-mode
+           #:open-xrspatial-container-extension+request-spatial-container-visible
+           #:open-xrspatial-container-self-rendering-extension+is-enabled
+           #:open-xrspatial-container-state+get-bounds-mode
+           #:open-xrspatial-container-state+is-interactable
+           #:open-xrspatial-container-state+is-visible
            #:open-xrspatial-context-persistence-config+add-persistence-context
            #:open-xrspatial-context-persistence-config+remove-persistence-context
            #:open-xrspatial-context-persistence-config+get-persistence-contexts
@@ -12612,15 +12793,22 @@
            #:open-xrspatial-marker-tracking-capability+is-april-tag-supported
            #:open-xrspatial-marker-tracking-capability+start-entity-discovery
            #:open-xrspatial-marker-tracking-capability+do-entity-update
+           #:open-xrspatial-marker-tracking-capability+get-built-in-tracking-state
+           #:open-xrspatial-marker-tracking-capability+start-built-in-tracking
+           #:open-xrspatial-marker-tracking-capability+stop-built-in-tracking
            #:open-xrspatial-plane-tracking-capability+is-supported
            #:open-xrspatial-plane-tracking-capability+start-entity-discovery
+           #:open-xrspatial-plane-tracking-capability+get-built-in-tracking-state
+           #:open-xrspatial-plane-tracking-capability+start-built-in-tracking
+           #:open-xrspatial-plane-tracking-capability+stop-built-in-tracking
            #:open-xrspatial-query-result-data+get-capacity
            #:open-xrspatial-query-result-data+get-entity-id
            #:open-xrspatial-query-result-data+get-entity-state
-           #:open-xrstructure-base+%get-header
+           #:open-xrstructure-base+get-header
            #:open-xrstructure-base+get-structure-type
            #:open-xrstructure-base+set-next
            #:open-xrstructure-base+get-next
+           #:open-xrstructure-base+%get-header
            #:optimized-translation+generate
            #:option-button+add-item
            #:option-button+add-icon-item
@@ -12932,11 +13120,11 @@
            #:physical-bone-2d+get-bone2d-index
            #:physical-bone-2d+set-follow-bone-when-simulating
            #:physical-bone-2d+get-follow-bone-when-simulating
-           #:physical-bone-3d+%integrate-forces
            #:physical-bone-3d+apply-central-impulse
            #:physical-bone-3d+apply-impulse
            #:physical-bone-3d+set-joint-type
            #:physical-bone-3d+get-joint-type
+           #:physical-bone-3d+get-joint-rid
            #:physical-bone-3d+set-joint-offset
            #:physical-bone-3d+get-joint-offset
            #:physical-bone-3d+set-joint-rotation
@@ -12970,6 +13158,7 @@
            #:physical-bone-3d+is-using-custom-integrator
            #:physical-bone-3d+set-can-sleep
            #:physical-bone-3d+is-able-to-sleep
+           #:physical-bone-3d+%integrate-forces
            #:physical-bone-simulator-3d+is-simulating-physics
            #:physical-bone-simulator-3d+physical-bones-stop-simulation
            #:physical-bone-simulator-3d+physical-bones-start-simulation
@@ -13011,6 +13200,20 @@
            #:physics-body-3d+get-collision-exceptions
            #:physics-body-3d+add-collision-exception-with
            #:physics-body-3d+remove-collision-exception-with
+           #:physics-cast-motion-result-2d+get-safe-fraction
+           #:physics-cast-motion-result-2d+get-unsafe-fraction
+           #:physics-cast-motion-result-3d+get-safe-fraction
+           #:physics-cast-motion-result-3d+get-unsafe-fraction
+           #:physics-collide-shape-result-2d+get-max-collisions
+           #:physics-collide-shape-result-2d+set-max-collisions
+           #:physics-collide-shape-result-2d+get-collision-count
+           #:physics-collide-shape-result-2d+get-point-on-queried-shape
+           #:physics-collide-shape-result-2d+get-point-on-colliding-shape
+           #:physics-collide-shape-result-3d+get-max-collisions
+           #:physics-collide-shape-result-3d+set-max-collisions
+           #:physics-collide-shape-result-3d+get-collision-count
+           #:physics-collide-shape-result-3d+get-point-on-queried-shape
+           #:physics-collide-shape-result-3d+get-point-on-colliding-shape
            #:physics-direct-body-state-2d+get-total-gravity
            #:physics-direct-body-state-2d+get-total-linear-damp
            #:physics-direct-body-state-2d+get-total-angular-damp
@@ -13207,25 +13410,38 @@
            #:physics-direct-body-state-3dextension+%get-step
            #:physics-direct-body-state-3dextension+%integrate-forces
            #:physics-direct-body-state-3dextension+%get-space-state
-           #:physics-direct-space-state-2d+intersect-point
            #:physics-direct-space-state-2d+intersect-ray
+           #:physics-direct-space-state-2d+intersect-point
            #:physics-direct-space-state-2d+intersect-shape
            #:physics-direct-space-state-2d+cast-motion
            #:physics-direct-space-state-2d+collide-shape
            #:physics-direct-space-state-2d+get-rest-info
+           #:physics-direct-space-state-2d+intersect-ray-into
+           #:physics-direct-space-state-2d+intersect-point-into
+           #:physics-direct-space-state-2d+intersect-shape-into
+           #:physics-direct-space-state-2d+cast-motion-into
+           #:physics-direct-space-state-2d+collide-shape-into
+           #:physics-direct-space-state-2d+get-rest-info-into
+           #:physics-direct-space-state-2dextension+is-body-excluded-from-query
            #:physics-direct-space-state-2dextension+%intersect-ray
            #:physics-direct-space-state-2dextension+%intersect-point
            #:physics-direct-space-state-2dextension+%intersect-shape
            #:physics-direct-space-state-2dextension+%cast-motion
            #:physics-direct-space-state-2dextension+%collide-shape
            #:physics-direct-space-state-2dextension+%rest-info
-           #:physics-direct-space-state-2dextension+is-body-excluded-from-query
-           #:physics-direct-space-state-3d+intersect-point
            #:physics-direct-space-state-3d+intersect-ray
+           #:physics-direct-space-state-3d+intersect-point
            #:physics-direct-space-state-3d+intersect-shape
            #:physics-direct-space-state-3d+cast-motion
            #:physics-direct-space-state-3d+collide-shape
            #:physics-direct-space-state-3d+get-rest-info
+           #:physics-direct-space-state-3d+intersect-ray-into
+           #:physics-direct-space-state-3d+intersect-point-into
+           #:physics-direct-space-state-3d+intersect-shape-into
+           #:physics-direct-space-state-3d+cast-motion-into
+           #:physics-direct-space-state-3d+collide-shape-into
+           #:physics-direct-space-state-3d+get-rest-info-into
+           #:physics-direct-space-state-3dextension+is-body-excluded-from-query
            #:physics-direct-space-state-3dextension+%intersect-ray
            #:physics-direct-space-state-3dextension+%intersect-point
            #:physics-direct-space-state-3dextension+%intersect-shape
@@ -13233,7 +13449,59 @@
            #:physics-direct-space-state-3dextension+%collide-shape
            #:physics-direct-space-state-3dextension+%rest-info
            #:physics-direct-space-state-3dextension+%get-closest-point-to-object-volume
-           #:physics-direct-space-state-3dextension+is-body-excluded-from-query
+           #:physics-get-rest-info-result-2d+get-point
+           #:physics-get-rest-info-result-2d+get-normal
+           #:physics-get-rest-info-result-2d+get-collider-rid
+           #:physics-get-rest-info-result-2d+get-collider-id
+           #:physics-get-rest-info-result-2d+get-collider-shape
+           #:physics-get-rest-info-result-2d+get-collider-velocity
+           #:physics-get-rest-info-result-3d+get-point
+           #:physics-get-rest-info-result-3d+get-normal
+           #:physics-get-rest-info-result-3d+get-collider-rid
+           #:physics-get-rest-info-result-3d+get-collider-id
+           #:physics-get-rest-info-result-3d+get-collider-shape
+           #:physics-get-rest-info-result-3d+get-collider-velocity
+           #:physics-intersect-point-result-2d+get-max-intersections
+           #:physics-intersect-point-result-2d+set-max-intersections
+           #:physics-intersect-point-result-2d+get-intersection-count
+           #:physics-intersect-point-result-2d+get-collider-id
+           #:physics-intersect-point-result-2d+get-collider-rid
+           #:physics-intersect-point-result-2d+get-collider
+           #:physics-intersect-point-result-2d+get-collider-shape
+           #:physics-intersect-point-result-3d+get-max-intersections
+           #:physics-intersect-point-result-3d+set-max-intersections
+           #:physics-intersect-point-result-3d+get-intersection-count
+           #:physics-intersect-point-result-3d+get-collider-id
+           #:physics-intersect-point-result-3d+get-collider-rid
+           #:physics-intersect-point-result-3d+get-collider
+           #:physics-intersect-point-result-3d+get-collider-shape
+           #:physics-intersect-ray-result-2d+get-position
+           #:physics-intersect-ray-result-2d+get-normal
+           #:physics-intersect-ray-result-2d+get-collider-rid
+           #:physics-intersect-ray-result-2d+get-collider-id
+           #:physics-intersect-ray-result-2d+get-collider
+           #:physics-intersect-ray-result-2d+get-collider-shape
+           #:physics-intersect-ray-result-3d+get-position
+           #:physics-intersect-ray-result-3d+get-normal
+           #:physics-intersect-ray-result-3d+get-collider-rid
+           #:physics-intersect-ray-result-3d+get-collider-id
+           #:physics-intersect-ray-result-3d+get-collider
+           #:physics-intersect-ray-result-3d+get-collider-shape
+           #:physics-intersect-ray-result-3d+get-collider-face-index
+           #:physics-intersect-shape-result-2d+get-max-intersections
+           #:physics-intersect-shape-result-2d+set-max-intersections
+           #:physics-intersect-shape-result-2d+get-intersection-count
+           #:physics-intersect-shape-result-2d+get-collider-id
+           #:physics-intersect-shape-result-2d+get-collider-rid
+           #:physics-intersect-shape-result-2d+get-collider
+           #:physics-intersect-shape-result-2d+get-collider-shape
+           #:physics-intersect-shape-result-3d+get-max-intersections
+           #:physics-intersect-shape-result-3d+set-max-intersections
+           #:physics-intersect-shape-result-3d+get-intersection-count
+           #:physics-intersect-shape-result-3d+get-collider-id
+           #:physics-intersect-shape-result-3d+get-collider-rid
+           #:physics-intersect-shape-result-3d+get-collider
+           #:physics-intersect-shape-result-3d+get-collider-shape
            #:physics-material+set-friction
            #:physics-material+get-friction
            #:physics-material+set-rough
@@ -13415,6 +13683,8 @@
            #:physics-server-2d+free-rid
            #:physics-server-2d+set-active
            #:physics-server-2d+get-process-info
+           #:physics-server-2dextension+body-test-motion-is-excluding-body
+           #:physics-server-2dextension+body-test-motion-is-excluding-object
            #:physics-server-2dextension+%world-boundary-shape-create
            #:physics-server-2dextension+%separation-ray-shape-create
            #:physics-server-2dextension+%segment-shape-create
@@ -13553,8 +13823,6 @@
            #:physics-server-2dextension+%finish
            #:physics-server-2dextension+%is-flushing-queries
            #:physics-server-2dextension+%get-process-info
-           #:physics-server-2dextension+body-test-motion-is-excluding-body
-           #:physics-server-2dextension+body-test-motion-is-excluding-object
            #:physics-server-2dmanager+register-server
            #:physics-server-2dmanager+set-default-server
            #:physics-server-3d+world-boundary-shape-create
@@ -13729,9 +13997,13 @@
            #:physics-server-3d+generic-6dof-joint-get-param
            #:physics-server-3d+generic-6dof-joint-set-flag
            #:physics-server-3d+generic-6dof-joint-get-flag
+           #:physics-server-3d+generic-6dof-joint-set-angular-target-rotation
+           #:physics-server-3d+generic-6dof-joint-get-angular-target-rotation
            #:physics-server-3d+free-rid
            #:physics-server-3d+set-active
            #:physics-server-3d+get-process-info
+           #:physics-server-3dextension+body-test-motion-is-excluding-body
+           #:physics-server-3dextension+body-test-motion-is-excluding-object
            #:physics-server-3dextension+%world-boundary-shape-create
            #:physics-server-3dextension+%separation-ray-shape-create
            #:physics-server-3dextension+%sphere-shape-create
@@ -13911,6 +14183,8 @@
            #:physics-server-3dextension+%generic-6dof-joint-get-param
            #:physics-server-3dextension+%generic-6dof-joint-set-flag
            #:physics-server-3dextension+%generic-6dof-joint-get-flag
+           #:physics-server-3dextension+%generic-6dof-joint-set-angular-target-rotation
+           #:physics-server-3dextension+%generic-6dof-joint-get-angular-target-rotation
            #:physics-server-3dextension+%joint-get-type
            #:physics-server-3dextension+%joint-set-solver-priority
            #:physics-server-3dextension+%joint-get-solver-priority
@@ -13926,16 +14200,14 @@
            #:physics-server-3dextension+%finish
            #:physics-server-3dextension+%is-flushing-queries
            #:physics-server-3dextension+%get-process-info
-           #:physics-server-3dextension+body-test-motion-is-excluding-body
-           #:physics-server-3dextension+body-test-motion-is-excluding-object
            #:physics-server-3dmanager+register-server
            #:physics-server-3dmanager+set-default-server
-           #:physics-server-3drendering-server-handler+%set-vertex
-           #:physics-server-3drendering-server-handler+%set-normal
-           #:physics-server-3drendering-server-handler+%set-aabb
            #:physics-server-3drendering-server-handler+set-vertex
            #:physics-server-3drendering-server-handler+set-normal
            #:physics-server-3drendering-server-handler+set-aabb
+           #:physics-server-3drendering-server-handler+%set-vertex
+           #:physics-server-3drendering-server-handler+%set-normal
+           #:physics-server-3drendering-server-handler+%set-aabb
            #:physics-shape-query-parameters-2d+set-shape
            #:physics-shape-query-parameters-2d+get-shape
            #:physics-shape-query-parameters-2d+set-shape-rid
@@ -14141,6 +14413,7 @@
            #:popup-menu+set-item-icon-max-width
            #:popup-menu+set-item-icon-modulate
            #:popup-menu+set-item-checked
+           #:popup-menu+set-item-indeterminate
            #:popup-menu+set-item-id
            #:popup-menu+set-item-accelerator
            #:popup-menu+set-item-metadata
@@ -14167,6 +14440,7 @@
            #:popup-menu+get-item-icon-max-width
            #:popup-menu+get-item-icon-modulate
            #:popup-menu+is-item-checked
+           #:popup-menu+is-item-indeterminate
            #:popup-menu+get-item-id
            #:popup-menu+get-item-index
            #:popup-menu+get-item-accelerator
@@ -14225,7 +14499,6 @@
            #:portable-compressed-texture-2d+set-basisu-compressor-params
            #:portable-compressed-texture-2d+set-keep-all-compressed-buffers
            #:portable-compressed-texture-2d+is-keeping-all-compressed-buffers
-           #:primitive-mesh+%create-mesh-array
            #:primitive-mesh+set-material
            #:primitive-mesh+get-material
            #:primitive-mesh+get-mesh-arrays
@@ -14238,6 +14511,7 @@
            #:primitive-mesh+set-uv2-padding
            #:primitive-mesh+get-uv2-padding
            #:primitive-mesh+request-update
+           #:primitive-mesh+%create-mesh-array
            #:prism-mesh+set-left-to-right
            #:prism-mesh+get-left-to-right
            #:prism-mesh+set-size
@@ -14588,7 +14862,6 @@
            #:random-number-generator+randi-range
            #:random-number-generator+rand-weighted
            #:random-number-generator+randomize
-           #:range+%value-changed
            #:range+get-value
            #:range+get-min
            #:range+get-max
@@ -14612,6 +14885,7 @@
            #:range+is-lesser-allowed
            #:range+share
            #:range+unshare
+           #:range+%value-changed
            #:ray-cast-2d+set-enabled
            #:ray-cast-2d+is-enabled
            #:ray-cast-2d+set-target-position
@@ -14845,6 +15119,7 @@
            #:rendering-device+texture-clear
            #:rendering-device+texture-resolve-multisample
            #:rendering-device+texture-get-format
+           #:rendering-device+texture-get-nearest-supported-samples
            #:rendering-device+texture-get-native-handle
            #:rendering-device+framebuffer-format-create
            #:rendering-device+framebuffer-format-create-multipass
@@ -14983,6 +15258,7 @@
            #:rendering-server+texture-drawable-generate-mipmaps
            #:rendering-server+texture-drawable-get-default-material
            #:rendering-server+texture-replace
+           #:rendering-server+texture-replace-compatible
            #:rendering-server+texture-set-size-override
            #:rendering-server+texture-set-path
            #:rendering-server+texture-get-path
@@ -15033,6 +15309,10 @@
            #:rendering-server+mesh-surface-update-attribute-region
            #:rendering-server+mesh-surface-update-skin-region
            #:rendering-server+mesh-surface-update-index-region
+           #:rendering-server+mesh-surface-get-vertex-buffer-rd-rid
+           #:rendering-server+mesh-surface-get-attribute-buffer-rd-rid
+           #:rendering-server+mesh-surface-get-skin-buffer-rd-rid
+           #:rendering-server+mesh-surface-get-index-buffer-rd-rid
            #:rendering-server+mesh-set-shadow-mesh
            #:rendering-server+multimesh-create
            #:rendering-server+multimesh-allocate-data
@@ -15084,6 +15364,7 @@
            #:rendering-server+light-set-shadow-caster-mask
            #:rendering-server+light-set-bake-mode
            #:rendering-server+light-set-max-sdfgi-cascade
+           #:rendering-server+light-set-allow-contact-shadows
            #:rendering-server+light-omni-set-shadow-mode
            #:rendering-server+light-directional-set-shadow-mode
            #:rendering-server+light-directional-set-blend-splits
@@ -15214,6 +15495,7 @@
            #:rendering-server+camera-set-perspective
            #:rendering-server+camera-set-orthogonal
            #:rendering-server+camera-set-frustum
+           #:rendering-server+camera-set-xr-projections
            #:rendering-server+camera-set-transform
            #:rendering-server+camera-set-cull-mask
            #:rendering-server+camera-set-environment
@@ -15499,10 +15781,6 @@
            #:rendering-server+is-on-render-thread
            #:rendering-server+call-on-render-thread
            #:rendering-server+has-feature
-           #:resource+%setup-local-to-scene
-           #:resource+%get-rid
-           #:resource+%reset-state
-           #:resource+%set-path-cache
            #:resource+set-path
            #:resource+take-over-path
            #:resource+get-path
@@ -15525,6 +15803,10 @@
            #:resource+duplicate
            #:resource+duplicate-deep
            #:resource+copy-from-resource
+           #:resource+%setup-local-to-scene
+           #:resource+%get-rid
+           #:resource+%reset-state
+           #:resource+%set-path-cache
            #:resource-format-loader+%get-recognized-extensions
            #:resource-format-loader+%recognize-path
            #:resource-format-loader+%handles-type
@@ -15557,6 +15839,7 @@
            #:resource-loader+get-cached-ref
            #:resource-loader+exists
            #:resource-loader+get-resource-uid
+           #:resource-loader+get-resource-type
            #:resource-loader+list-directory
            #:resource-preloader+add-resource
            #:resource-preloader+remove-resource
@@ -15584,6 +15867,8 @@
            #:resource-uid+ensure-path
            #:retarget-modifier-3d+set-profile
            #:retarget-modifier-3d+get-profile
+           #:retarget-modifier-3d+set-copy-bone-skin-scale
+           #:retarget-modifier-3d+is-copying-bone-skin-scale
            #:retarget-modifier-3d+set-use-global-pose
            #:retarget-modifier-3d+is-using-global-pose
            #:retarget-modifier-3d+set-enable-flags
@@ -15689,6 +15974,13 @@
            #:rich-text-label+get-tab-size
            #:rich-text-label+set-fit-content
            #:rich-text-label+is-fit-content-enabled
+           #:rich-text-label+set-resize-font-to-fit
+           #:rich-text-label+is-resize-font-to-fit-enabled
+           #:rich-text-label+set-minimum-font-size
+           #:rich-text-label+get-minimum-font-size
+           #:rich-text-label+set-maximum-font-size
+           #:rich-text-label+get-maximum-font-size
+           #:rich-text-label+get-rendered-font-size
            #:rich-text-label+set-selection-enabled
            #:rich-text-label+is-selection-enabled
            #:rich-text-label+set-context-menu-enabled
@@ -15745,7 +16037,8 @@
            #:rich-text-label+get-menu
            #:rich-text-label+is-menu-visible
            #:rich-text-label+menu-option
-           #:rigid-body-2d+%integrate-forces
+           #:rich-text-label+get-resource-access-flags
+           #:rich-text-label+set-resource-access-flags
            #:rigid-body-2d+set-mass
            #:rigid-body-2d+get-mass
            #:rigid-body-2d+get-inertia
@@ -15779,6 +16072,8 @@
            #:rigid-body-2d+is-contact-monitor-enabled
            #:rigid-body-2d+set-continuous-collision-detection-mode
            #:rigid-body-2d+get-continuous-collision-detection-mode
+           #:rigid-body-2d+get-velocity-at-local-position
+           #:rigid-body-2d+get-velocity-at-position
            #:rigid-body-2d+set-axis-velocity
            #:rigid-body-2d+apply-central-impulse
            #:rigid-body-2d+apply-impulse
@@ -15804,7 +16099,7 @@
            #:rigid-body-2d+set-freeze-mode
            #:rigid-body-2d+get-freeze-mode
            #:rigid-body-2d+get-colliding-bodies
-           #:rigid-body-3d+%integrate-forces
+           #:rigid-body-2d+%integrate-forces
            #:rigid-body-3d+set-mass
            #:rigid-body-3d+get-mass
            #:rigid-body-3d+set-inertia
@@ -15839,6 +16134,8 @@
            #:rigid-body-3d+is-contact-monitor-enabled
            #:rigid-body-3d+set-use-continuous-collision-detection
            #:rigid-body-3d+is-using-continuous-collision-detection
+           #:rigid-body-3d+get-velocity-at-local-position
+           #:rigid-body-3d+get-velocity-at-position
            #:rigid-body-3d+set-axis-velocity
            #:rigid-body-3d+apply-central-impulse
            #:rigid-body-3d+apply-impulse
@@ -15864,6 +16161,7 @@
            #:rigid-body-3d+set-freeze-mode
            #:rigid-body-3d+get-freeze-mode
            #:rigid-body-3d+get-colliding-bodies
+           #:rigid-body-3d+%integrate-forces
            #:root-motion-view+set-animation-path
            #:root-motion-view+get-animation-path
            #:root-motion-view+set-color
@@ -15896,6 +16194,10 @@
            #:scene-multiplayer+set-max-sync-packet-size
            #:scene-multiplayer+get-max-delta-packet-size
            #:scene-multiplayer+set-max-delta-packet-size
+           #:scene-paint-2deditor+register-scene-provider
+           #:scene-paint-2deditor+unregister-scene-provider
+           #:scene-paint-2deditor+set-painted-scene
+           #:scene-paint-2deditor+get-painted-scene
            #:scene-replication-config+get-properties
            #:scene-replication-config+add-property
            #:scene-replication-config+has-property
@@ -16089,6 +16391,7 @@
            #:script-language-extension+%validate-path
            #:script-language-extension+%create-script
            #:script-language-extension+%has-named-classes
+           #:script-language-extension+%get-recognized-extensions
            #:script-language-extension+%supports-builtin-mode
            #:script-language-extension+%supports-documentation
            #:script-language-extension+%can-inherit-from-file
@@ -16120,7 +16423,6 @@
            #:script-language-extension+%reload-all-scripts
            #:script-language-extension+%reload-scripts
            #:script-language-extension+%reload-tool-script
-           #:script-language-extension+%get-recognized-extensions
            #:script-language-extension+%get-public-functions
            #:script-language-extension+%get-public-constants
            #:script-language-extension+%get-public-annotations
@@ -16182,6 +16484,7 @@
            #:shader+set-default-texture-parameter
            #:shader+get-default-texture-parameter
            #:shader+get-shader-uniform-list
+           #:shader+set-include-path
            #:shader+inspect-native-shader-code
            #:shader-include+set-code
            #:shader-include+get-code
@@ -16324,6 +16627,8 @@
            #:skeleton-3d+get-bone-pose-position
            #:skeleton-3d+get-bone-pose-rotation
            #:skeleton-3d+get-bone-pose-scale
+           #:skeleton-3d+set-bone-skin-scale
+           #:skeleton-3d+get-bone-skin-scale
            #:skeleton-3d+reset-bone-pose
            #:skeleton-3d+reset-bone-poses
            #:skeleton-3d+is-bone-enabled
@@ -16373,9 +16678,6 @@
            #:skeleton-ik3d+stop
            #:skeleton-ik3d+set-interpolation
            #:skeleton-ik3d+get-interpolation
-           #:skeleton-modification-2d+%execute
-           #:skeleton-modification-2d+%setup-modification
-           #:skeleton-modification-2d+%draw-editor-gizmo
            #:skeleton-modification-2d+set-enabled
            #:skeleton-modification-2d+get-enabled
            #:skeleton-modification-2d+get-modification-stack
@@ -16386,6 +16688,9 @@
            #:skeleton-modification-2d+clamp-angle
            #:skeleton-modification-2d+set-editor-draw-gizmo
            #:skeleton-modification-2d+get-editor-draw-gizmo
+           #:skeleton-modification-2d+%execute
+           #:skeleton-modification-2d+%setup-modification
+           #:skeleton-modification-2d+%draw-editor-gizmo
            #:skeleton-modification-2dccdik+set-target-node
            #:skeleton-modification-2dccdik+get-target-node
            #:skeleton-modification-2dccdik+set-tip-node
@@ -16509,15 +16814,15 @@
            #:skeleton-modification-stack-2d+set-strength
            #:skeleton-modification-stack-2d+get-strength
            #:skeleton-modification-stack-2d+get-skeleton
-           #:skeleton-modifier-3d+%process-modification-with-delta
-           #:skeleton-modifier-3d+%process-modification
-           #:skeleton-modifier-3d+%skeleton-changed
-           #:skeleton-modifier-3d+%validate-bone-names
            #:skeleton-modifier-3d+get-skeleton
            #:skeleton-modifier-3d+set-active
            #:skeleton-modifier-3d+is-active
            #:skeleton-modifier-3d+set-influence
            #:skeleton-modifier-3d+get-influence
+           #:skeleton-modifier-3d+%process-modification-with-delta
+           #:skeleton-modifier-3d+%process-modification
+           #:skeleton-modifier-3d+%skeleton-changed
+           #:skeleton-modifier-3d+%validate-bone-names
            #:skeleton-profile+set-root-bone
            #:skeleton-profile+get-root-bone
            #:skeleton-profile+set-scale-base-bone
@@ -16619,6 +16924,7 @@
            #:soft-body-3d+apply-central-force
            #:soft-body-3d+set-point-pinned
            #:soft-body-3d+is-point-pinned
+           #:soft-body-3d+get-point-count
            #:soft-body-3d+set-ray-pickable
            #:soft-body-3d+is-ray-pickable
            #:sphere-mesh+set-radius
@@ -16637,6 +16943,12 @@
            #:sphere-shape-3d+get-radius
            #:spin-box+set-horizontal-alignment
            #:spin-box+get-horizontal-alignment
+           #:spin-box+set-format
+           #:spin-box+get-format
+           #:spin-box+set-plural-format
+           #:spin-box+get-plural-format
+           #:spin-box+set-format-auto-translate-mode
+           #:spin-box+get-format-auto-translate-mode
            #:spin-box+set-suffix
            #:spin-box+get-suffix
            #:spin-box+set-prefix
@@ -16989,10 +17301,12 @@
            #:stream-peer-uds+bind
            #:stream-peer-uds+connect-to-host
            #:stream-peer-uds+get-connected-path
-           #:style-box+%draw
-           #:style-box+%get-draw-rect
-           #:style-box+%get-minimum-size
-           #:style-box+%test-mask
+           #:streamed-texture-2d+load
+           #:streamed-texture-2d+get-load-path
+           #:streamed-texture-2d+set-max-lod-override
+           #:streamed-texture-2d+get-max-lod-override
+           #:streamed-texture-2d+set-min-lod-override
+           #:streamed-texture-2d+get-min-lod-override
            #:style-box+get-minimum-size
            #:style-box+set-content-margin
            #:style-box+set-content-margin-all
@@ -17002,6 +17316,10 @@
            #:style-box+draw
            #:style-box+get-current-item-drawn
            #:style-box+test-mask
+           #:style-box+%draw
+           #:style-box+%get-draw-rect
+           #:style-box+%get-minimum-size
+           #:style-box+%test-mask
            #:style-box-flat+set-bg-color
            #:style-box-flat+get-bg-color
            #:style-box-flat+set-border-color
@@ -17074,13 +17392,13 @@
            #:sub-viewport+get-update-mode
            #:sub-viewport+set-clear-mode
            #:sub-viewport+get-clear-mode
-           #:sub-viewport-container+%propagate-input-event
            #:sub-viewport-container+set-stretch
            #:sub-viewport-container+is-stretch-enabled
            #:sub-viewport-container+set-stretch-shrink
            #:sub-viewport-container+get-stretch-shrink
            #:sub-viewport-container+set-mouse-target
            #:sub-viewport-container+is-mouse-target-enabled
+           #:sub-viewport-container+%propagate-input-event
            #:subtween-tweener+set-delay
            #:surface-tool+set-skin-weight-count
            #:surface-tool+get-skin-weight-count
@@ -17115,13 +17433,13 @@
            #:surface-tool+append-from
            #:surface-tool+commit
            #:surface-tool+commit-to-arrays
-           #:syntax-highlighter+%get-line-syntax-highlighting
-           #:syntax-highlighter+%clear-highlighting-cache
-           #:syntax-highlighter+%update-cache
            #:syntax-highlighter+get-line-syntax-highlighting
            #:syntax-highlighter+update-cache
            #:syntax-highlighter+clear-highlighting-cache
            #:syntax-highlighter+get-text-edit
+           #:syntax-highlighter+%get-line-syntax-highlighting
+           #:syntax-highlighter+%clear-highlighting-cache
+           #:syntax-highlighter+%update-cache
            #:system-font+set-antialiasing
            #:system-font+get-antialiasing
            #:system-font+set-disable-embedded-bitmaps
@@ -17198,6 +17516,8 @@
            #:tab-bar+get-tab-idx-at-point
            #:tab-bar+set-tab-alignment
            #:tab-bar+get-tab-alignment
+           #:tab-bar+set-tab-sizing
+           #:tab-bar+get-tab-sizing
            #:tab-bar+set-clip-tabs
            #:tab-bar+get-clip-tabs
            #:tab-bar+get-tab-offset
@@ -17237,6 +17557,8 @@
            #:tab-container+get-tab-control
            #:tab-container+set-tab-alignment
            #:tab-container+get-tab-alignment
+           #:tab-container+set-tab-sizing
+           #:tab-container+get-tab-sizing
            #:tab-container+set-tabs-position
            #:tab-container+get-tabs-position
            #:tab-container+set-clip-tabs
@@ -17277,12 +17599,6 @@
            #:tab-container+get-tab-focus-mode
            #:tab-container+set-deselect-enabled
            #:tab-container+get-deselect-enabled
-           #:text-edit+%handle-unicode-input
-           #:text-edit+%backspace
-           #:text-edit+%cut
-           #:text-edit+%copy
-           #:text-edit+%paste
-           #:text-edit+%paste-primary-clipboard
            #:text-edit+has-ime-text
            #:text-edit+cancel-ime
            #:text-edit+apply-ime
@@ -17441,6 +17757,8 @@
            #:text-edit+is-caret-after-selection-origin
            #:text-edit+deselect
            #:text-edit+delete-selection
+           #:text-edit+set-selection-handle-enabled
+           #:text-edit+is-selection-handle-enabled
            #:text-edit+set-line-wrapping-mode
            #:text-edit+get-line-wrapping-mode
            #:text-edit+set-autowrap-mode
@@ -17532,6 +17850,12 @@
            #:text-edit+get-caret-index-edit-order
            #:text-edit+get-selection-line
            #:text-edit+get-selection-column
+           #:text-edit+%handle-unicode-input
+           #:text-edit+%backspace
+           #:text-edit+%cut
+           #:text-edit+%copy
+           #:text-edit+%paste
+           #:text-edit+%paste-primary-clipboard
            #:text-line+clear
            #:text-line+duplicate
            #:text-line+set-direction
@@ -17671,6 +17995,7 @@
            #:text-paragraph+hit-test
            #:text-server+has-feature
            #:text-server+get-name
+           #:text-server+get-short-name
            #:text-server+get-features
            #:text-server+load-support-data
            #:text-server+get-support-data-filename
@@ -17915,6 +18240,7 @@
            #:text-server+parse-structured-text
            #:text-server-extension+%has-feature
            #:text-server-extension+%get-name
+           #:text-server-extension+%get-short-name
            #:text-server-extension+%get-features
            #:text-server-extension+%free-rid
            #:text-server-extension+%has
@@ -17931,6 +18257,7 @@
            #:text-server-extension+%create-font-linked-variation
            #:text-server-extension+%font-set-data
            #:text-server-extension+%font-set-data-ptr
+           #:text-server-extension+%font-validate
            #:text-server-extension+%font-set-face-index
            #:text-server-extension+%font-get-face-index
            #:text-server-extension+%font-get-face-count
@@ -18170,17 +18497,6 @@
            #:text-server-manager+find-interface
            #:text-server-manager+set-primary-interface
            #:text-server-manager+get-primary-interface
-           #:texture-2d+%get-image
-           #:texture-2d+%get-format
-           #:texture-2d+%get-mipmap-count
-           #:texture-2d+%get-width
-           #:texture-2d+%get-height
-           #:texture-2d+%is-pixel-opaque
-           #:texture-2d+%has-alpha
-           #:texture-2d+%has-mipmaps
-           #:texture-2d+%draw
-           #:texture-2d+%draw-rect
-           #:texture-2d+%draw-rect-region
            #:texture-2d+get-format
            #:texture-2d+get-mipmap-count
            #:texture-2d+get-width
@@ -18193,15 +18509,20 @@
            #:texture-2d+draw-rect-region
            #:texture-2d+get-image
            #:texture-2d+create-placeholder
+           #:texture-2d+%get-image
+           #:texture-2d+%get-format
+           #:texture-2d+%get-mipmap-count
+           #:texture-2d+%get-width
+           #:texture-2d+%get-height
+           #:texture-2d+%is-pixel-opaque
+           #:texture-2d+%has-alpha
+           #:texture-2d+%has-mipmaps
+           #:texture-2d+%draw
+           #:texture-2d+%draw-rect
+           #:texture-2d+%draw-rect-region
            #:texture-2darray+create-placeholder
            #:texture-2drd+set-texture-rd-rid
            #:texture-2drd+get-texture-rd-rid
-           #:texture-3d+%get-format
-           #:texture-3d+%get-width
-           #:texture-3d+%get-height
-           #:texture-3d+%get-depth
-           #:texture-3d+%has-mipmaps
-           #:texture-3d+%get-data
            #:texture-3d+get-format
            #:texture-3d+get-width
            #:texture-3d+get-height
@@ -18209,6 +18530,12 @@
            #:texture-3d+has-mipmaps
            #:texture-3d+get-data
            #:texture-3d+create-placeholder
+           #:texture-3d+%get-format
+           #:texture-3d+%get-width
+           #:texture-3d+%get-height
+           #:texture-3d+%get-depth
+           #:texture-3d+%has-mipmaps
+           #:texture-3d+%get-data
            #:texture-3drd+set-texture-rd-rid
            #:texture-3drd+get-texture-rd-rid
            #:texture-button+set-texture-normal
@@ -18231,13 +18558,6 @@
            #:texture-button+get-click-mask
            #:texture-button+get-ignore-texture-size
            #:texture-button+get-stretch-mode
-           #:texture-layered+%get-format
-           #:texture-layered+%get-layered-type
-           #:texture-layered+%get-width
-           #:texture-layered+%get-height
-           #:texture-layered+%get-layers
-           #:texture-layered+%has-mipmaps
-           #:texture-layered+%get-layer-data
            #:texture-layered+get-format
            #:texture-layered+get-layered-type
            #:texture-layered+get-width
@@ -18245,6 +18565,13 @@
            #:texture-layered+get-layers
            #:texture-layered+has-mipmaps
            #:texture-layered+get-layer-data
+           #:texture-layered+%get-format
+           #:texture-layered+%get-layered-type
+           #:texture-layered+%get-width
+           #:texture-layered+%get-height
+           #:texture-layered+%get-layers
+           #:texture-layered+%has-mipmaps
+           #:texture-layered+%get-layer-data
            #:texture-layered-rd+set-texture-rd-rid
            #:texture-layered-rd+get-texture-rd-rid
            #:texture-progress-bar+set-under-texture
@@ -18283,6 +18610,14 @@
            #:texture-rect+is-flipped-v
            #:texture-rect+set-stretch-mode
            #:texture-rect+get-stretch-mode
+           #:texture-streaming+get-min-lod-override
+           #:texture-streaming+set-min-lod-override
+           #:texture-streaming+get-max-lod-override
+           #:texture-streaming+set-max-lod-override
+           #:texture-streaming+get-memory-budget-mb-override
+           #:texture-streaming+set-memory-budget-mb-override
+           #:texture-streaming+get-memory-budget-bytes-used
+           #:texture-streaming+flush-texture-streaming
            #:theme+set-icon
            #:theme+get-icon
            #:theme+has-icon
@@ -18325,6 +18660,13 @@
            #:theme+clear-constant
            #:theme+get-constant-list
            #:theme+get-constant-type-list
+           #:theme+set-sound
+           #:theme+get-sound
+           #:theme+has-sound
+           #:theme+rename-sound
+           #:theme+clear-sound
+           #:theme+get-sound-list
+           #:theme+get-sound-type-list
            #:theme+set-default-base-scale
            #:theme+get-default-base-scale
            #:theme+has-default-base-scale
@@ -18364,6 +18706,8 @@
            #:theme-db+get-fallback-icon
            #:theme-db+set-fallback-stylebox
            #:theme-db+get-fallback-stylebox
+           #:theme-db+set-fallback-sound
+           #:theme-db+get-fallback-sound
            #:thread+start
            #:thread+get-id
            #:thread+is-started
@@ -18425,8 +18769,6 @@
            #:tile-data+has-custom-data
            #:tile-data+set-custom-data-by-layer-id
            #:tile-data+get-custom-data-by-layer-id
-           #:tile-map+%use-tile-data-runtime-update
-           #:tile-map+%tile-data-runtime-update
            #:tile-map+set-navigation-map
            #:tile-map+get-navigation-map
            #:tile-map+force-update
@@ -18488,9 +18830,8 @@
            #:tile-map+map-to-local
            #:tile-map+local-to-map
            #:tile-map+get-neighbor-cell
-           #:tile-map-layer+%use-tile-data-runtime-update
-           #:tile-map-layer+%tile-data-runtime-update
-           #:tile-map-layer+%update-cells
+           #:tile-map+%use-tile-data-runtime-update
+           #:tile-map+%tile-data-runtime-update
            #:tile-map-layer+set-cell
            #:tile-map-layer+erase-cell
            #:tile-map-layer+fix-invalid-tiles
@@ -18546,6 +18887,9 @@
            #:tile-map-layer+get-navigation-map
            #:tile-map-layer+set-navigation-visibility-mode
            #:tile-map-layer+get-navigation-visibility-mode
+           #:tile-map-layer+%use-tile-data-runtime-update
+           #:tile-map-layer+%tile-data-runtime-update
+           #:tile-map-layer+%update-cells
            #:tile-map-pattern+set-cell
            #:tile-map-pattern+has-cell
            #:tile-map-pattern+remove-cell
@@ -18768,8 +19112,38 @@
            #:touch-screen-button+set-passby-press
            #:touch-screen-button+is-passby-press-enabled
            #:touch-screen-button+is-pressed
-           #:translation+%get-plural-message
-           #:translation+%get-message
+           #:trail-3d+set-width
+           #:trail-3d+get-width
+           #:trail-3d+set-width-curve
+           #:trail-3d+get-width-curve
+           #:trail-3d+set-emitting
+           #:trail-3d+is-emitting
+           #:trail-3d+set-color
+           #:trail-3d+get-color
+           #:trail-3d+set-color-gradient
+           #:trail-3d+get-color-gradient
+           #:trail-3d+set-material-mode
+           #:trail-3d+get-material-mode
+           #:trail-3d+set-material
+           #:trail-3d+get-material
+           #:trail-3d+set-mesh-alignment
+           #:trail-3d+get-mesh-alignment
+           #:trail-3d+set-tiling-multiplier
+           #:trail-3d+get-tiling-multiplier
+           #:trail-3d+set-tiling-mode
+           #:trail-3d+get-tiling-mode
+           #:trail-3d+clear
+           #:trail-3d+set-min-section-length
+           #:trail-3d+get-min-section-length
+           #:trail-3d+set-limit-mode
+           #:trail-3d+get-limit-mode
+           #:trail-3d+set-lifetime
+           #:trail-3d+get-lifetime
+           #:trail-3d+set-max-length
+           #:trail-3d+get-max-length
+           #:trail-3d+set-pin-uv
+           #:trail-3d+get-pin-uv
+           #:trail-3d+get-current-length
            #:translation+set-locale
            #:translation+get-locale
            #:translation+add-message
@@ -18782,6 +19156,8 @@
            #:translation+get-message-count
            #:translation+set-plural-rules-override
            #:translation+get-plural-rules-override
+           #:translation+%get-plural-message
+           #:translation+%get-message
            #:translation-domain+get-translation-object
            #:translation-domain+add-translation
            #:translation-domain+remove-translation
@@ -19230,9 +19606,10 @@
            #:vehicle-wheel-3d+get-brake
            #:vehicle-wheel-3d+set-steering
            #:vehicle-wheel-3d+get-steering
-           #:video-stream+%instantiate-playback
            #:video-stream+set-file
            #:video-stream+get-file
+           #:video-stream+%instantiate-playback
+           #:video-stream-playback+mix-audio
            #:video-stream-playback+%stop
            #:video-stream-playback+%play
            #:video-stream-playback+%is-playing
@@ -19246,7 +19623,6 @@
            #:video-stream-playback+%update
            #:video-stream-playback+%get-channels
            #:video-stream-playback+%get-mix-rate
-           #:video-stream-playback+mix-audio
            #:video-stream-player+set-stream
            #:video-stream-player+get-stream
            #:video-stream-player+play
@@ -19446,7 +19822,6 @@
            #:visible-on-screen-notifier-2d+is-on-screen
            #:visible-on-screen-notifier-3d+set-aabb
            #:visible-on-screen-notifier-3d+is-on-screen
-           #:visual-instance-3d+%get-aabb
            #:visual-instance-3d+set-base
            #:visual-instance-3d+get-base
            #:visual-instance-3d+get-instance
@@ -19459,6 +19834,7 @@
            #:visual-instance-3d+set-sorting-use-aabb-center
            #:visual-instance-3d+is-sorting-use-aabb-center
            #:visual-instance-3d+get-aabb
+           #:visual-instance-3d+%get-aabb
            #:visual-shader+set-mode
            #:visual-shader+add-node
            #:visual-shader+get-node
@@ -19481,6 +19857,42 @@
            #:visual-shader+has-varying
            #:visual-shader+set-graph-offset
            #:visual-shader+get-graph-offset
+           #:visual-shader-group+set-group-name
+           #:visual-shader-group+get-group-name
+           #:visual-shader-group+insert-input-port
+           #:visual-shader-group+remove-input-port
+           #:visual-shader-group+move-input-port
+           #:visual-shader-group+set-input-port-name
+           #:visual-shader-group+set-input-port-type
+           #:visual-shader-group+set-input-port-count
+           #:visual-shader-group+get-input-port-count
+           #:visual-shader-group+get-input-port-name
+           #:visual-shader-group+get-input-port-type
+           #:visual-shader-group+insert-output-port
+           #:visual-shader-group+remove-output-port
+           #:visual-shader-group+move-output-port
+           #:visual-shader-group+set-output-port-name
+           #:visual-shader-group+set-output-port-type
+           #:visual-shader-group+set-output-port-count
+           #:visual-shader-group+get-output-port-count
+           #:visual-shader-group+get-output-port-name
+           #:visual-shader-group+get-output-port-type
+           #:visual-shader-group+add-node
+           #:visual-shader-group+get-node
+           #:visual-shader-group+set-node-position
+           #:visual-shader-group+get-node-position
+           #:visual-shader-group+get-node-list
+           #:visual-shader-group+get-valid-node-id
+           #:visual-shader-group+remove-node
+           #:visual-shader-group+replace-node
+           #:visual-shader-group+is-node-connection
+           #:visual-shader-group+can-connect-nodes
+           #:visual-shader-group+connect-nodes
+           #:visual-shader-group+disconnect-nodes
+           #:visual-shader-group+connect-nodes-forced
+           #:visual-shader-group+get-node-connections
+           #:visual-shader-group+attach-node-to-frame
+           #:visual-shader-group+detach-node-from-frame
            #:visual-shader-node+get-default-input-port
            #:visual-shader-node+set-output-port-for-preview
            #:visual-shader-node+get-output-port-for-preview
@@ -19532,6 +19944,7 @@
            #:visual-shader-node-curve-texture+get-texture
            #:visual-shader-node-curve-xyztexture+set-texture
            #:visual-shader-node-curve-xyztexture+get-texture
+           #:visual-shader-node-custom+get-option-index
            #:visual-shader-node-custom+%get-name
            #:visual-shader-node-custom+%get-description
            #:visual-shader-node-custom+%get-category
@@ -19553,7 +19966,6 @@
            #:visual-shader-node-custom+%get-global-code
            #:visual-shader-node-custom+%is-highend
            #:visual-shader-node-custom+%is-available
-           #:visual-shader-node-custom+get-option-index
            #:visual-shader-node-derivative-func+set-op-type
            #:visual-shader-node-derivative-func+get-op-type
            #:visual-shader-node-derivative-func+set-function
@@ -19592,6 +20004,8 @@
            #:visual-shader-node-frame+remove-attached-node
            #:visual-shader-node-frame+set-attached-nodes
            #:visual-shader-node-frame+get-attached-nodes
+           #:visual-shader-node-group+set-group
+           #:visual-shader-node-group+get-group
            #:visual-shader-node-group-base+set-inputs
            #:visual-shader-node-group-base+get-inputs
            #:visual-shader-node-group-base+set-outputs
@@ -19902,6 +20316,8 @@
            #:web-xrinterface+get-enabled-features
            #:web-xrinterface+set-requested-reference-space-types
            #:web-xrinterface+get-requested-reference-space-types
+           #:web-xrinterface+set-disable-webxr-layers
+           #:web-xrinterface+get-disable-webxr-layers
            #:web-xrinterface+is-input-source-active
            #:web-xrinterface+get-input-source-tracker
            #:web-xrinterface+get-input-source-target-ray-mode
@@ -19909,7 +20325,6 @@
            #:web-xrinterface+get-display-refresh-rate
            #:web-xrinterface+set-display-refresh-rate
            #:web-xrinterface+get-available-display-refresh-rates
-           #:window+%get-contents-minimum-size
            #:window+set-title
            #:window+get-title
            #:window+set-initial-position
@@ -19935,6 +20350,8 @@
            #:window+set-hdr-output-requested
            #:window+is-hdr-output-requested
            #:window+get-output-max-linear-value
+           #:window+set-fullscreen-shortcut-enabled
+           #:window+is-fullscreen-shortcut-enabled
            #:window+is-maximize-allowed
            #:window+request-attention
            #:window+set-taskbar-progress-value
@@ -19958,6 +20375,7 @@
            #:window+start-resize
            #:window+set-ime-active
            #:window+set-ime-position
+           #:window+set-ime-rect
            #:window+is-embedded
            #:window+get-contents-minimum-size
            #:window+set-force-native
@@ -19993,30 +20411,35 @@
            #:window+add-theme-font-size-override
            #:window+add-theme-color-override
            #:window+add-theme-constant-override
+           #:window+add-theme-sound-override
            #:window+remove-theme-icon-override
            #:window+remove-theme-stylebox-override
            #:window+remove-theme-font-override
            #:window+remove-theme-font-size-override
            #:window+remove-theme-color-override
            #:window+remove-theme-constant-override
+           #:window+remove-theme-sound-override
            #:window+get-theme-icon
            #:window+get-theme-stylebox
            #:window+get-theme-font
            #:window+get-theme-font-size
            #:window+get-theme-color
            #:window+get-theme-constant
+           #:window+get-theme-sound
            #:window+has-theme-icon-override
            #:window+has-theme-stylebox-override
            #:window+has-theme-font-override
            #:window+has-theme-font-size-override
            #:window+has-theme-color-override
            #:window+has-theme-constant-override
+           #:window+has-theme-sound-override
            #:window+has-theme-icon
            #:window+has-theme-stylebox
            #:window+has-theme-font
            #:window+has-theme-font-size
            #:window+has-theme-color
            #:window+has-theme-constant
+           #:window+has-theme-sound
            #:window+get-theme-default-base-scale
            #:window+get-theme-default-font
            #:window+get-theme-default-font-size
@@ -20043,6 +20466,7 @@
            #:window+popup-exclusive-centered
            #:window+popup-exclusive-centered-ratio
            #:window+popup-exclusive-centered-clamped
+           #:window+%get-contents-minimum-size
            #:worker-thread-pool+add-task
            #:worker-thread-pool+is-task-completed
            #:worker-thread-pool+wait-for-task-completion
@@ -20115,6 +20539,8 @@
            #:xrbody-tracker+get-joint-flags
            #:xrbody-tracker+set-joint-transform
            #:xrbody-tracker+get-joint-transform
+           #:xrcamera-3d+set-tracker
+           #:xrcamera-3d+get-tracker
            #:xrcontroller-3d+is-button-pressed
            #:xrcontroller-3d+get-input
            #:xrcontroller-3d+get-float
@@ -20169,11 +20595,18 @@
            #:xrinterface+is-passthrough-enabled
            #:xrinterface+start-passthrough
            #:xrinterface+stop-passthrough
+           #:xrinterface+get-camera-projections
+           #:xrinterface+get-camera-offsets
            #:xrinterface+get-transform-for-view
            #:xrinterface+get-projection-for-view
            #:xrinterface+get-supported-environment-blend-modes
            #:xrinterface+set-environment-blend-mode
            #:xrinterface+get-environment-blend-mode
+           #:xrinterface-extension+get-color-texture
+           #:xrinterface-extension+get-depth-texture
+           #:xrinterface-extension+get-velocity-texture
+           #:xrinterface-extension+add-blit
+           #:xrinterface-extension+get-render-target-texture
            #:xrinterface-extension+%get-name
            #:xrinterface-extension+%get-capabilities
            #:xrinterface-extension+%is-initialized
@@ -20187,6 +20620,8 @@
            #:xrinterface-extension+%get-render-target-size
            #:xrinterface-extension+%get-view-count
            #:xrinterface-extension+%get-camera-transform
+           #:xrinterface-extension+%get-camera-projections
+           #:xrinterface-extension+%get-camera-offsets
            #:xrinterface-extension+%get-transform-for-view
            #:xrinterface-extension+%get-projection-for-view
            #:xrinterface-extension+%get-vrs-texture
@@ -20206,11 +20641,6 @@
            #:xrinterface-extension+%get-color-texture
            #:xrinterface-extension+%get-depth-texture
            #:xrinterface-extension+%get-velocity-texture
-           #:xrinterface-extension+get-color-texture
-           #:xrinterface-extension+get-depth-texture
-           #:xrinterface-extension+get-velocity-texture
-           #:xrinterface-extension+add-blit
-           #:xrinterface-extension+get-render-target-texture
            #:xrnode-3d+set-tracker
            #:xrnode-3d+get-tracker
            #:xrnode-3d+set-pose-name
@@ -20268,6 +20698,8 @@
            #:xrserver+remove-tracker
            #:xrserver+get-trackers
            #:xrserver+get-tracker
+           #:xrserver+get-camera-projections
+           #:xrserver+get-camera-offsets
            #:xrserver+get-primary-interface
            #:xrserver+set-primary-interface
            #:xrtracker+get-tracker-type
@@ -20370,7 +20802,6 @@
            #:animation-node-blend-space-1d+sync-mode
            #:animation-node-blend-space-1d+cyclic-length
            #:animation-node-blend-space-2d+auto-triangles
-           #:animation-node-blend-space-2d+triangles
            #:animation-node-blend-space-2d+min-space
            #:animation-node-blend-space-2d+max-space
            #:animation-node-blend-space-2d+snap
@@ -20421,6 +20852,7 @@
            #:animation-player+playback-default-blend-time
            #:animation-player+speed-scale
            #:animation-player+movie-quit-on-finish
+           #:animation-player+clear-cache-on-stop
            #:animation-tree+tree-root
            #:animation-tree+advance-expression-base-node
            #:animation-tree+anim-player
@@ -20814,6 +21246,7 @@
            #:base-material-3d+shadow-to-opacity
            #:base-material-3d+billboard-mode
            #:base-material-3d+billboard-keep-scale
+           #:base-material-3d+particles-anim-enabled
            #:base-material-3d+particles-anim-h-frames
            #:base-material-3d+particles-anim-v-frames
            #:base-material-3d+particles-anim-loop
@@ -20849,10 +21282,13 @@
            #:bone-attachment-3d+use-external-skeleton
            #:bone-attachment-3d+external-skeleton
            #:bone-map+profile
+           #:bone-space-adjuster-3d+use-bone-skin-scale-for-all-bones
+           #:bone-space-adjuster-3d+setting-size
            #:bone-twist-disperser-3d+mutable-bone-axes
            #:bone-twist-disperser-3d+setting-count
            #:box-container+alignment
            #:box-container+vertical
+           #:box-container+reverse-sort
            #:box-mesh+size
            #:box-mesh+subdivide-width
            #:box-mesh+subdivide-height
@@ -21459,6 +21895,7 @@
            #:dir-access+include-hidden
            #:directional-light-2d+height
            #:directional-light-2d+max-distance
+           #:directional-light-3d+sky-mode
            #:directional-light-3d+directional-shadow-mode
            #:directional-light-3d+directional-shadow-split-1
            #:directional-light-3d+directional-shadow-split-2
@@ -21467,13 +21904,13 @@
            #:directional-light-3d+directional-shadow-fade-start
            #:directional-light-3d+directional-shadow-max-distance
            #:directional-light-3d+directional-shadow-pancake-size
-           #:directional-light-3d+sky-mode
            #:enet-multiplayer-peer+host
            #:editor-dock+title
            #:editor-dock+layout-key
            #:editor-dock+global
            #:editor-dock+transient
            #:editor-dock+closable
+           #:editor-dock+allow-switch-screen
            #:editor-dock+icon-name
            #:editor-dock+dock-icon
            #:editor-dock+force-show-icon
@@ -21653,6 +22090,9 @@
            #:file-dialog+layout-toggle-enabled
            #:file-dialog+overwrite-warning-enabled
            #:file-dialog+deleting-enabled
+           #:file-dialog+navigation-buttons-enabled
+           #:file-dialog+drive-selector-enabled
+           #:file-dialog+filters-enabled
            #:file-dialog+current-dir
            #:file-dialog+current-file
            #:file-dialog+current-path
@@ -21714,6 +22154,17 @@
            #:font-variation+baseline-offset
            #:font-variation+palette-index
            #:font-variation+palette-custom-colors
+           #:fuzzy-search+start-offset
+           #:fuzzy-search+max-results
+           #:fuzzy-search+max-misses
+           #:fuzzy-search+use-exact-tokens
+           #:fuzzy-search+case-sensitive
+           #:fuzzy-search+filter-low-scores
+           #:fuzzy-search+filter-factor
+           #:fuzzy-search+filter-cutoff
+           #:fuzzy-search-match+target
+           #:fuzzy-search-match+score
+           #:fuzzy-search-match+original-index
            #:gltfaccessor+buffer-view
            #:gltfaccessor+byte-offset
            #:gltfaccessor+component-type
@@ -22014,6 +22465,8 @@
            #:grid-map+collision-priority
            #:grid-map+collision-visibility-mode
            #:grid-map+bake-navigation
+           #:grid-map+debug-show-octants
+           #:grid-map+debug-octant-color
            #:groove-joint-2d+length
            #:groove-joint-2d+initial-offset
            #:httpclient+blocking-mode-enabled
@@ -22021,6 +22474,8 @@
            #:httpclient+read-chunk-size
            #:httprequest+download-file
            #:httprequest+download-chunk-size
+           #:httprequest+keep-partial-download
+           #:httprequest+append-to-download-file
            #:httprequest+use-threads
            #:httprequest+accept-gzip
            #:httprequest+body-size-limit
@@ -22105,6 +22560,7 @@
            #:input-event-screen-touch+canceled
            #:input-event-screen-touch+pressed
            #:input-event-screen-touch+double-tap
+           #:input-event-screen-touch+long-press
            #:input-event-shortcut+shortcut
            #:input-event-with-modifiers+command-or-control-autoremap
            #:input-event-with-modifiers+alt-pressed
@@ -22157,6 +22613,9 @@
            #:label+ellipsis-char
            #:label+uppercase
            #:label+tab-stops
+           #:label+resize-font-to-fit
+           #:label+minimum-font-size
+           #:label+maximum-font-size
            #:label+lines-skipped
            #:label+max-lines-visible
            #:label+visible-characters
@@ -22248,6 +22707,8 @@
            #:light-3d+shadow-opacity
            #:light-3d+shadow-blur
            #:light-3d+shadow-caster-mask
+           #:light-3d+shadow-contact-shadows-allow
+           #:light-3d+shadow-contact-shadows-blur
            #:light-3d+distance-fade-enabled
            #:light-3d+distance-fade-begin
            #:light-3d+distance-fade-shadow
@@ -22262,6 +22723,7 @@
            #:lightmap-gi+bounces
            #:lightmap-gi+bounce-indirect-energy
            #:lightmap-gi+directional
+           #:lightmap-gi+specular-intensity
            #:lightmap-gi+shadowmask-mode
            #:lightmap-gi+use-texture-for-bounces
            #:lightmap-gi+interior
@@ -22365,6 +22827,7 @@
            #:look-at-modifier-3d+transition-type
            #:look-at-modifier-3d+ease-type
            #:look-at-modifier-3d+use-angle-limitation
+           #:look-at-modifier-3d+use-rest-for-limitation
            #:look-at-modifier-3d+symmetry-limitation
            #:look-at-modifier-3d+primary-limit-angle
            #:look-at-modifier-3d+primary-damp-threshold
@@ -22866,6 +23329,7 @@
            #:particle-process-material+particle-flag-disable-z
            #:particle-process-material+particle-flag-damping-as-friction
            #:particle-process-material+particle-flag-inherit-emitter-scale
+           #:particle-process-material+particle-flag-preserve-color
            #:particle-process-material+emission-shape-offset
            #:particle-process-material+emission-shape-scale
            #:particle-process-material+emission-shape
@@ -23041,6 +23505,12 @@
            #:physics-body-3d+axis-lock-angular-x
            #:physics-body-3d+axis-lock-angular-y
            #:physics-body-3d+axis-lock-angular-z
+           #:physics-cast-motion-result-2d+safe-fraction
+           #:physics-cast-motion-result-2d+unsafe-fraction
+           #:physics-cast-motion-result-3d+safe-fraction
+           #:physics-cast-motion-result-3d+unsafe-fraction
+           #:physics-collide-shape-result-2d+max-collisions
+           #:physics-collide-shape-result-3d+max-collisions
            #:physics-direct-body-state-2d+step
            #:physics-direct-body-state-2d+inverse-mass
            #:physics-direct-body-state-2d+inverse-inertia
@@ -23071,6 +23541,35 @@
            #:physics-direct-body-state-3d+collision-layer
            #:physics-direct-body-state-3d+collision-mask
            #:physics-direct-body-state-3d+transform
+           #:physics-get-rest-info-result-2d+point
+           #:physics-get-rest-info-result-2d+normal
+           #:physics-get-rest-info-result-2d+collider-rid
+           #:physics-get-rest-info-result-2d+collider-id
+           #:physics-get-rest-info-result-2d+collider-shape
+           #:physics-get-rest-info-result-2d+collider-velocity
+           #:physics-get-rest-info-result-3d+point
+           #:physics-get-rest-info-result-3d+normal
+           #:physics-get-rest-info-result-3d+collider-rid
+           #:physics-get-rest-info-result-3d+collider-id
+           #:physics-get-rest-info-result-3d+collider-shape
+           #:physics-get-rest-info-result-3d+collider-velocity
+           #:physics-intersect-point-result-2d+max-intersections
+           #:physics-intersect-point-result-3d+max-intersections
+           #:physics-intersect-ray-result-2d+position
+           #:physics-intersect-ray-result-2d+normal
+           #:physics-intersect-ray-result-2d+collider-rid
+           #:physics-intersect-ray-result-2d+collider-id
+           #:physics-intersect-ray-result-2d+collider
+           #:physics-intersect-ray-result-2d+collider-shape
+           #:physics-intersect-ray-result-3d+position
+           #:physics-intersect-ray-result-3d+normal
+           #:physics-intersect-ray-result-3d+collider-rid
+           #:physics-intersect-ray-result-3d+collider-id
+           #:physics-intersect-ray-result-3d+collider
+           #:physics-intersect-ray-result-3d+collider-shape
+           #:physics-intersect-ray-result-3d+collider-face-index
+           #:physics-intersect-shape-result-2d+max-intersections
+           #:physics-intersect-shape-result-3d+max-intersections
            #:physics-material+friction
            #:physics-material+rough
            #:physics-material+bounce
@@ -23449,6 +23948,7 @@
            #:resource+resource-scene-unique-id
            #:resource-preloader+resources
            #:retarget-modifier-3d+profile
+           #:retarget-modifier-3d+copy-bone-skin-scale
            #:retarget-modifier-3d+use-global-pose
            #:retarget-modifier-3d+enable
            #:ribbon-trail-mesh+shape
@@ -23457,6 +23957,7 @@
            #:ribbon-trail-mesh+section-length
            #:ribbon-trail-mesh+section-segments
            #:ribbon-trail-mesh+curve
+           #:rich-text-label+resource-access-flags
            #:rich-text-label+bbcode-enabled
            #:rich-text-label+text
            #:rich-text-label+fit-content
@@ -23480,6 +23981,9 @@
            #:rich-text-label+selection-enabled
            #:rich-text-label+deselect-on-focus-loss-enabled
            #:rich-text-label+drag-and-drop-selection-enabled
+           #:rich-text-label+resize-font-to-fit
+           #:rich-text-label+minimum-font-size
+           #:rich-text-label+maximum-font-size
            #:rich-text-label+visible-characters
            #:rich-text-label+visible-characters-behavior
            #:rich-text-label+visible-ratio
@@ -23670,6 +24174,7 @@
            #:soft-body-3d+damping-coefficient
            #:soft-body-3d+drag-coefficient
            #:soft-body-3d+ray-pickable
+           #:soft-body-3d+point-count
            #:soft-body-3d+disable-mode
            #:sphere-mesh+radius
            #:sphere-mesh+height
@@ -23681,11 +24186,14 @@
            #:spin-box+alignment
            #:spin-box+editable
            #:spin-box+update-on-text-changed
-           #:spin-box+prefix
-           #:spin-box+suffix
            #:spin-box+custom-arrow-step
            #:spin-box+custom-arrow-round
            #:spin-box+select-all-on-focus
+           #:spin-box+format
+           #:spin-box+plural-format
+           #:spin-box+format-auto-translate-mode
+           #:spin-box+prefix
+           #:spin-box+suffix
            #:spline-ik3d+setting-count
            #:split-container+split-offsets
            #:split-container+collapsed
@@ -23772,6 +24280,9 @@
            #:status-indicator+visible
            #:stream-peer+big-endian
            #:stream-peer-buffer+data-array
+           #:streamed-texture-2d+load-path
+           #:streamed-texture-2d+max-lod-override
+           #:streamed-texture-2d+min-lod-override
            #:style-box+content-margin-left
            #:style-box+content-margin-top
            #:style-box+content-margin-right
@@ -23846,6 +24357,7 @@
            #:system-font+oversampling
            #:tab-bar+current-tab
            #:tab-bar+tab-alignment
+           #:tab-bar+tab-sizing
            #:tab-bar+clip-tabs
            #:tab-bar+close-with-middle-mouse
            #:tab-bar+tab-close-display-policy
@@ -23859,6 +24371,7 @@
            #:tab-bar+deselect-enabled
            #:tab-bar+tab-count
            #:tab-container+tab-alignment
+           #:tab-container+tab-sizing
            #:tab-container+current-tab
            #:tab-container+tabs-position
            #:tab-container+clip-tabs
@@ -23886,6 +24399,7 @@
            #:text-edit+autowrap-mode
            #:text-edit+indent-wrapped-lines
            #:text-edit+tab-input-mode
+           #:text-edit+selection-handle-enabled
            #:text-edit+virtual-keyboard-enabled
            #:text-edit+virtual-keyboard-show-on-focus
            #:text-edit+scroll-smooth
@@ -23991,6 +24505,9 @@
            #:texture-rect+stretch-mode
            #:texture-rect+flip-h
            #:texture-rect+flip-v
+           #:texture-streaming+min-lod-override
+           #:texture-streaming+max-lod-override
+           #:texture-streaming+memory-budget-mb-override
            #:theme+default-base-scale
            #:theme+default-font
            #:theme+default-font-size
@@ -23999,6 +24516,7 @@
            #:theme-db+fallback-font-size
            #:theme-db+fallback-icon
            #:theme-db+fallback-stylebox
+           #:theme-db+fallback-sound
            #:tile-data+flip-h
            #:tile-data+flip-v
            #:tile-data+transpose
@@ -24058,6 +24576,21 @@
            #:touch-screen-button+passby-press
            #:touch-screen-button+action
            #:touch-screen-button+visibility-mode
+           #:trail-3d+emitting
+           #:trail-3d+limit-mode
+           #:trail-3d+lifetime
+           #:trail-3d+max-length
+           #:trail-3d+width
+           #:trail-3d+width-curve
+           #:trail-3d+color
+           #:trail-3d+color-gradient
+           #:trail-3d+mesh-alignment
+           #:trail-3d+material-mode
+           #:trail-3d+material
+           #:trail-3d+tiling-mode
+           #:trail-3d+tiling-multiplier
+           #:trail-3d+pin-uv
+           #:trail-3d+min-section-length
            #:translation+messages
            #:translation+locale
            #:translation+plural-rules-override
@@ -24215,6 +24748,9 @@
            #:visual-instance-3d+sorting-offset
            #:visual-instance-3d+sorting-use-aabb-center
            #:visual-shader+graph-offset
+           #:visual-shader-group+group-name
+           #:visual-shader-group+input-port-count
+           #:visual-shader-group+output-port-count
            #:visual-shader-node+output-port-for-preview
            #:visual-shader-node+default-input-values
            #:visual-shader-node+expanded-output-ports
@@ -24259,6 +24795,7 @@
            #:visual-shader-node-frame+tint-color
            #:visual-shader-node-frame+autoshrink
            #:visual-shader-node-frame+attached-nodes
+           #:visual-shader-node-group+group
            #:visual-shader-node-input+input-name
            #:visual-shader-node-int-constant+constant
            #:visual-shader-node-int-func+function
@@ -24358,6 +24895,7 @@
            #:web-xrinterface+required-features
            #:web-xrinterface+optional-features
            #:web-xrinterface+requested-reference-space-types
+           #:web-xrinterface+disable-webxr-layers
            #:web-xrinterface+reference-space-type
            #:web-xrinterface+enabled-features
            #:web-xrinterface+visibility-state
@@ -24387,6 +24925,7 @@
            #:window+popup-wm-hint
            #:window+minimize-disabled
            #:window+maximize-disabled
+           #:window+fullscreen-shortcut-enabled
            #:window+force-native
            #:window+min-size
            #:window+max-size
@@ -24424,6 +24963,7 @@
            #:xrbody-modifier-3d+bone-update
            #:xrbody-tracker+has-tracking-data
            #:xrbody-tracker+body-flags
+           #:xrcamera-3d+tracker
            #:xrface-modifier-3d+face-tracker
            #:xrface-modifier-3d+target
            #:xrface-tracker+blend-shapes

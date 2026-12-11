@@ -4,6 +4,9 @@
 (defgproperty tab-container+tab-alignment 'tab-container :get
  'tab-container+get-tab-alignment :set 'tab-container+set-tab-alignment)
 
+(defgproperty tab-container+tab-sizing 'tab-container :get
+ 'tab-container+get-tab-sizing :set 'tab-container+set-tab-sizing)
+
 (defgproperty tab-container+current-tab 'tab-container :get
  'tab-container+get-current-tab :set 'tab-container+set-current-tab)
 

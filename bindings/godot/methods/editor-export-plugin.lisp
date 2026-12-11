@@ -2,6 +2,124 @@
 
 
 (defgmethod
+ (editor-export-plugin+add-shared-object :class 'editor-export-plugin :bind
+  "add_shared_object" :hash 3098291045)
+ :void (path string) (tags packed-string-array) (target string))
+
+(defgmethod
+ (editor-export-plugin+add-file :class 'editor-export-plugin :bind "add_file"
+  :hash 527928637)
+ :void (path string) (file packed-byte-array) (remap bool))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-project-static-lib :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_project_static_lib"
+  :hash 83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-framework :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_framework" :hash
+  83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-embedded-framework :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_embedded_framework"
+  :hash 83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-plist-content :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_plist_content" :hash
+  83702148)
+ :void (plist-content string))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-linker-flags :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_linker_flags" :hash
+  83702148)
+ :void (flags string))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-bundle-file :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_bundle_file" :hash
+  83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-cpp-code :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_cpp_code" :hash
+  83702148)
+ :void (code string))
+
+(defgmethod
+ (editor-export-plugin+add-apple-embedded-platform-spm-package :class
+  'editor-export-plugin :bind "add_apple_embedded_platform_spm_package" :hash
+  3533781844)
+ :void (url string) (version string) (products packed-string-array))
+
+(defgmethod
+ (editor-export-plugin+add-ios-project-static-lib :class 'editor-export-plugin
+  :bind "add_ios_project_static_lib" :hash 83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-ios-framework :class 'editor-export-plugin :bind
+  "add_ios_framework" :hash 83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-ios-embedded-framework :class 'editor-export-plugin
+  :bind "add_ios_embedded_framework" :hash 83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-ios-plist-content :class 'editor-export-plugin :bind
+  "add_ios_plist_content" :hash 83702148)
+ :void (plist-content string))
+
+(defgmethod
+ (editor-export-plugin+add-ios-linker-flags :class 'editor-export-plugin :bind
+  "add_ios_linker_flags" :hash 83702148)
+ :void (flags string))
+
+(defgmethod
+ (editor-export-plugin+add-ios-bundle-file :class 'editor-export-plugin :bind
+  "add_ios_bundle_file" :hash 83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+add-ios-cpp-code :class 'editor-export-plugin :bind
+  "add_ios_cpp_code" :hash 83702148)
+ :void (code string))
+
+(defgmethod
+ (editor-export-plugin+add-macos-plugin-file :class 'editor-export-plugin :bind
+  "add_macos_plugin_file" :hash 83702148)
+ :void (path string))
+
+(defgmethod
+ (editor-export-plugin+skip :class 'editor-export-plugin :bind "skip" :hash
+  3218959716)
+ :void)
+
+(defgmethod
+ (editor-export-plugin+get-option :class 'editor-export-plugin :bind
+  "get_option" :hash 2760726917)
+ variant (name string-name))
+
+(defgmethod
+ (editor-export-plugin+get-export-preset :class 'editor-export-plugin :bind
+  "get_export_preset" :hash 1610607222)
+ editor-export-preset)
+
+(defgmethod
+ (editor-export-plugin+get-export-platform :class 'editor-export-plugin :bind
+  "get_export_platform" :hash 282254641)
+ editor-export-platform)
+
+(defgmethod
  (editor-export-plugin+%export-file :class 'editor-export-plugin :bind
   "_export_file" :hash 3533781844 :virtual common-lisp:t)
  :void (path string) (type string) (features packed-string-array))
@@ -142,115 +260,3 @@
   3304965187 :virtual common-lisp:t)
  packed-byte-array (platform editor-export-platform)
  (manifest-data packed-byte-array))
-
-(defgmethod
- (editor-export-plugin+add-shared-object :class 'editor-export-plugin :bind
-  "add_shared_object" :hash 3098291045)
- :void (path string) (tags packed-string-array) (target string))
-
-(defgmethod
- (editor-export-plugin+add-file :class 'editor-export-plugin :bind "add_file"
-  :hash 527928637)
- :void (path string) (file packed-byte-array) (remap bool))
-
-(defgmethod
- (editor-export-plugin+add-apple-embedded-platform-project-static-lib :class
-  'editor-export-plugin :bind "add_apple_embedded_platform_project_static_lib"
-  :hash 83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-apple-embedded-platform-framework :class
-  'editor-export-plugin :bind "add_apple_embedded_platform_framework" :hash
-  83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-apple-embedded-platform-embedded-framework :class
-  'editor-export-plugin :bind "add_apple_embedded_platform_embedded_framework"
-  :hash 83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-apple-embedded-platform-plist-content :class
-  'editor-export-plugin :bind "add_apple_embedded_platform_plist_content" :hash
-  83702148)
- :void (plist-content string))
-
-(defgmethod
- (editor-export-plugin+add-apple-embedded-platform-linker-flags :class
-  'editor-export-plugin :bind "add_apple_embedded_platform_linker_flags" :hash
-  83702148)
- :void (flags string))
-
-(defgmethod
- (editor-export-plugin+add-apple-embedded-platform-bundle-file :class
-  'editor-export-plugin :bind "add_apple_embedded_platform_bundle_file" :hash
-  83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-apple-embedded-platform-cpp-code :class
-  'editor-export-plugin :bind "add_apple_embedded_platform_cpp_code" :hash
-  83702148)
- :void (code string))
-
-(defgmethod
- (editor-export-plugin+add-ios-project-static-lib :class 'editor-export-plugin
-  :bind "add_ios_project_static_lib" :hash 83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-ios-framework :class 'editor-export-plugin :bind
-  "add_ios_framework" :hash 83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-ios-embedded-framework :class 'editor-export-plugin
-  :bind "add_ios_embedded_framework" :hash 83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-ios-plist-content :class 'editor-export-plugin :bind
-  "add_ios_plist_content" :hash 83702148)
- :void (plist-content string))
-
-(defgmethod
- (editor-export-plugin+add-ios-linker-flags :class 'editor-export-plugin :bind
-  "add_ios_linker_flags" :hash 83702148)
- :void (flags string))
-
-(defgmethod
- (editor-export-plugin+add-ios-bundle-file :class 'editor-export-plugin :bind
-  "add_ios_bundle_file" :hash 83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+add-ios-cpp-code :class 'editor-export-plugin :bind
-  "add_ios_cpp_code" :hash 83702148)
- :void (code string))
-
-(defgmethod
- (editor-export-plugin+add-macos-plugin-file :class 'editor-export-plugin :bind
-  "add_macos_plugin_file" :hash 83702148)
- :void (path string))
-
-(defgmethod
- (editor-export-plugin+skip :class 'editor-export-plugin :bind "skip" :hash
-  3218959716)
- :void)
-
-(defgmethod
- (editor-export-plugin+get-option :class 'editor-export-plugin :bind
-  "get_option" :hash 2760726917)
- variant (name string-name))
-
-(defgmethod
- (editor-export-plugin+get-export-preset :class 'editor-export-plugin :bind
-  "get_export_preset" :hash 1610607222)
- editor-export-preset)
-
-(defgmethod
- (editor-export-plugin+get-export-platform :class 'editor-export-plugin :bind
-  "get_export_platform" :hash 282254641)
- editor-export-platform)

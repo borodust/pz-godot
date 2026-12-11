@@ -1,6 +1,10 @@
 (common-lisp:in-package :%godot)
 
 
+(defgproperty rich-text-label+resource-access-flags 'rich-text-label :get
+ 'rich-text-label+get-resource-access-flags :set
+ 'rich-text-label+set-resource-access-flags)
+
 (defgproperty rich-text-label+bbcode-enabled 'rich-text-label :get
  'rich-text-label+is-using-bbcode :set 'rich-text-label+set-use-bbcode)
 
@@ -80,6 +84,18 @@
 (defgproperty rich-text-label+drag-and-drop-selection-enabled 'rich-text-label
  :get 'rich-text-label+is-drag-and-drop-selection-enabled :set
  'rich-text-label+set-drag-and-drop-selection-enabled)
+
+(defgproperty rich-text-label+resize-font-to-fit 'rich-text-label :get
+ 'rich-text-label+is-resize-font-to-fit-enabled :set
+ 'rich-text-label+set-resize-font-to-fit)
+
+(defgproperty rich-text-label+minimum-font-size 'rich-text-label :get
+ 'rich-text-label+get-minimum-font-size :set
+ 'rich-text-label+set-minimum-font-size)
+
+(defgproperty rich-text-label+maximum-font-size 'rich-text-label :get
+ 'rich-text-label+get-maximum-font-size :set
+ 'rich-text-label+set-maximum-font-size)
 
 (defgproperty rich-text-label+visible-characters 'rich-text-label :get
  'rich-text-label+get-visible-characters :set

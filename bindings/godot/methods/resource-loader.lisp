@@ -68,6 +68,11 @@
  int (path string))
 
 (defgmethod
+ (resource-loader+get-resource-type :class 'resource-loader :bind
+  "get_resource_type" :hash 1703090593)
+ string (path string))
+
+(defgmethod
  (resource-loader+list-directory :class 'resource-loader :bind "list_directory"
   :hash 3538744774)
  packed-string-array (directory-path string))

@@ -22,6 +22,9 @@
 (defgproperty lightmap-gi+directional 'lightmap-gi :get
  'lightmap-gi+is-directional :set 'lightmap-gi+set-directional)
 
+(defgproperty lightmap-gi+specular-intensity 'lightmap-gi :get
+ 'lightmap-gi+get-specular-intensity :set 'lightmap-gi+set-specular-intensity)
+
 (defgproperty lightmap-gi+shadowmask-mode 'lightmap-gi :get
  'lightmap-gi+get-shadowmask-mode :set 'lightmap-gi+set-shadowmask-mode)
 

@@ -149,3 +149,8 @@
  (class-db+is-class-enabled :class 'class-db :bind "is_class_enabled" :hash
   2619796661)
  bool (class string-name))
+
+(defgmethod
+ (class-db+is-class-exposed :class 'class-db :bind "is_class_exposed" :hash
+  2619796661)
+ bool (class string-name))

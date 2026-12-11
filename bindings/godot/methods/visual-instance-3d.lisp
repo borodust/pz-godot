@@ -2,11 +2,6 @@
 
 
 (defgmethod
- (visual-instance-3d+%get-aabb :class 'visual-instance-3d :bind "_get_aabb"
-  :hash 1068685055 :virtual common-lisp:t)
- aabb)
-
-(defgmethod
  (visual-instance-3d+set-base :class 'visual-instance-3d :bind "set_base" :hash
   2722037293)
  :void (base rid))
@@ -64,4 +59,9 @@
 (defgmethod
  (visual-instance-3d+get-aabb :class 'visual-instance-3d :bind "get_aabb" :hash
   1068685055)
+ aabb)
+
+(defgmethod
+ (visual-instance-3d+%get-aabb :class 'visual-instance-3d :bind "_get_aabb"
+  :hash 1068685055 :virtual common-lisp:t)
  aabb)

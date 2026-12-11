@@ -12,6 +12,11 @@
  string)
 
 (defgmethod
+ (text-server-extension+%get-short-name :class 'text-server-extension :bind
+  "_get_short_name" :hash 201670096 :virtual common-lisp:t)
+ string)
+
+(defgmethod
  (text-server-extension+%get-features :class 'text-server-extension :bind
   "_get_features" :hash 3905245786 :virtual common-lisp:t)
  int)
@@ -93,6 +98,11 @@
  (text-server-extension+%font-set-data-ptr :class 'text-server-extension :bind
   "_font_set_data_ptr" :hash 4288446313 :virtual common-lisp:t)
  :void (font-rid rid) (data-ptr (:pointer :uint8)) (data-size int))
+
+(defgmethod
+ (text-server-extension+%font-validate :class 'text-server-extension :bind
+  "_font_validate" :hash 4155700596 :virtual common-lisp:t)
+ bool (font-rid rid))
 
 (defgmethod
  (text-server-extension+%font-set-face-index :class 'text-server-extension

@@ -2,6 +2,70 @@
 
 
 (defgmethod
+ (mesh+set-lightmap-size-hint :class 'mesh :bind "set_lightmap_size_hint" :hash
+  1130785943)
+ :void (size vector-2i))
+
+(defgmethod
+ (mesh+get-lightmap-size-hint :class 'mesh :bind "get_lightmap_size_hint" :hash
+  3690982128)
+ vector-2i)
+
+(defgmethod (mesh+get-aabb :class 'mesh :bind "get_aabb" :hash 1068685055) aabb)
+
+(defgmethod (mesh+get-faces :class 'mesh :bind "get_faces" :hash 497664490)
+ packed-vector-3array)
+
+(defgmethod
+ (mesh+get-surface-count :class 'mesh :bind "get_surface_count" :hash
+  3905245786)
+ int)
+
+(defgmethod
+ (mesh+surface-get-arrays :class 'mesh :bind "surface_get_arrays" :hash
+  663333327)
+ array (surf-idx int))
+
+(defgmethod
+ (mesh+surface-get-blend-shape-arrays :class 'mesh :bind
+  "surface_get_blend_shape_arrays" :hash 663333327)
+ array (surf-idx int))
+
+(defgmethod
+ (mesh+surface-set-material :class 'mesh :bind "surface_set_material" :hash
+  3671737478)
+ :void (surf-idx int) (material material))
+
+(defgmethod
+ (mesh+surface-get-material :class 'mesh :bind "surface_get_material" :hash
+  2897466400)
+ material (surf-idx int))
+
+(defgmethod
+ (mesh+create-placeholder :class 'mesh :bind "create_placeholder" :hash
+  121922552)
+ resource)
+
+(defgmethod
+ (mesh+create-outline :class 'mesh :bind "create_outline" :hash 1208642001)
+ mesh (margin float))
+
+(defgmethod
+ (mesh+generate-triangle-mesh :class 'mesh :bind "generate_triangle_mesh" :hash
+  3476533166)
+ triangle-mesh)
+
+(defgmethod
+ (mesh+create-trimesh-shape :class 'mesh :bind "create_trimesh_shape" :hash
+  4160111210)
+ concave-polygon-shape-3d)
+
+(defgmethod
+ (mesh+create-convex-shape :class 'mesh :bind "create_convex_shape" :hash
+  2529984628)
+ convex-polygon-shape-3d (clean bool) (simplify bool))
+
+(defgmethod
  (mesh+%get-surface-count :class 'mesh :bind "_get_surface_count" :hash
   3905245786 :virtual common-lisp:t)
  int)
@@ -70,67 +134,3 @@
  (mesh+%get-aabb :class 'mesh :bind "_get_aabb" :hash 1068685055 :virtual
   common-lisp:t)
  aabb)
-
-(defgmethod
- (mesh+set-lightmap-size-hint :class 'mesh :bind "set_lightmap_size_hint" :hash
-  1130785943)
- :void (size vector-2i))
-
-(defgmethod
- (mesh+get-lightmap-size-hint :class 'mesh :bind "get_lightmap_size_hint" :hash
-  3690982128)
- vector-2i)
-
-(defgmethod (mesh+get-aabb :class 'mesh :bind "get_aabb" :hash 1068685055) aabb)
-
-(defgmethod (mesh+get-faces :class 'mesh :bind "get_faces" :hash 497664490)
- packed-vector-3array)
-
-(defgmethod
- (mesh+get-surface-count :class 'mesh :bind "get_surface_count" :hash
-  3905245786)
- int)
-
-(defgmethod
- (mesh+surface-get-arrays :class 'mesh :bind "surface_get_arrays" :hash
-  663333327)
- array (surf-idx int))
-
-(defgmethod
- (mesh+surface-get-blend-shape-arrays :class 'mesh :bind
-  "surface_get_blend_shape_arrays" :hash 663333327)
- array (surf-idx int))
-
-(defgmethod
- (mesh+surface-set-material :class 'mesh :bind "surface_set_material" :hash
-  3671737478)
- :void (surf-idx int) (material material))
-
-(defgmethod
- (mesh+surface-get-material :class 'mesh :bind "surface_get_material" :hash
-  2897466400)
- material (surf-idx int))
-
-(defgmethod
- (mesh+create-placeholder :class 'mesh :bind "create_placeholder" :hash
-  121922552)
- resource)
-
-(defgmethod
- (mesh+create-trimesh-shape :class 'mesh :bind "create_trimesh_shape" :hash
-  4160111210)
- concave-polygon-shape-3d)
-
-(defgmethod
- (mesh+create-convex-shape :class 'mesh :bind "create_convex_shape" :hash
-  2529984628)
- convex-polygon-shape-3d (clean bool) (simplify bool))
-
-(defgmethod
- (mesh+create-outline :class 'mesh :bind "create_outline" :hash 1208642001)
- mesh (margin float))
-
-(defgmethod
- (mesh+generate-triangle-mesh :class 'mesh :bind "generate_triangle_mesh" :hash
-  3476533166)
- triangle-mesh)

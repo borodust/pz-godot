@@ -78,6 +78,10 @@
 (defgproperty window+maximize-disabled 'window :index 12 :get 'window+get-flag
  :set 'window+set-flag)
 
+(defgproperty window+fullscreen-shortcut-enabled 'window :get
+ 'window+is-fullscreen-shortcut-enabled :set
+ 'window+set-fullscreen-shortcut-enabled)
+
 (defgproperty window+force-native 'window :get 'window+get-force-native :set
  'window+set-force-native)
 

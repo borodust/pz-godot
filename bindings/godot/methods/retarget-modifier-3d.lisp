@@ -12,6 +12,16 @@
  skeleton-profile)
 
 (defgmethod
+ (retarget-modifier-3d+set-copy-bone-skin-scale :class 'retarget-modifier-3d
+  :bind "set_copy_bone_skin_scale" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (retarget-modifier-3d+is-copying-bone-skin-scale :class 'retarget-modifier-3d
+  :bind "is_copying_bone_skin_scale" :hash 36873697)
+ bool)
+
+(defgmethod
  (retarget-modifier-3d+set-use-global-pose :class 'retarget-modifier-3d :bind
   "set_use_global_pose" :hash 2586408642)
  :void (use-global-pose bool))

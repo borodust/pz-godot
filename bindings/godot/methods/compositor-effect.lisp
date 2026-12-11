@@ -2,11 +2,6 @@
 
 
 (defgmethod
- (compositor-effect+%render-callback :class 'compositor-effect :bind
-  "_render_callback" :hash 2153422729 :virtual common-lisp:t)
- :void (effect-callback-type int) (render-data render-data))
-
-(defgmethod
  (compositor-effect+set-enabled :class 'compositor-effect :bind "set_enabled"
   :hash 2586408642)
  :void (enabled bool))
@@ -75,3 +70,8 @@
  (compositor-effect+get-needs-separate-specular :class 'compositor-effect :bind
   "get_needs_separate_specular" :hash 36873697)
  bool)
+
+(defgmethod
+ (compositor-effect+%render-callback :class 'compositor-effect :bind
+  "_render_callback" :hash 2153422729 :virtual common-lisp:t)
+ :void (effect-callback-type int) (render-data render-data))

@@ -1,11 +1,6 @@
 (common-lisp:in-package :%godot)
 
 
-(defgmethod
- (range+%value-changed :class 'range :bind "_value_changed" :hash 373806689
-  :virtual common-lisp:t)
- :void (new-value float))
-
 (defgmethod (range+get-value :class 'range :bind "get_value" :hash 1740695150)
  float)
 
@@ -90,3 +85,8 @@
 
 (defgmethod (range+unshare :class 'range :bind "unshare" :hash 3218959716)
  :void)
+
+(defgmethod
+ (range+%value-changed :class 'range :bind "_value_changed" :hash 373806689
+  :virtual common-lisp:t)
+ :void (new-value float))

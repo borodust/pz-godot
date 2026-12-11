@@ -78,6 +78,26 @@
  string)
 
 (defgmethod
+ (httprequest+set-keep-partial-download :class 'httprequest :bind
+  "set_keep_partial_download" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (httprequest+is-keeping-partial-download :class 'httprequest :bind
+  "is_keeping_partial_download" :hash 36873697)
+ bool)
+
+(defgmethod
+ (httprequest+set-append-to-download-file :class 'httprequest :bind
+  "set_append_to_download_file" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (httprequest+is-appending-to-download-file :class 'httprequest :bind
+  "is_appending_to_download_file" :hash 36873697)
+ bool)
+
+(defgmethod
  (httprequest+get-downloaded-bytes :class 'httprequest :bind
   "get_downloaded_bytes" :hash 3905245786)
  int)

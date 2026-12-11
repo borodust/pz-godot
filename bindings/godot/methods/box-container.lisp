@@ -25,3 +25,13 @@
  (box-container+is-vertical :class 'box-container :bind "is_vertical" :hash
   36873697)
  bool)
+
+(defgmethod
+ (box-container+set-reverse-sort :class 'box-container :bind "set_reverse_sort"
+  :hash 2586408642)
+ :void (reverse-sort bool))
+
+(defgmethod
+ (box-container+is-reverse-sort :class 'box-container :bind "is_reverse_sort"
+  :hash 36873697)
+ bool)

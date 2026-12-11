@@ -16,6 +16,9 @@
 (defgproperty editor-dock+closable 'editor-dock :get 'editor-dock+is-closable
  :set 'editor-dock+set-closable)
 
+(defgproperty editor-dock+allow-switch-screen 'editor-dock :get
+ 'editor-dock+is-allow-switch-screen :set 'editor-dock+set-allow-switch-screen)
+
 (defgproperty editor-dock+icon-name 'editor-dock :get
  'editor-dock+get-icon-name :set 'editor-dock+set-icon-name)
 

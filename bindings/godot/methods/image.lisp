@@ -55,8 +55,9 @@
 
 (defgmethod
  (image+generate-mipmaps :class 'image :bind "generate_mipmaps" :hash
-  1633102583)
- error (renormalize bool))
+  991832544)
+ error (renormalize bool) (preserve-alpha-test-coverage bool)
+ (alpha-test-threshold float))
 
 (defgmethod
  (image+clear-mipmaps :class 'image :bind "clear_mipmaps" :hash 3218959716)
@@ -145,15 +146,15 @@
   2703139984)
  image+used-channels (source image+compress-source))
 
-(defgmethod (image+compress :class 'image :bind "compress" :hash 2975424957)
+(defgmethod (image+compress :class 'image :bind "compress" :hash 3872125418)
  error (mode image+compress-mode) (source image+compress-source)
- (astc-format image+astcformat))
+ (profile image+compress-profile))
 
 (defgmethod
  (image+compress-from-channels :class 'image :bind "compress_from_channels"
-  :hash 4212890953)
+  :hash 2576825933)
  error (mode image+compress-mode) (channels image+used-channels)
- (astc-format image+astcformat))
+ (profile image+compress-profile))
 
 (defgmethod (image+decompress :class 'image :bind "decompress" :hash 166280745)
  error)

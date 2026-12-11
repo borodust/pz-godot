@@ -2,6 +2,11 @@
 
 
 (defgmethod
+ (video-stream-playback+mix-audio :class 'video-stream-playback :bind
+  "mix_audio" :hash 93876830)
+ int (num-frames int) (buffer packed-float-32array) (offset int))
+
+(defgmethod
  (video-stream-playback+%stop :class 'video-stream-playback :bind "_stop" :hash
   3218959716 :virtual common-lisp:t)
  :void)
@@ -65,8 +70,3 @@
  (video-stream-playback+%get-mix-rate :class 'video-stream-playback :bind
   "_get_mix_rate" :hash 3905245786 :virtual common-lisp:t)
  int)
-
-(defgmethod
- (video-stream-playback+mix-audio :class 'video-stream-playback :bind
-  "mix_audio" :hash 93876830)
- int (num-frames int) (buffer packed-float-32array) (offset int))

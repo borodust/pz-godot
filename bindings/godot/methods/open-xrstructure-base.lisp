@@ -2,8 +2,8 @@
 
 
 (defgmethod
- (open-xrstructure-base+%get-header :class 'open-xrstructure-base :bind
-  "_get_header" :hash 3744713108 :virtual common-lisp:t)
+ (open-xrstructure-base+get-header :class 'open-xrstructure-base :bind
+  "get_header" :hash 3744713108)
  int (next int))
 
 (defgmethod
@@ -20,3 +20,8 @@
  (open-xrstructure-base+get-next :class 'open-xrstructure-base :bind "get_next"
   :hash 2798796760)
  open-xrstructure-base)
+
+(defgmethod
+ (open-xrstructure-base+%get-header :class 'open-xrstructure-base :bind
+  "_get_header" :hash 3744713108 :virtual common-lisp:t)
+ int (next int))

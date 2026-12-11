@@ -67,23 +67,8 @@
  array (params dictionary))
 
 (defgmethod
- (gdscript-text-document+foldingrange :class 'gdscript-text-document :bind
-  "foldingRange" :hash 3877611628)
- array (params dictionary))
-
-(defgmethod
- (gdscript-text-document+codelens :class 'gdscript-text-document :bind
-  "codeLens" :hash 3877611628)
- array (params dictionary))
-
-(defgmethod
  (gdscript-text-document+documentlink :class 'gdscript-text-document :bind
   "documentLink" :hash 3877611628)
- array (params dictionary))
-
-(defgmethod
- (gdscript-text-document+colorpresentation :class 'gdscript-text-document :bind
-  "colorPresentation" :hash 3877611628)
  array (params dictionary))
 
 (defgmethod

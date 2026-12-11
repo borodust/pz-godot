@@ -68,6 +68,18 @@
  'file-dialog+is-customization-flag-enabled :set
  'file-dialog+set-customization-flag-enabled)
 
+(defgproperty file-dialog+navigation-buttons-enabled 'file-dialog :index 9 :get
+ 'file-dialog+is-customization-flag-enabled :set
+ 'file-dialog+set-customization-flag-enabled)
+
+(defgproperty file-dialog+drive-selector-enabled 'file-dialog :index 10 :get
+ 'file-dialog+is-customization-flag-enabled :set
+ 'file-dialog+set-customization-flag-enabled)
+
+(defgproperty file-dialog+filters-enabled 'file-dialog :index 11 :get
+ 'file-dialog+is-customization-flag-enabled :set
+ 'file-dialog+set-customization-flag-enabled)
+
 (defgproperty file-dialog+current-dir 'file-dialog :get
  'file-dialog+get-current-dir :set 'file-dialog+set-current-dir)
 

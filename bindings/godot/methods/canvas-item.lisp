@@ -2,11 +2,6 @@
 
 
 (defgmethod
- (canvas-item+%draw :class 'canvas-item :bind "_draw" :hash 3218959716 :virtual
-  common-lisp:t)
- :void)
-
-(defgmethod
  (canvas-item+get-canvas-item :class 'canvas-item :bind "get_canvas_item" :hash
   2944877500)
  rid)
@@ -500,3 +495,8 @@
  (canvas-item+get-oversampling-with-scale :class 'canvas-item :bind
   "get_oversampling_with_scale" :hash 2026097197)
  canvas-item+oversampling-with-scale)
+
+(defgmethod
+ (canvas-item+%draw :class 'canvas-item :bind "_draw" :hash 3218959716 :virtual
+  common-lisp:t)
+ :void)

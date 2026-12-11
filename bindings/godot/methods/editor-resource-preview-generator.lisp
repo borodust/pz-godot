@@ -2,6 +2,12 @@
 
 
 (defgmethod
+ (editor-resource-preview-generator+request-draw-and-wait :class
+  'editor-resource-preview-generator :bind "request_draw_and_wait" :hash
+  145472570)
+ :void (viewport rid))
+
+(defgmethod
  (editor-resource-preview-generator+%handles :class
   'editor-resource-preview-generator :bind "_handles" :hash 3927539163 :virtual
   common-lisp:t)
@@ -31,9 +37,3 @@
   'editor-resource-preview-generator :bind "_can_generate_small_preview" :hash
   36873697 :virtual common-lisp:t)
  bool)
-
-(defgmethod
- (editor-resource-preview-generator+request-draw-and-wait :class
-  'editor-resource-preview-generator :bind "request_draw_and_wait" :hash
-  145472570)
- :void (viewport rid))

@@ -2,6 +2,28 @@
 
 
 (defgmethod
+ (editor-export-platform-extension+set-config-error :class
+  'editor-export-platform-extension :bind "set_config_error" :hash 3089850668)
+ :void (error-text string))
+
+(defgmethod
+ (editor-export-platform-extension+get-config-error :class
+  'editor-export-platform-extension :bind "get_config_error" :hash 201670096)
+ string)
+
+(defgmethod
+ (editor-export-platform-extension+set-config-missing-templates :class
+  'editor-export-platform-extension :bind "set_config_missing_templates" :hash
+  1695273946)
+ :void (missing-templates bool))
+
+(defgmethod
+ (editor-export-platform-extension+get-config-missing-templates :class
+  'editor-export-platform-extension :bind "get_config_missing_templates" :hash
+  36873697)
+ bool)
+
+(defgmethod
  (editor-export-platform-extension+%get-preset-features :class
   'editor-export-platform-extension :bind "_get_preset_features" :hash
   1387456631 :virtual common-lisp:t)
@@ -192,25 +214,3 @@
   'editor-export-platform-extension :bind "_initialize" :hash 3218959716
   :virtual common-lisp:t)
  :void)
-
-(defgmethod
- (editor-export-platform-extension+set-config-error :class
-  'editor-export-platform-extension :bind "set_config_error" :hash 3089850668)
- :void (error-text string))
-
-(defgmethod
- (editor-export-platform-extension+get-config-error :class
-  'editor-export-platform-extension :bind "get_config_error" :hash 201670096)
- string)
-
-(defgmethod
- (editor-export-platform-extension+set-config-missing-templates :class
-  'editor-export-platform-extension :bind "set_config_missing_templates" :hash
-  1695273946)
- :void (missing-templates bool))
-
-(defgmethod
- (editor-export-platform-extension+get-config-missing-templates :class
-  'editor-export-platform-extension :bind "get_config_missing_templates" :hash
-  36873697)
- bool)

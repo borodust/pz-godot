@@ -2,6 +2,23 @@
 
 
 (defgmethod
+ (editor-scene-post-import-plugin+get-option-value :class
+  'editor-scene-post-import-plugin :bind "get_option_value" :hash 2760726917)
+ variant (name string-name))
+
+(defgmethod
+ (editor-scene-post-import-plugin+add-import-option :class
+  'editor-scene-post-import-plugin :bind "add_import_option" :hash 402577236)
+ :void (name string) (value variant))
+
+(defgmethod
+ (editor-scene-post-import-plugin+add-import-option-advanced :class
+  'editor-scene-post-import-plugin :bind "add_import_option_advanced" :hash
+  3674075649)
+ :void (type variant+type) (name string) (default-value variant)
+ (hint property-hint) (hint-string string) (usage-flags int))
+
+(defgmethod
  (editor-scene-post-import-plugin+%get-internal-import-options :class
   'editor-scene-post-import-plugin :bind "_get_internal_import_options" :hash
   1286410249 :virtual common-lisp:t)
@@ -49,20 +66,3 @@
   'editor-scene-post-import-plugin :bind "_post_process" :hash 1078189570
   :virtual common-lisp:t)
  :void (scene node))
-
-(defgmethod
- (editor-scene-post-import-plugin+get-option-value :class
-  'editor-scene-post-import-plugin :bind "get_option_value" :hash 2760726917)
- variant (name string-name))
-
-(defgmethod
- (editor-scene-post-import-plugin+add-import-option :class
-  'editor-scene-post-import-plugin :bind "add_import_option" :hash 402577236)
- :void (name string) (value variant))
-
-(defgmethod
- (editor-scene-post-import-plugin+add-import-option-advanced :class
-  'editor-scene-post-import-plugin :bind "add_import_option_advanced" :hash
-  3674075649)
- :void (type variant+type) (name string) (default-value variant)
- (hint property-hint) (hint-string string) (usage-flags int))

@@ -104,6 +104,11 @@
  :void (texture rid) (by-texture rid))
 
 (defgmethod
+ (rendering-server+texture-replace-compatible :class 'rendering-server :bind
+  "texture_replace_compatible" :hash 395945892)
+ :void (texture rid) (by-texture rid))
+
+(defgmethod
  (rendering-server+texture-set-size-override :class 'rendering-server :bind
   "texture_set_size_override" :hash 4288446313)
  :void (texture rid) (width int) (height int))
@@ -362,6 +367,29 @@
  (rendering-server+mesh-surface-update-index-region :class 'rendering-server
   :bind "mesh_surface_update_index_region" :hash 2900195149)
  :void (mesh rid) (surface int) (offset int) (data packed-byte-array))
+
+(defgmethod
+ (rendering-server+mesh-surface-get-vertex-buffer-rd-rid :class
+  'rendering-server :bind "mesh_surface_get_vertex_buffer_rd_rid" :hash
+  1066463050)
+ rid (mesh rid) (surface int))
+
+(defgmethod
+ (rendering-server+mesh-surface-get-attribute-buffer-rd-rid :class
+  'rendering-server :bind "mesh_surface_get_attribute_buffer_rd_rid" :hash
+  1066463050)
+ rid (mesh rid) (surface int))
+
+(defgmethod
+ (rendering-server+mesh-surface-get-skin-buffer-rd-rid :class 'rendering-server
+  :bind "mesh_surface_get_skin_buffer_rd_rid" :hash 1066463050)
+ rid (mesh rid) (surface int))
+
+(defgmethod
+ (rendering-server+mesh-surface-get-index-buffer-rd-rid :class
+  'rendering-server :bind "mesh_surface_get_index_buffer_rd_rid" :hash
+  1066463050)
+ rid (mesh rid) (surface int))
 
 (defgmethod
  (rendering-server+mesh-set-shadow-mesh :class 'rendering-server :bind
@@ -624,6 +652,11 @@
  (rendering-server+light-set-max-sdfgi-cascade :class 'rendering-server :bind
   "light_set_max_sdfgi_cascade" :hash 3411492887)
  :void (light rid) (cascade int))
+
+(defgmethod
+ (rendering-server+light-set-allow-contact-shadows :class 'rendering-server
+  :bind "light_set_allow_contact_shadows" :hash 1265174801)
+ :void (light rid) (enable bool))
 
 (defgmethod
  (rendering-server+light-omni-set-shadow-mode :class 'rendering-server :bind
@@ -1304,6 +1337,11 @@
  (rendering-server+camera-set-frustum :class 'rendering-server :bind
   "camera_set_frustum" :hash 1889878953)
  :void (camera rid) (size float) (offset vector-2) (z-near float) (z-far float))
+
+(defgmethod
+ (rendering-server+camera-set-xr-projections :class 'rendering-server :bind
+  "camera_set_xr_projections" :hash 1352140595)
+ :void (camera rid) (projections array) (offsets array))
 
 (defgmethod
  (rendering-server+camera-set-transform :class 'rendering-server :bind

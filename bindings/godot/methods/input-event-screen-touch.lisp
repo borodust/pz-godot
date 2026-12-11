@@ -40,3 +40,13 @@
  (input-event-screen-touch+is-double-tap :class 'input-event-screen-touch :bind
   "is_double_tap" :hash 36873697)
  bool)
+
+(defgmethod
+ (input-event-screen-touch+set-long-press :class 'input-event-screen-touch
+  :bind "set_long_press" :hash 2586408642)
+ :void (long-press bool))
+
+(defgmethod
+ (input-event-screen-touch+is-long-press :class 'input-event-screen-touch :bind
+  "is_long_press" :hash 36873697)
+ bool)

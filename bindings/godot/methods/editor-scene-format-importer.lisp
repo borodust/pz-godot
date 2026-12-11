@@ -2,6 +2,18 @@
 
 
 (defgmethod
+ (editor-scene-format-importer+add-import-option :class
+  'editor-scene-format-importer :bind "add_import_option" :hash 402577236)
+ :void (name string) (value variant))
+
+(defgmethod
+ (editor-scene-format-importer+add-import-option-advanced :class
+  'editor-scene-format-importer :bind "add_import_option_advanced" :hash
+  3674075649)
+ :void (type variant+type) (name string) (default-value variant)
+ (hint property-hint) (hint-string string) (usage-flags int))
+
+(defgmethod
  (editor-scene-format-importer+%get-extensions :class
   'editor-scene-format-importer :bind "_get_extensions" :hash 1139954409
   :virtual common-lisp:t)
@@ -24,15 +36,3 @@
   'editor-scene-format-importer :bind "_get_option_visibility" :hash 298836892
   :virtual common-lisp:t)
  variant (path string) (for-animation bool) (option string))
-
-(defgmethod
- (editor-scene-format-importer+add-import-option :class
-  'editor-scene-format-importer :bind "add_import_option" :hash 402577236)
- :void (name string) (value variant))
-
-(defgmethod
- (editor-scene-format-importer+add-import-option-advanced :class
-  'editor-scene-format-importer :bind "add_import_option_advanced" :hash
-  3674075649)
- :void (type variant+type) (name string) (default-value variant)
- (hint property-hint) (hint-string string) (usage-flags int))

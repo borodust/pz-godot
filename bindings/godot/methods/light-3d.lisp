@@ -112,6 +112,16 @@
  int)
 
 (defgmethod
+ (light-3d+set-allow-contact-shadows :class 'light-3d :bind
+  "set_allow_contact_shadows" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (light-3d+get-allow-contact-shadows :class 'light-3d :bind
+  "get_allow_contact_shadows" :hash 36873697)
+ bool)
+
+(defgmethod
  (light-3d+set-bake-mode :class 'light-3d :bind "set_bake_mode" :hash 37739303)
  :void (bake-mode light-3d+bake-mode))
 

@@ -2,6 +2,34 @@
 
 
 (defgmethod
+ (xrinterface-extension+get-color-texture :class 'xrinterface-extension :bind
+  "get_color_texture" :hash 529393457)
+ rid)
+
+(defgmethod
+ (xrinterface-extension+get-depth-texture :class 'xrinterface-extension :bind
+  "get_depth_texture" :hash 529393457)
+ rid)
+
+(defgmethod
+ (xrinterface-extension+get-velocity-texture :class 'xrinterface-extension
+  :bind "get_velocity_texture" :hash 529393457)
+ rid)
+
+(defgmethod
+ (xrinterface-extension+add-blit :class 'xrinterface-extension :bind "add_blit"
+  :hash 258596971)
+ :void (render-target rid) (src-rect rect-2) (dst-rect rect-2i)
+ (use-layer bool) (layer int) (apply-lens-distortion bool)
+ (eye-center vector-2) (k1 float) (k2 float) (upscale float)
+ (aspect-ratio float))
+
+(defgmethod
+ (xrinterface-extension+get-render-target-texture :class 'xrinterface-extension
+  :bind "get_render_target_texture" :hash 41030802)
+ rid (render-target rid))
+
+(defgmethod
  (xrinterface-extension+%get-name :class 'xrinterface-extension :bind
   "_get_name" :hash 2002593661 :virtual common-lisp:t)
  string-name)
@@ -65,6 +93,16 @@
  (xrinterface-extension+%get-camera-transform :class 'xrinterface-extension
   :bind "_get_camera_transform" :hash 4183770049 :virtual common-lisp:t)
  transform-3d)
+
+(defgmethod
+ (xrinterface-extension+%get-camera-projections :class 'xrinterface-extension
+  :bind "_get_camera_projections" :hash 2969235509 :virtual common-lisp:t)
+ array (tracker-name string-name) (aspect float) (z-near float) (z-far float))
+
+(defgmethod
+ (xrinterface-extension+%get-camera-offsets :class 'xrinterface-extension :bind
+  "_get_camera_offsets" :hash 689397652 :virtual common-lisp:t)
+ array (tracker-name string-name))
 
 (defgmethod
  (xrinterface-extension+%get-transform-for-view :class 'xrinterface-extension
@@ -164,31 +202,3 @@
  (xrinterface-extension+%get-velocity-texture :class 'xrinterface-extension
   :bind "_get_velocity_texture" :hash 529393457 :virtual common-lisp:t)
  rid)
-
-(defgmethod
- (xrinterface-extension+get-color-texture :class 'xrinterface-extension :bind
-  "get_color_texture" :hash 529393457)
- rid)
-
-(defgmethod
- (xrinterface-extension+get-depth-texture :class 'xrinterface-extension :bind
-  "get_depth_texture" :hash 529393457)
- rid)
-
-(defgmethod
- (xrinterface-extension+get-velocity-texture :class 'xrinterface-extension
-  :bind "get_velocity_texture" :hash 529393457)
- rid)
-
-(defgmethod
- (xrinterface-extension+add-blit :class 'xrinterface-extension :bind "add_blit"
-  :hash 258596971)
- :void (render-target rid) (src-rect rect-2) (dst-rect rect-2i)
- (use-layer bool) (layer int) (apply-lens-distortion bool)
- (eye-center vector-2) (k1 float) (k2 float) (upscale float)
- (aspect-ratio float))
-
-(defgmethod
- (xrinterface-extension+get-render-target-texture :class 'xrinterface-extension
-  :bind "get_render_target_texture" :hash 41030802)
- rid (render-target rid))

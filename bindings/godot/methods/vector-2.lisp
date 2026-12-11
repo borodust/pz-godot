@@ -60,6 +60,9 @@
 (defgmethod
  (vector-2+is-finite :class 'vector-2 :bind "is_finite" :hash 3918633141) bool)
 
+(defgmethod
+ (vector-2+inverse :class 'vector-2 :bind "inverse" :hash 2428350749) vector-2)
+
 (defgmethod (vector-2+posmod :class 'vector-2 :bind "posmod" :hash 2544004089)
  vector-2 (mod float))
 

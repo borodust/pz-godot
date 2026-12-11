@@ -2,6 +2,17 @@
 
 
 (defgmethod
+ (open-xrextension-wrapper+get-openxr-api :class 'open-xrextension-wrapper
+  :bind "get_openxr_api" :hash 1637791613)
+ open-xrapiextension)
+
+(defgmethod
+ (open-xrextension-wrapper+register-extension-wrapper :class
+  'open-xrextension-wrapper :bind "register_extension_wrapper" :hash
+  3218959716)
+ :void)
+
+(defgmethod
  (open-xrextension-wrapper+%get-requested-extensions :class
   'open-xrextension-wrapper :bind "_get_requested_extensions" :hash 3554694381
   :virtual common-lisp:t)
@@ -71,11 +82,25 @@
  int (next-pointer (:pointer :void)))
 
 (defgmethod
+ (open-xrextension-wrapper+%set-spatial-container-views-locate-info-and-get-next-pointer
+  :class 'open-xrextension-wrapper :bind
+  "_set_spatial_container_views_locate_info_and_get_next_pointer" :hash
+  2722015314 :virtual common-lisp:t)
+ int (spatial-container rid) (next-pointer (:pointer :void)))
+
+(defgmethod
  (open-xrextension-wrapper+%set-reference-space-create-info-and-get-next-pointer
   :class 'open-xrextension-wrapper :bind
   "_set_reference_space_create_info_and_get_next_pointer" :hash 50157827
   :virtual common-lisp:t)
  int (reference-space-type int) (next-pointer (:pointer :void)))
+
+(defgmethod
+ (open-xrextension-wrapper+%set-spatial-container-create-info-and-get-next-pointer
+  :class 'open-xrextension-wrapper :bind
+  "_set_spatial_container_create_info_and_get_next_pointer" :hash 2722015314
+  :virtual common-lisp:t)
+ int (spatial-container rid) (next-pointer (:pointer :void)))
 
 (defgmethod
  (open-xrextension-wrapper+%prepare-view-configuration :class
@@ -271,12 +296,12 @@
  int (property-values dictionary) (next-pointer (:pointer :void)))
 
 (defgmethod
- (open-xrextension-wrapper+get-openxr-api :class 'open-xrextension-wrapper
-  :bind "get_openxr_api" :hash 1637791613)
- open-xrapiextension)
+ (open-xrextension-wrapper+%get-camera-projections :class
+  'open-xrextension-wrapper :bind "_get_camera_projections" :hash 2969235509
+  :virtual common-lisp:t)
+ array (tracker-name string-name) (aspect float) (z-near float) (z-far float))
 
 (defgmethod
- (open-xrextension-wrapper+register-extension-wrapper :class
-  'open-xrextension-wrapper :bind "register_extension_wrapper" :hash
-  3218959716)
- :void)
+ (open-xrextension-wrapper+%get-camera-offsets :class 'open-xrextension-wrapper
+  :bind "_get_camera_offsets" :hash 689397652 :virtual common-lisp:t)
+ array (tracker-name string-name))

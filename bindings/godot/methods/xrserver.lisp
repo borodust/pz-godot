@@ -99,6 +99,16 @@
  xrtracker (tracker-name string-name))
 
 (defgmethod
+ (xrserver+get-camera-projections :class 'xrserver :bind
+  "get_camera_projections" :hash 2969235509)
+ array (tracker-name string-name) (aspect float) (near float) (far float))
+
+(defgmethod
+ (xrserver+get-camera-offsets :class 'xrserver :bind "get_camera_offsets" :hash
+  689397652)
+ array (tracker-name string-name))
+
+(defgmethod
  (xrserver+get-primary-interface :class 'xrserver :bind "get_primary_interface"
   :hash 2143545064)
  xrinterface)

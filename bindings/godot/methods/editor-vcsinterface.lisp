@@ -2,6 +2,49 @@
 
 
 (defgmethod
+ (editor-vcsinterface+create-diff-line :class 'editor-vcsinterface :bind
+  "create_diff_line" :hash 2901184053)
+ dictionary (new-line-no int) (old-line-no int) (content string)
+ (status string))
+
+(defgmethod
+ (editor-vcsinterface+create-diff-hunk :class 'editor-vcsinterface :bind
+  "create_diff_hunk" :hash 3784842090)
+ dictionary (old-start int) (new-start int) (old-lines int) (new-lines int))
+
+(defgmethod
+ (editor-vcsinterface+create-diff-file :class 'editor-vcsinterface :bind
+  "create_diff_file" :hash 2723227684)
+ dictionary (new-file string) (old-file string))
+
+(defgmethod
+ (editor-vcsinterface+create-commit :class 'editor-vcsinterface :bind
+  "create_commit" :hash 1075983584)
+ dictionary (msg string) (author string) (id string) (unix-timestamp int)
+ (offset-minutes int))
+
+(defgmethod
+ (editor-vcsinterface+create-status-file :class 'editor-vcsinterface :bind
+  "create_status_file" :hash 1083471673)
+ dictionary (file-path string) (change-type editor-vcsinterface+change-type)
+ (area editor-vcsinterface+tree-area))
+
+(defgmethod
+ (editor-vcsinterface+add-diff-hunks-into-diff-file :class 'editor-vcsinterface
+  :bind "add_diff_hunks_into_diff_file" :hash 4015243225)
+ dictionary (diff-file dictionary) (diff-hunks array))
+
+(defgmethod
+ (editor-vcsinterface+add-line-diffs-into-diff-hunk :class 'editor-vcsinterface
+  :bind "add_line_diffs_into_diff_hunk" :hash 4015243225)
+ dictionary (diff-hunk dictionary) (line-diffs array))
+
+(defgmethod
+ (editor-vcsinterface+popup-error :class 'editor-vcsinterface :bind
+  "popup_error" :hash 83702148)
+ :void (msg string))
+
+(defgmethod
  (editor-vcsinterface+%initialize :class 'editor-vcsinterface :bind
   "_initialize" :hash 2323990056 :virtual common-lisp:t)
  bool (project-path string))
@@ -121,46 +164,3 @@
  (editor-vcsinterface+%get-line-diff :class 'editor-vcsinterface :bind
   "_get_line_diff" :hash 2796572089 :virtual common-lisp:t)
  array (file-path string) (text string))
-
-(defgmethod
- (editor-vcsinterface+create-diff-line :class 'editor-vcsinterface :bind
-  "create_diff_line" :hash 2901184053)
- dictionary (new-line-no int) (old-line-no int) (content string)
- (status string))
-
-(defgmethod
- (editor-vcsinterface+create-diff-hunk :class 'editor-vcsinterface :bind
-  "create_diff_hunk" :hash 3784842090)
- dictionary (old-start int) (new-start int) (old-lines int) (new-lines int))
-
-(defgmethod
- (editor-vcsinterface+create-diff-file :class 'editor-vcsinterface :bind
-  "create_diff_file" :hash 2723227684)
- dictionary (new-file string) (old-file string))
-
-(defgmethod
- (editor-vcsinterface+create-commit :class 'editor-vcsinterface :bind
-  "create_commit" :hash 1075983584)
- dictionary (msg string) (author string) (id string) (unix-timestamp int)
- (offset-minutes int))
-
-(defgmethod
- (editor-vcsinterface+create-status-file :class 'editor-vcsinterface :bind
-  "create_status_file" :hash 1083471673)
- dictionary (file-path string) (change-type editor-vcsinterface+change-type)
- (area editor-vcsinterface+tree-area))
-
-(defgmethod
- (editor-vcsinterface+add-diff-hunks-into-diff-file :class 'editor-vcsinterface
-  :bind "add_diff_hunks_into_diff_file" :hash 4015243225)
- dictionary (diff-file dictionary) (diff-hunks array))
-
-(defgmethod
- (editor-vcsinterface+add-line-diffs-into-diff-hunk :class 'editor-vcsinterface
-  :bind "add_line_diffs_into_diff_hunk" :hash 4015243225)
- dictionary (diff-hunk dictionary) (line-diffs array))
-
-(defgmethod
- (editor-vcsinterface+popup-error :class 'editor-vcsinterface :bind
-  "popup_error" :hash 83702148)
- :void (msg string))

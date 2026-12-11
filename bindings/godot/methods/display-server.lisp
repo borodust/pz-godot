@@ -402,13 +402,13 @@
 
 (defgmethod
  (display-server+get-display-cutouts :class 'display-server :bind
-  "get_display_cutouts" :hash 3995934104)
- array)
+  "get_display_cutouts" :hash 1388654637)
+ array (screen int))
 
 (defgmethod
  (display-server+get-display-safe-area :class 'display-server :bind
-  "get_display_safe_area" :hash 410525958)
- rect-2i)
+  "get_display_safe_area" :hash 2439012528)
+ rect-2i (screen int))
 
 (defgmethod
  (display-server+get-screen-count :class 'display-server :bind
@@ -724,6 +724,11 @@
  (display-server+window-set-ime-position :class 'display-server :bind
   "window_set_ime_position" :hash 2019273902)
  :void (position vector-2i) (window-id int))
+
+(defgmethod
+ (display-server+window-set-ime-rect :class 'display-server :bind
+  "window_set_ime_rect" :hash 2829673102)
+ :void (rect rect-2i) (window-id int))
 
 (defgmethod
  (display-server+window-set-vsync-mode :class 'display-server :bind
@@ -1288,6 +1293,16 @@
  (display-server+cursor-set-custom-image :class 'display-server :bind
   "cursor_set_custom_image" :hash 1816663697)
  :void (cursor resource) (shape display-server+cursor-shape) (hotspot vector-2))
+
+(defgmethod
+ (display-server+send-toast-notification :class 'display-server :bind
+  "send_toast_notification" :hash 3914862447)
+ int (title string) (text string) (image texture-2d) (callback callable))
+
+(defgmethod
+ (display-server+hide-toast-notification :class 'display-server :bind
+  "hide_toast_notification" :hash 1286410249)
+ :void (id int))
 
 (defgmethod
  (display-server+get-swap-cancel-ok :class 'display-server :bind

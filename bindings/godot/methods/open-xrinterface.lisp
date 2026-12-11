@@ -17,6 +17,11 @@
  bool)
 
 (defgmethod
+ (open-xrinterface+get-active-view-configuration :class 'open-xrinterface :bind
+  "get_active_view_configuration" :hash 3905272016)
+ open-xrinterface+view-configuration)
+
+(defgmethod
  (open-xrinterface+get-display-refresh-rate :class 'open-xrinterface :bind
   "get_display_refresh_rate" :hash 1740695150)
  float)
@@ -25,6 +30,11 @@
  (open-xrinterface+set-display-refresh-rate :class 'open-xrinterface :bind
   "set_display_refresh_rate" :hash 373806689)
  :void (refresh-rate float))
+
+(defgmethod
+ (open-xrinterface+get-recommended-target-size :class 'open-xrinterface :bind
+  "get_recommended_target_size" :hash 3341600327)
+ vector-2)
 
 (defgmethod
  (open-xrinterface+get-render-target-size-multiplier :class 'open-xrinterface

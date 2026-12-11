@@ -2,14 +2,7 @@
 
 
 (defgmethod
- (base-button+%pressed :class 'base-button :bind "_pressed" :hash 3218959716
-  :virtual common-lisp:t)
- :void)
-
-(defgmethod
- (base-button+%toggled :class 'base-button :bind "_toggled" :hash 2586408642
-  :virtual common-lisp:t)
- :void (toggled-on bool))
+ (base-button+press :class 'base-button :bind "press" :hash 3218959716) :void)
 
 (defgmethod
  (base-button+set-pressed :class 'base-button :bind "set_pressed" :hash
@@ -17,13 +10,13 @@
  :void (pressed bool))
 
 (defgmethod
- (base-button+is-pressed :class 'base-button :bind "is_pressed" :hash 36873697)
- bool)
-
-(defgmethod
  (base-button+set-pressed-no-signal :class 'base-button :bind
   "set_pressed_no_signal" :hash 2586408642)
  :void (pressed bool))
+
+(defgmethod
+ (base-button+is-pressed :class 'base-button :bind "is_pressed" :hash 36873697)
+ bool)
 
 (defgmethod
  (base-button+is-hovered :class 'base-button :bind "is_hovered" :hash 36873697)
@@ -123,3 +116,13 @@
  (base-button+get-button-group :class 'base-button :bind "get_button_group"
   :hash 281644053)
  button-group)
+
+(defgmethod
+ (base-button+%pressed :class 'base-button :bind "_pressed" :hash 3218959716
+  :virtual common-lisp:t)
+ :void)
+
+(defgmethod
+ (base-button+%toggled :class 'base-button :bind "_toggled" :hash 2586408642
+  :virtual common-lisp:t)
+ :void (toggled-on bool))

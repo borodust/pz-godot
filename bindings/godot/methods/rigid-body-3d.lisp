@@ -2,11 +2,6 @@
 
 
 (defgmethod
- (rigid-body-3d+%integrate-forces :class 'rigid-body-3d :bind
-  "_integrate_forces" :hash 420958145 :virtual common-lisp:t)
- :void (state physics-direct-body-state-3d))
-
-(defgmethod
  (rigid-body-3d+set-mass :class 'rigid-body-3d :bind "set_mass" :hash
   373806689)
  :void (mass float))
@@ -177,6 +172,16 @@
  bool)
 
 (defgmethod
+ (rigid-body-3d+get-velocity-at-local-position :class 'rigid-body-3d :bind
+  "get_velocity_at_local_position" :hash 192990374)
+ vector-3 (local-position vector-3))
+
+(defgmethod
+ (rigid-body-3d+get-velocity-at-position :class 'rigid-body-3d :bind
+  "get_velocity_at_position" :hash 192990374)
+ vector-3 (global-point vector-3))
+
+(defgmethod
  (rigid-body-3d+set-axis-velocity :class 'rigid-body-3d :bind
   "set_axis_velocity" :hash 3460891852)
  :void (axis-velocity vector-3))
@@ -300,3 +305,8 @@
  (rigid-body-3d+get-colliding-bodies :class 'rigid-body-3d :bind
   "get_colliding_bodies" :hash 3995934104)
  array)
+
+(defgmethod
+ (rigid-body-3d+%integrate-forces :class 'rigid-body-3d :bind
+  "_integrate_forces" :hash 420958145 :virtual common-lisp:t)
+ :void (state physics-direct-body-state-3d))

@@ -2,6 +2,12 @@
 
 
 (defgmethod
+ (physics-direct-space-state-3dextension+is-body-excluded-from-query :class
+  'physics-direct-space-state-3dextension :bind "is_body_excluded_from_query"
+  :hash 4155700596)
+ bool (body rid))
+
+(defgmethod
  (physics-direct-space-state-3dextension+%intersect-ray :class
   'physics-direct-space-state-3dextension :bind "_intersect_ray" :hash
   2022529123 :virtual common-lisp:t)
@@ -60,9 +66,3 @@
   "_get_closest_point_to_object_volume" :hash 2056183332 :virtual
   common-lisp:t)
  vector-3 (object rid) (point vector-3))
-
-(defgmethod
- (physics-direct-space-state-3dextension+is-body-excluded-from-query :class
-  'physics-direct-space-state-3dextension :bind "is_body_excluded_from_query"
-  :hash 4155700596)
- bool (body rid))

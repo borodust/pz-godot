@@ -6,9 +6,6 @@
  'animation-node-blend-space-2d+get-auto-triangles :set
  'animation-node-blend-space-2d+set-auto-triangles)
 
-(defgproperty animation-node-blend-space-2d+triangles
- 'animation-node-blend-space-2d)
-
 (defgproperty animation-node-blend-space-2d+min-space
  'animation-node-blend-space-2d :get
  'animation-node-blend-space-2d+get-min-space :set

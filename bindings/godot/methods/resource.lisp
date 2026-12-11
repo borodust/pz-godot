@@ -2,26 +2,6 @@
 
 
 (defgmethod
- (resource+%setup-local-to-scene :class 'resource :bind "_setup_local_to_scene"
-  :hash 3218959716 :virtual common-lisp:t)
- :void)
-
-(defgmethod
- (resource+%get-rid :class 'resource :bind "_get_rid" :hash 2944877500 :virtual
-  common-lisp:t)
- rid)
-
-(defgmethod
- (resource+%reset-state :class 'resource :bind "_reset_state" :hash 3218959716
-  :virtual common-lisp:t)
- :void)
-
-(defgmethod
- (resource+%set-path-cache :class 'resource :bind "_set_path_cache" :hash
-  3089850668 :virtual common-lisp:t)
- :void (path string))
-
-(defgmethod
  (resource+set-path :class 'resource :bind "set_path" :hash 83702148) :void
  (path string))
 
@@ -118,3 +98,23 @@
  (resource+copy-from-resource :class 'resource :bind "copy_from_resource" :hash
   3338311164)
  error (resource resource))
+
+(defgmethod
+ (resource+%setup-local-to-scene :class 'resource :bind "_setup_local_to_scene"
+  :hash 3218959716 :virtual common-lisp:t)
+ :void)
+
+(defgmethod
+ (resource+%get-rid :class 'resource :bind "_get_rid" :hash 2944877500 :virtual
+  common-lisp:t)
+ rid)
+
+(defgmethod
+ (resource+%reset-state :class 'resource :bind "_reset_state" :hash 3218959716
+  :virtual common-lisp:t)
+ :void)
+
+(defgmethod
+ (resource+%set-path-cache :class 'resource :bind "_set_path_cache" :hash
+  3089850668 :virtual common-lisp:t)
+ :void (path string))

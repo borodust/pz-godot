@@ -202,6 +202,16 @@
  bool)
 
 (defgmethod
+ (animation-player+set-clear-cache-on-stop-enabled :class 'animation-player
+  :bind "set_clear_cache_on_stop_enabled" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (animation-player+is-clear-cache-on-stop-enabled :class 'animation-player
+  :bind "is_clear_cache_on_stop_enabled" :hash 36873697)
+ bool)
+
+(defgmethod
  (animation-player+get-current-animation-position :class 'animation-player
   :bind "get_current_animation_position" :hash 1740695150)
  float)

@@ -182,6 +182,11 @@
  vector-3)
 
 (defgmethod
+ (input+get-device-orientation :class 'input :bind "get_device_orientation"
+  :hash 1222331677)
+ quaternion)
+
+(defgmethod
  (input+get-joy-accelerometer :class 'input :bind "get_joy_accelerometer" :hash
   711720468)
  vector-3 (device int))
@@ -251,6 +256,36 @@
  bool (device int))
 
 (defgmethod
+ (input+set-joy-motion-sensors-auto-calibration-enabled :class 'input :bind
+  "set_joy_motion_sensors_auto_calibration_enabled" :hash 300928843)
+ :void (device int) (enable bool))
+
+(defgmethod
+ (input+is-joy-motion-sensors-auto-calibration-enabled :class 'input :bind
+  "is_joy_motion_sensors_auto_calibration_enabled" :hash 1116898809)
+ bool (device int))
+
+(defgmethod
+ (input+get-joy-touchpad-finger-position :class 'input :bind
+  "get_joy_touchpad_finger_position" :hash 4135671252)
+ vector-2 (device int) (finger int) (touchpad int))
+
+(defgmethod
+ (input+get-joy-touchpad-finger-pressure :class 'input :bind
+  "get_joy_touchpad_finger_pressure" :hash 4212583121)
+ float (device int) (finger int) (touchpad int))
+
+(defgmethod
+ (input+get-joy-touchpad-fingers :class 'input :bind "get_joy_touchpad_fingers"
+  :hash 3923454890)
+ packed-int-32array (device int) (touchpad int))
+
+(defgmethod
+ (input+get-joy-num-touchpads :class 'input :bind "get_joy_num_touchpads" :hash
+  923996154)
+ int (device int))
+
+(defgmethod
  (input+set-gravity :class 'input :bind "set_gravity" :hash 3460891852) :void
  (value vector-3))
 
@@ -267,6 +302,11 @@
 (defgmethod
  (input+set-gyroscope :class 'input :bind "set_gyroscope" :hash 3460891852)
  :void (value vector-3))
+
+(defgmethod
+ (input+set-device-orientation :class 'input :bind "set_device_orientation"
+  :hash 1727505552)
+ :void (value quaternion))
 
 (defgmethod
  (input+set-joy-light :class 'input :bind "set_joy_light" :hash 2878471219)

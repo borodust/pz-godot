@@ -111,3 +111,13 @@
  (iterate-ik3d+get-joint-limitation-rotation-offset :class 'iterate-ik3d :bind
   "get_joint_limitation_rotation_offset" :hash 2722473700)
  quaternion (index int) (joint int))
+
+(defgmethod
+ (iterate-ik3d+set-joint-use-rest-for-limitation :class 'iterate-ik3d :bind
+  "set_joint_use_rest_for_limitation" :hash 1383440665)
+ :void (index int) (joint int) (enabled bool))
+
+(defgmethod
+ (iterate-ik3d+is-joint-using-rest-for-limitation :class 'iterate-ik3d :bind
+  "is_joint_using_rest_for_limitation" :hash 2522259332)
+ bool (index int) (joint int))

@@ -57,6 +57,16 @@
  string)
 
 (defgmethod
+ (web-xrinterface+set-disable-webxr-layers :class 'web-xrinterface :bind
+  "set_disable_webxr_layers" :hash 2586408642)
+ :void (disable bool))
+
+(defgmethod
+ (web-xrinterface+get-disable-webxr-layers :class 'web-xrinterface :bind
+  "get_disable_webxr_layers" :hash 36873697)
+ bool)
+
+(defgmethod
  (web-xrinterface+is-input-source-active :class 'web-xrinterface :bind
   "is_input_source_active" :hash 1116898809)
  bool (input-source-id int))

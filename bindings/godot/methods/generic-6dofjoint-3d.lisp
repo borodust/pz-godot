@@ -60,3 +60,23 @@
  (generic-6dofjoint-3d+get-flag-z :class 'generic-6dofjoint-3d :bind
   "get_flag_z" :hash 2122427807)
  bool (flag generic-6dofjoint-3d+flag))
+
+(defgmethod
+ (generic-6dofjoint-3d+set-angular-target-rotation :class 'generic-6dofjoint-3d
+  :bind "set_angular_target_rotation" :hash 1727505552)
+ :void (target-rotation quaternion))
+
+(defgmethod
+ (generic-6dofjoint-3d+get-angular-target-rotation :class 'generic-6dofjoint-3d
+  :bind "get_angular_target_rotation" :hash 1222331677)
+ quaternion)
+
+(defgmethod
+ (generic-6dofjoint-3d+has-target-rotation :class 'generic-6dofjoint-3d :bind
+  "has_target_rotation" :hash 36873697)
+ bool)
+
+(defgmethod
+ (generic-6dofjoint-3d+clear-angular-target-rotation :class
+  'generic-6dofjoint-3d :bind "clear_angular_target_rotation" :hash 3218959716)
+ :void)

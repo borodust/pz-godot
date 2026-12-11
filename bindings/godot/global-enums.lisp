@@ -141,7 +141,7 @@
  (:int-is-objectid 29) (:int-is-pointer 30) (:array-type 31)
  (:dictionary-type 38) (:locale-id 32) (:localizable-string 33) (:node-type 34)
  (:hide-quaternion-edit 35) (:password 36) (:tool-button 39) (:oneshot 40)
- (:group-enable 42) (:input-name 43) (:file-path 44) (:max 45))
+ (:group-enable 42) (:input-name 43) (:file-path 44) (:audio-bus 45) (:max 46))
 
 
 (defgenum (property-usage-flags :bitfield common-lisp:t) (:none 0) (:storage 2)

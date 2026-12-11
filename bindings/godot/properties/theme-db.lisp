@@ -15,3 +15,6 @@
 
 (defgproperty theme-db+fallback-stylebox 'theme-db :get
  'theme-db+get-fallback-stylebox :set 'theme-db+set-fallback-stylebox)
+
+(defgproperty theme-db+fallback-sound 'theme-db :get
+ 'theme-db+get-fallback-sound :set 'theme-db+set-fallback-sound)

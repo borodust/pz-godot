@@ -97,6 +97,16 @@
  :void (control control))
 
 (defgmethod
+ (foldable-container+get-title-bar-control :class 'foldable-container :bind
+  "get_title_bar_control" :hash 1065994134)
+ control (index int))
+
+(defgmethod
+ (foldable-container+get-title-bar-control-count :class 'foldable-container
+  :bind "get_title_bar_control_count" :hash 3905245786)
+ int)
+
+(defgmethod
  (foldable-container+remove-title-bar-control :class 'foldable-container :bind
   "remove_title_bar_control" :hash 1496901182)
  :void (control control))

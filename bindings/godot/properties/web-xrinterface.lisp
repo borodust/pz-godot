@@ -16,6 +16,10 @@
  :get 'web-xrinterface+get-requested-reference-space-types :set
  'web-xrinterface+set-requested-reference-space-types)
 
+(defgproperty web-xrinterface+disable-webxr-layers 'web-xrinterface :get
+ 'web-xrinterface+get-disable-webxr-layers :set
+ 'web-xrinterface+set-disable-webxr-layers)
+
 (defgproperty web-xrinterface+reference-space-type 'web-xrinterface :get
  'web-xrinterface+get-reference-space-type)
 

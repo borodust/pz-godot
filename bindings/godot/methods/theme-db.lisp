@@ -60,3 +60,13 @@
  (theme-db+get-fallback-stylebox :class 'theme-db :bind "get_fallback_stylebox"
   :hash 496040854)
  style-box)
+
+(defgmethod
+ (theme-db+set-fallback-sound :class 'theme-db :bind "set_fallback_sound" :hash
+  2210767741)
+ :void (audio audio-stream))
+
+(defgmethod
+ (theme-db+get-fallback-sound :class 'theme-db :bind "get_fallback_sound" :hash
+  1183832186)
+ audio-stream)

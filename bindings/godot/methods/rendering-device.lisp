@@ -13,9 +13,9 @@
 
 (defgmethod
  (rendering-device+texture-create-shared-from-slice :class 'rendering-device
-  :bind "texture_create_shared_from_slice" :hash 1808971279)
+  :bind "texture_create_shared_from_slice" :hash 1274035419)
  rid (view rdtexture-view) (with-texture rid) (layer int) (mipmap int)
- (mipmaps int) (slice-type rendering-device+texture-slice-type))
+ (mipmaps int) (slice-type rendering-device+texture-slice-type) (layers int))
 
 (defgmethod
  (rendering-device+texture-create-from-extension :class 'rendering-device :bind
@@ -89,6 +89,12 @@
  (rendering-device+texture-get-format :class 'rendering-device :bind
   "texture_get_format" :hash 1374471690)
  rdtexture-format (texture rid))
+
+(defgmethod
+ (rendering-device+texture-get-nearest-supported-samples :class
+  'rendering-device :bind "texture_get_nearest_supported_samples" :hash
+  1603719724)
+ rendering-device+texture-samples (format rdtexture-format))
 
 (defgmethod
  (rendering-device+texture-get-native-handle :class 'rendering-device :bind

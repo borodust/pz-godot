@@ -2,36 +2,6 @@
 
 
 (defgmethod
- (text-edit+%handle-unicode-input :class 'text-edit :bind
-  "_handle_unicode_input" :hash 3937882851 :virtual common-lisp:t)
- :void (unicode-char int) (caret-index int))
-
-(defgmethod
- (text-edit+%backspace :class 'text-edit :bind "_backspace" :hash 1286410249
-  :virtual common-lisp:t)
- :void (caret-index int))
-
-(defgmethod
- (text-edit+%cut :class 'text-edit :bind "_cut" :hash 1286410249 :virtual
-  common-lisp:t)
- :void (caret-index int))
-
-(defgmethod
- (text-edit+%copy :class 'text-edit :bind "_copy" :hash 1286410249 :virtual
-  common-lisp:t)
- :void (caret-index int))
-
-(defgmethod
- (text-edit+%paste :class 'text-edit :bind "_paste" :hash 1286410249 :virtual
-  common-lisp:t)
- :void (caret-index int))
-
-(defgmethod
- (text-edit+%paste-primary-clipboard :class 'text-edit :bind
-  "_paste_primary_clipboard" :hash 1286410249 :virtual common-lisp:t)
- :void (caret-index int))
-
-(defgmethod
  (text-edit+has-ime-text :class 'text-edit :bind "has_ime_text" :hash 36873697)
  bool)
 
@@ -789,6 +759,16 @@
  :void (caret-index int))
 
 (defgmethod
+ (text-edit+set-selection-handle-enabled :class 'text-edit :bind
+  "set_selection_handle_enabled" :hash 2586408642)
+ :void (enable bool))
+
+(defgmethod
+ (text-edit+is-selection-handle-enabled :class 'text-edit :bind
+  "is_selection_handle_enabled" :hash 36873697)
+ bool)
+
+(defgmethod
  (text-edit+set-line-wrapping-mode :class 'text-edit :bind
   "set_line_wrapping_mode" :hash 2525115309)
  :void (mode text-edit+line-wrapping-mode))
@@ -1239,3 +1219,33 @@
  (text-edit+get-selection-column :class 'text-edit :bind "get_selection_column"
   :hash 1591665591)
  int (caret-index int))
+
+(defgmethod
+ (text-edit+%handle-unicode-input :class 'text-edit :bind
+  "_handle_unicode_input" :hash 3937882851 :virtual common-lisp:t)
+ :void (unicode-char int) (caret-index int))
+
+(defgmethod
+ (text-edit+%backspace :class 'text-edit :bind "_backspace" :hash 1286410249
+  :virtual common-lisp:t)
+ :void (caret-index int))
+
+(defgmethod
+ (text-edit+%cut :class 'text-edit :bind "_cut" :hash 1286410249 :virtual
+  common-lisp:t)
+ :void (caret-index int))
+
+(defgmethod
+ (text-edit+%copy :class 'text-edit :bind "_copy" :hash 1286410249 :virtual
+  common-lisp:t)
+ :void (caret-index int))
+
+(defgmethod
+ (text-edit+%paste :class 'text-edit :bind "_paste" :hash 1286410249 :virtual
+  common-lisp:t)
+ :void (caret-index int))
+
+(defgmethod
+ (text-edit+%paste-primary-clipboard :class 'text-edit :bind
+  "_paste_primary_clipboard" :hash 1286410249 :virtual common-lisp:t)
+ :void (caret-index int))

@@ -57,6 +57,16 @@
  tab-bar+alignment-mode)
 
 (defgmethod
+ (tab-container+set-tab-sizing :class 'tab-container :bind "set_tab_sizing"
+  :hash 3891044528)
+ :void (tab-sizing tab-bar+sizing-mode))
+
+(defgmethod
+ (tab-container+get-tab-sizing :class 'tab-container :bind "get_tab_sizing"
+  :hash 2145546792)
+ tab-bar+sizing-mode)
+
+(defgmethod
  (tab-container+set-tabs-position :class 'tab-container :bind
   "set_tabs_position" :hash 256673370)
  :void (tabs-position tab-container+tab-position))

@@ -117,6 +117,16 @@
  :void)
 
 (defgmethod
+ (xrinterface+get-camera-projections :class 'xrinterface :bind
+  "get_camera_projections" :hash 2969235509)
+ array (tracker-name string-name) (aspect float) (near float) (far float))
+
+(defgmethod
+ (xrinterface+get-camera-offsets :class 'xrinterface :bind "get_camera_offsets"
+  :hash 689397652)
+ array (tracker-name string-name))
+
+(defgmethod
  (xrinterface+get-transform-for-view :class 'xrinterface :bind
   "get_transform_for_view" :hash 518934792)
  transform-3d (view int) (cam-transform transform-3d))

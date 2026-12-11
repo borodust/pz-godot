@@ -60,14 +60,14 @@
 
 (defgmethod
  (array+find-custom :class 'array :bind "find_custom" :hash 2145562546) int
- (method callable) (from int))
+ (callable callable) (from int))
 
 (defgmethod (array+rfind :class 'array :bind "rfind" :hash 2336346817) int
  (what variant) (from int))
 
 (defgmethod
  (array+rfind-custom :class 'array :bind "rfind_custom" :hash 2145562546) int
- (method callable) (from int))
+ (callable callable) (from int))
 
 (defgmethod (array+count :class 'array :bind "count" :hash 1481661226) int
  (value variant))
@@ -114,19 +114,19 @@
  (begin int) (end int) (step int) (deep bool))
 
 (defgmethod (array+filter :class 'array :bind "filter" :hash 4075186556) array
- (method callable))
+ (callable callable))
 
 (defgmethod (array+map :class 'array :bind "map" :hash 4075186556) array
- (method callable))
+ (callable callable))
 
 (defgmethod (array+reduce :class 'array :bind "reduce" :hash 4272450342)
- variant (method callable) (accum variant))
+ variant (callable callable) (accum variant))
 
 (defgmethod (array+any :class 'array :bind "any" :hash 4129521963) bool
- (method callable))
+ (callable callable))
 
 (defgmethod (array+all :class 'array :bind "all" :hash 4129521963) bool
- (method callable))
+ (callable callable))
 
 (defgmethod (array+max :class 'array :bind "max" :hash 1460142086) variant)
 

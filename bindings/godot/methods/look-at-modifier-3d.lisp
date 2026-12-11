@@ -182,6 +182,16 @@
  bool)
 
 (defgmethod
+ (look-at-modifier-3d+set-use-rest-for-limitation :class 'look-at-modifier-3d
+  :bind "set_use_rest_for_limitation" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (look-at-modifier-3d+is-using-rest-for-limitation :class 'look-at-modifier-3d
+  :bind "is_using_rest_for_limitation" :hash 36873697)
+ bool)
+
+(defgmethod
  (look-at-modifier-3d+set-primary-limit-angle :class 'look-at-modifier-3d :bind
   "set_primary_limit_angle" :hash 373806689)
  :void (angle float))

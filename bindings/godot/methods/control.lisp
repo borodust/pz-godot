@@ -2,77 +2,6 @@
 
 
 (defgmethod
- (control+%has-point :class 'control :bind "_has_point" :hash 556197845
-  :virtual common-lisp:t)
- bool (point vector-2))
-
-(defgmethod
- (control+%structured-text-parser :class 'control :bind
-  "_structured_text_parser" :hash 1292548940 :virtual common-lisp:t)
- array (args array) (text string))
-
-(defgmethod
- (control+%get-maximum-size :class 'control :bind "_get_maximum_size" :hash
-  3341600327 :virtual common-lisp:t)
- vector-2)
-
-(defgmethod
- (control+%get-minimum-size :class 'control :bind "_get_minimum_size" :hash
-  3341600327 :virtual common-lisp:t)
- vector-2)
-
-(defgmethod
- (control+%get-tooltip :class 'control :bind "_get_tooltip" :hash 3674420000
-  :virtual common-lisp:t)
- string (at-position vector-2))
-
-(defgmethod
- (control+%get-tooltip-auto-translate-mode-at :class 'control :bind
-  "_get_tooltip_auto_translate_mode_at" :hash 3257223865 :virtual
-  common-lisp:t)
- node+auto-translate-mode (at-position vector-2))
-
-(defgmethod
- (control+%get-drag-data :class 'control :bind "_get_drag_data" :hash
-  2233896889 :virtual common-lisp:t)
- variant (at-position vector-2))
-
-(defgmethod
- (control+%can-drop-data :class 'control :bind "_can_drop_data" :hash
-  2603004011 :virtual common-lisp:t)
- bool (at-position vector-2) (data variant))
-
-(defgmethod
- (control+%drop-data :class 'control :bind "_drop_data" :hash 3699746064
-  :virtual common-lisp:t)
- :void (at-position vector-2) (data variant))
-
-(defgmethod
- (control+%make-custom-tooltip :class 'control :bind "_make_custom_tooltip"
-  :hash 1976279298 :virtual common-lisp:t)
- object (for-text string))
-
-(defgmethod
- (control+%get-cursor-shape :class 'control :bind "_get_cursor_shape" :hash
-  3820158470 :virtual common-lisp:t)
- int (at-position vector-2))
-
-(defgmethod
- (control+%accessibility-get-contextual-info :class 'control :bind
-  "_accessibility_get_contextual_info" :hash 201670096 :virtual common-lisp:t)
- string)
-
-(defgmethod
- (control+%get-accessibility-container-name :class 'control :bind
-  "_get_accessibility_container_name" :hash 2174079723 :virtual common-lisp:t)
- string (node node))
-
-(defgmethod
- (control+%gui-input :class 'control :bind "_gui_input" :hash 3754044979
-  :virtual common-lisp:t)
- :void (event input-event))
-
-(defgmethod
  (control+accept-event :class 'control :bind "accept_event" :hash 3218959716)
  :void)
 
@@ -333,6 +262,11 @@
  control (side side))
 
 (defgmethod
+ (control+play-theme-sound :class 'control :bind "play_theme_sound" :hash
+  2210767741)
+ :void (stream audio-stream))
+
+(defgmethod
  (control+set-h-size-flags :class 'control :bind "set_h_size_flags" :hash
   394851643)
  :void (flags control+size-flags))
@@ -500,6 +434,11 @@
  :void (name string-name) (constant int))
 
 (defgmethod
+ (control+add-theme-sound-override :class 'control :bind
+  "add_theme_sound_override" :hash 3407455952)
+ :void (name string-name) (audio audio-stream))
+
+(defgmethod
  (control+remove-theme-icon-override :class 'control :bind
   "remove_theme_icon_override" :hash 3304788590)
  :void (name string-name))
@@ -527,6 +466,11 @@
 (defgmethod
  (control+remove-theme-constant-override :class 'control :bind
   "remove_theme_constant_override" :hash 3304788590)
+ :void (name string-name))
+
+(defgmethod
+ (control+remove-theme-sound-override :class 'control :bind
+  "remove_theme_sound_override" :hash 3304788590)
  :void (name string-name))
 
 (defgmethod
@@ -560,6 +504,11 @@
  int (name string-name) (theme-type string-name))
 
 (defgmethod
+ (control+get-theme-sound :class 'control :bind "get_theme_sound" :hash
+  1579966710)
+ audio-stream (name string-name) (theme-type string-name))
+
+(defgmethod
  (control+has-theme-icon-override :class 'control :bind
   "has_theme_icon_override" :hash 2619796661)
  bool (name string-name))
@@ -590,6 +539,11 @@
  bool (name string-name))
 
 (defgmethod
+ (control+has-theme-sound-override :class 'control :bind
+  "has_theme_sound_override" :hash 2619796661)
+ bool (name string-name))
+
+(defgmethod
  (control+has-theme-icon :class 'control :bind "has_theme_icon" :hash
   866386512)
  bool (name string-name) (theme-type string-name))
@@ -616,6 +570,11 @@
 
 (defgmethod
  (control+has-theme-constant :class 'control :bind "has_theme_constant" :hash
+  866386512)
+ bool (name string-name) (theme-type string-name))
+
+(defgmethod
+ (control+has-theme-sound :class 'control :bind "has_theme_sound" :hash
   866386512)
  bool (name string-name) (theme-type string-name))
 
@@ -944,3 +903,74 @@
  (control+is-localizing-numeral-system :class 'control :bind
   "is_localizing_numeral_system" :hash 36873697)
  bool)
+
+(defgmethod
+ (control+%has-point :class 'control :bind "_has_point" :hash 556197845
+  :virtual common-lisp:t)
+ bool (point vector-2))
+
+(defgmethod
+ (control+%structured-text-parser :class 'control :bind
+  "_structured_text_parser" :hash 1292548940 :virtual common-lisp:t)
+ array (args array) (text string))
+
+(defgmethod
+ (control+%get-maximum-size :class 'control :bind "_get_maximum_size" :hash
+  3341600327 :virtual common-lisp:t)
+ vector-2)
+
+(defgmethod
+ (control+%get-minimum-size :class 'control :bind "_get_minimum_size" :hash
+  3341600327 :virtual common-lisp:t)
+ vector-2)
+
+(defgmethod
+ (control+%get-tooltip :class 'control :bind "_get_tooltip" :hash 3674420000
+  :virtual common-lisp:t)
+ string (at-position vector-2))
+
+(defgmethod
+ (control+%get-tooltip-auto-translate-mode-at :class 'control :bind
+  "_get_tooltip_auto_translate_mode_at" :hash 3257223865 :virtual
+  common-lisp:t)
+ node+auto-translate-mode (at-position vector-2))
+
+(defgmethod
+ (control+%get-drag-data :class 'control :bind "_get_drag_data" :hash
+  2233896889 :virtual common-lisp:t)
+ variant (at-position vector-2))
+
+(defgmethod
+ (control+%can-drop-data :class 'control :bind "_can_drop_data" :hash
+  2603004011 :virtual common-lisp:t)
+ bool (at-position vector-2) (data variant))
+
+(defgmethod
+ (control+%drop-data :class 'control :bind "_drop_data" :hash 3699746064
+  :virtual common-lisp:t)
+ :void (at-position vector-2) (data variant))
+
+(defgmethod
+ (control+%make-custom-tooltip :class 'control :bind "_make_custom_tooltip"
+  :hash 1976279298 :virtual common-lisp:t)
+ object (for-text string))
+
+(defgmethod
+ (control+%get-cursor-shape :class 'control :bind "_get_cursor_shape" :hash
+  3820158470 :virtual common-lisp:t)
+ int (at-position vector-2))
+
+(defgmethod
+ (control+%accessibility-get-contextual-info :class 'control :bind
+  "_accessibility_get_contextual_info" :hash 201670096 :virtual common-lisp:t)
+ string)
+
+(defgmethod
+ (control+%get-accessibility-container-name :class 'control :bind
+  "_get_accessibility_container_name" :hash 2174079723 :virtual common-lisp:t)
+ string (node node))
+
+(defgmethod
+ (control+%gui-input :class 'control :bind "_gui_input" :hash 3754044979
+  :virtual common-lisp:t)
+ :void (event input-event))

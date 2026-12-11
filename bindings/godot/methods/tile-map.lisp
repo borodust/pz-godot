@@ -2,16 +2,6 @@
 
 
 (defgmethod
- (tile-map+%use-tile-data-runtime-update :class 'tile-map :bind
-  "_use_tile_data_runtime_update" :hash 3957903770 :virtual common-lisp:t)
- bool (layer int) (coords vector-2i))
-
-(defgmethod
- (tile-map+%tile-data-runtime-update :class 'tile-map :bind
-  "_tile_data_runtime_update" :hash 4223434291 :virtual common-lisp:t)
- :void (layer int) (coords vector-2i) (tile-data tile-data))
-
-(defgmethod
  (tile-map+set-navigation-map :class 'tile-map :bind "set_navigation_map" :hash
   4040184819)
  :void (layer int) (map rid))
@@ -304,3 +294,13 @@
  (tile-map+get-neighbor-cell :class 'tile-map :bind "get_neighbor_cell" :hash
   986575103)
  vector-2i (coords vector-2i) (neighbor tile-set+cell-neighbor))
+
+(defgmethod
+ (tile-map+%use-tile-data-runtime-update :class 'tile-map :bind
+  "_use_tile_data_runtime_update" :hash 3957903770 :virtual common-lisp:t)
+ bool (layer int) (coords vector-2i))
+
+(defgmethod
+ (tile-map+%tile-data-runtime-update :class 'tile-map :bind
+  "_tile_data_runtime_update" :hash 4223434291 :virtual common-lisp:t)
+ :void (layer int) (coords vector-2i) (tile-data tile-data))

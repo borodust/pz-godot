@@ -7,6 +7,9 @@
 (defgproperty tab-bar+tab-alignment 'tab-bar :get 'tab-bar+get-tab-alignment
  :set 'tab-bar+set-tab-alignment)
 
+(defgproperty tab-bar+tab-sizing 'tab-bar :get 'tab-bar+get-tab-sizing :set
+ 'tab-bar+set-tab-sizing)
+
 (defgproperty tab-bar+clip-tabs 'tab-bar :get 'tab-bar+get-clip-tabs :set
  'tab-bar+set-clip-tabs)
 

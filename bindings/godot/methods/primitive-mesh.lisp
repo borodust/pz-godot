@@ -2,11 +2,6 @@
 
 
 (defgmethod
- (primitive-mesh+%create-mesh-array :class 'primitive-mesh :bind
-  "_create_mesh_array" :hash 3995934104 :virtual common-lisp:t)
- array)
-
-(defgmethod
  (primitive-mesh+set-material :class 'primitive-mesh :bind "set_material" :hash
   2757459619)
  :void (material material))
@@ -65,3 +60,8 @@
  (primitive-mesh+request-update :class 'primitive-mesh :bind "request_update"
   :hash 3218959716)
  :void)
+
+(defgmethod
+ (primitive-mesh+%create-mesh-array :class 'primitive-mesh :bind
+  "_create_mesh_array" :hash 3995934104 :virtual common-lisp:t)
+ array)

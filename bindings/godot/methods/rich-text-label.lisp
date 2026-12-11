@@ -427,6 +427,41 @@
  bool)
 
 (defgmethod
+ (rich-text-label+set-resize-font-to-fit :class 'rich-text-label :bind
+  "set_resize_font_to_fit" :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (rich-text-label+is-resize-font-to-fit-enabled :class 'rich-text-label :bind
+  "is_resize_font_to_fit_enabled" :hash 36873697)
+ bool)
+
+(defgmethod
+ (rich-text-label+set-minimum-font-size :class 'rich-text-label :bind
+  "set_minimum_font_size" :hash 1286410249)
+ :void (size int))
+
+(defgmethod
+ (rich-text-label+get-minimum-font-size :class 'rich-text-label :bind
+  "get_minimum_font_size" :hash 3905245786)
+ int)
+
+(defgmethod
+ (rich-text-label+set-maximum-font-size :class 'rich-text-label :bind
+  "set_maximum_font_size" :hash 1286410249)
+ :void (size int))
+
+(defgmethod
+ (rich-text-label+get-maximum-font-size :class 'rich-text-label :bind
+  "get_maximum_font_size" :hash 3905245786)
+ int)
+
+(defgmethod
+ (rich-text-label+get-rendered-font-size :class 'rich-text-label :bind
+  "get_rendered_font_size" :hash 3905245786)
+ int)
+
+(defgmethod
  (rich-text-label+set-selection-enabled :class 'rich-text-label :bind
   "set_selection_enabled" :hash 2586408642)
  :void (enabled bool))
@@ -705,3 +740,13 @@
  (rich-text-label+menu-option :class 'rich-text-label :bind "menu_option" :hash
   1286410249)
  :void (option int))
+
+(defgmethod
+ (rich-text-label+get-resource-access-flags :class 'rich-text-label :bind
+  "get_resource_access_flags" :hash 2228477831)
+ rich-text-label+resource-access-flag)
+
+(defgmethod
+ (rich-text-label+set-resource-access-flags :class 'rich-text-label :bind
+  "set_resource_access_flags" :hash 4127961739)
+ :void (flags rich-text-label+resource-access-flag))

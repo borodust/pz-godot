@@ -2,6 +2,18 @@
 
 
 (defgmethod
+ (physics-server-2dextension+body-test-motion-is-excluding-body :class
+  'physics-server-2dextension :bind "body_test_motion_is_excluding_body" :hash
+  4155700596)
+ bool (body rid))
+
+(defgmethod
+ (physics-server-2dextension+body-test-motion-is-excluding-object :class
+  'physics-server-2dextension :bind "body_test_motion_is_excluding_object"
+  :hash 1116898809)
+ bool (object int))
+
+(defgmethod
  (physics-server-2dextension+%world-boundary-shape-create :class
   'physics-server-2dextension :bind "_world_boundary_shape_create" :hash
   529393457 :virtual common-lisp:t)
@@ -805,15 +817,3 @@
   'physics-server-2dextension :bind "_get_process_info" :hash 576496006
   :virtual common-lisp:t)
  int (process-info physics-server-2d+process-info))
-
-(defgmethod
- (physics-server-2dextension+body-test-motion-is-excluding-body :class
-  'physics-server-2dextension :bind "body_test_motion_is_excluding_body" :hash
-  4155700596)
- bool (body rid))
-
-(defgmethod
- (physics-server-2dextension+body-test-motion-is-excluding-object :class
-  'physics-server-2dextension :bind "body_test_motion_is_excluding_object"
-  :hash 1116898809)
- bool (object int))

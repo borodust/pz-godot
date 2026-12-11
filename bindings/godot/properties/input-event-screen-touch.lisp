@@ -17,3 +17,7 @@
 (defgproperty input-event-screen-touch+double-tap 'input-event-screen-touch
  :get 'input-event-screen-touch+is-double-tap :set
  'input-event-screen-touch+set-double-tap)
+
+(defgproperty input-event-screen-touch+long-press 'input-event-screen-touch
+ :get 'input-event-screen-touch+is-long-press :set
+ 'input-event-screen-touch+set-long-press)

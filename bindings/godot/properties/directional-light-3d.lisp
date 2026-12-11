@@ -1,6 +1,9 @@
 (common-lisp:in-package :%godot)
 
 
+(defgproperty directional-light-3d+sky-mode 'directional-light-3d :get
+ 'directional-light-3d+get-sky-mode :set 'directional-light-3d+set-sky-mode)
+
 (defgproperty directional-light-3d+directional-shadow-mode
  'directional-light-3d :get 'directional-light-3d+get-shadow-mode :set
  'directional-light-3d+set-shadow-mode)
@@ -26,6 +29,3 @@
 
 (defgproperty directional-light-3d+directional-shadow-pancake-size
  'directional-light-3d :index 16)
-
-(defgproperty directional-light-3d+sky-mode 'directional-light-3d :get
- 'directional-light-3d+get-sky-mode :set 'directional-light-3d+set-sky-mode)

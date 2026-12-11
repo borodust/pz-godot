@@ -2,21 +2,6 @@
 
 
 (defgmethod
- (astar-2d+%filter-neighbor :class 'astar-2d :bind "_filter_neighbor" :hash
-  2522259332 :virtual common-lisp:t)
- bool (from-id int) (neighbor-id int))
-
-(defgmethod
- (astar-2d+%estimate-cost :class 'astar-2d :bind "_estimate_cost" :hash
-  3085491603 :virtual common-lisp:t)
- float (from-id int) (end-id int))
-
-(defgmethod
- (astar-2d+%compute-cost :class 'astar-2d :bind "_compute_cost" :hash
-  3085491603 :virtual common-lisp:t)
- float (from-id int) (to-id int))
-
-(defgmethod
  (astar-2d+get-available-point-id :class 'astar-2d :bind
   "get_available_point_id" :hash 3905245786)
  int)
@@ -134,3 +119,18 @@
 (defgmethod
  (astar-2d+get-id-path :class 'astar-2d :bind "get_id_path" :hash 3136199648)
  packed-int-64array (from-id int) (to-id int) (allow-partial-path bool))
+
+(defgmethod
+ (astar-2d+%filter-neighbor :class 'astar-2d :bind "_filter_neighbor" :hash
+  2522259332 :virtual common-lisp:t)
+ bool (from-id int) (neighbor-id int))
+
+(defgmethod
+ (astar-2d+%estimate-cost :class 'astar-2d :bind "_estimate_cost" :hash
+  3085491603 :virtual common-lisp:t)
+ float (from-id int) (end-id int))
+
+(defgmethod
+ (astar-2d+%compute-cost :class 'astar-2d :bind "_compute_cost" :hash
+  3085491603 :virtual common-lisp:t)
+ float (from-id int) (to-id int))

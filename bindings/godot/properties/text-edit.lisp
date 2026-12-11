@@ -54,6 +54,10 @@
 (defgproperty text-edit+tab-input-mode 'text-edit :get
  'text-edit+get-tab-input-mode :set 'text-edit+set-tab-input-mode)
 
+(defgproperty text-edit+selection-handle-enabled 'text-edit :get
+ 'text-edit+is-selection-handle-enabled :set
+ 'text-edit+set-selection-handle-enabled)
+
 (defgproperty text-edit+virtual-keyboard-enabled 'text-edit :get
  'text-edit+is-virtual-keyboard-enabled :set
  'text-edit+set-virtual-keyboard-enabled)

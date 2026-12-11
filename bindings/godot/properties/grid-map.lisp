@@ -40,3 +40,9 @@
 
 (defgproperty grid-map+bake-navigation 'grid-map :get
  'grid-map+is-baking-navigation :set 'grid-map+set-bake-navigation)
+
+(defgproperty grid-map+debug-show-octants 'grid-map :get
+ 'grid-map+get-debug-show-octants :set 'grid-map+set-debug-show-octants)
+
+(defgproperty grid-map+debug-octant-color 'grid-map :get
+ 'grid-map+get-debug-octant-color :set 'grid-map+set-debug-octant-color)

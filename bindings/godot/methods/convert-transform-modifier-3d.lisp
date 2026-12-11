@@ -92,6 +92,16 @@
  float (index int))
 
 (defgmethod
+ (convert-transform-modifier-3d+set-global :class
+  'convert-transform-modifier-3d :bind "set_global" :hash 300928843)
+ :void (index int) (enabled bool))
+
+(defgmethod
+ (convert-transform-modifier-3d+is-global :class 'convert-transform-modifier-3d
+  :bind "is_global" :hash 1116898809)
+ bool (index int))
+
+(defgmethod
  (convert-transform-modifier-3d+set-relative :class
   'convert-transform-modifier-3d :bind "set_relative" :hash 300928843)
  :void (index int) (enabled bool))

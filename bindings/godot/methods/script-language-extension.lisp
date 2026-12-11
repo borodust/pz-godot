@@ -96,6 +96,12 @@
  bool)
 
 (defgmethod
+ (script-language-extension+%get-recognized-extensions :class
+  'script-language-extension :bind "_get_recognized_extensions" :hash
+  1139954409 :virtual common-lisp:t)
+ packed-string-array)
+
+(defgmethod
  (script-language-extension+%supports-builtin-mode :class
   'script-language-extension :bind "_supports_builtin_mode" :hash 36873697
   :virtual common-lisp:t)
@@ -272,12 +278,6 @@
   'script-language-extension :bind "_reload_tool_script" :hash 1957307671
   :virtual common-lisp:t)
  :void (script script) (soft-reload bool))
-
-(defgmethod
- (script-language-extension+%get-recognized-extensions :class
-  'script-language-extension :bind "_get_recognized_extensions" :hash
-  1139954409 :virtual common-lisp:t)
- packed-string-array)
 
 (defgmethod
  (script-language-extension+%get-public-functions :class

@@ -152,6 +152,16 @@
  tab-bar+alignment-mode)
 
 (defgmethod
+ (tab-bar+set-tab-sizing :class 'tab-bar :bind "set_tab_sizing" :hash
+  3891044528)
+ :void (tab-sizing tab-bar+sizing-mode))
+
+(defgmethod
+ (tab-bar+get-tab-sizing :class 'tab-bar :bind "get_tab_sizing" :hash
+  2145546792)
+ tab-bar+sizing-mode)
+
+(defgmethod
  (tab-bar+set-clip-tabs :class 'tab-bar :bind "set_clip_tabs" :hash 2586408642)
  :void (clip-tabs bool))
 

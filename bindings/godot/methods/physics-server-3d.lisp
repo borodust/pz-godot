@@ -887,6 +887,18 @@
  (flag physics-server-3d+g6dofjoint-axis-flag))
 
 (defgmethod
+ (physics-server-3d+generic-6dof-joint-set-angular-target-rotation :class
+  'physics-server-3d :bind "generic_6dof_joint_set_angular_target_rotation"
+  :hash 514574805)
+ :void (joint rid) (target-rotation quaternion))
+
+(defgmethod
+ (physics-server-3d+generic-6dof-joint-get-angular-target-rotation :class
+  'physics-server-3d :bind "generic_6dof_joint_get_angular_target_rotation"
+  :hash 3909263396)
+ quaternion (joint rid))
+
+(defgmethod
  (physics-server-3d+free-rid :class 'physics-server-3d :bind "free_rid" :hash
   2722037293)
  :void (rid rid))

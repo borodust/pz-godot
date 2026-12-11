@@ -40,3 +40,22 @@
  :void (spatial-context rid) (component-data array)
  (next-snapshot-create open-xrstructure-base)
  (next-snapshot-query open-xrstructure-base))
+
+(defgmethod
+ (open-xrspatial-marker-tracking-capability+get-built-in-tracking-state :class
+  'open-xrspatial-marker-tracking-capability :bind
+  "get_built_in_tracking_state" :hash 434811308)
+ open-xrspatial-entity-extension+tracking-state)
+
+(defgmethod
+ (open-xrspatial-marker-tracking-capability+start-built-in-tracking :class
+  'open-xrspatial-marker-tracking-capability :bind "start_built_in_tracking"
+  :hash 4090240782)
+ bool
+ (marker-types open-xrspatial-marker-tracking-capability+marker-type-flags))
+
+(defgmethod
+ (open-xrspatial-marker-tracking-capability+stop-built-in-tracking :class
+  'open-xrspatial-marker-tracking-capability :bind "stop_built_in_tracking"
+  :hash 3216645846)
+ :void (clear-trackers bool))

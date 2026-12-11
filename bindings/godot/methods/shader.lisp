@@ -26,6 +26,11 @@
  array (get-groups bool))
 
 (defgmethod
+ (shader+set-include-path :class 'shader :bind "set_include_path" :hash
+  83702148)
+ :void (path string))
+
+(defgmethod
  (shader+inspect-native-shader-code :class 'shader :bind
   "inspect_native_shader_code" :hash 3218959716)
  :void)

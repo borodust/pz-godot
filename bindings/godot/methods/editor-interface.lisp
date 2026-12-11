@@ -2,6 +2,11 @@
 
 
 (defgmethod
+ (editor-interface+is-exiting :class 'editor-interface :bind "is_exiting" :hash
+  36873697)
+ bool)
+
+(defgmethod
  (editor-interface+restart-editor :class 'editor-interface :bind
   "restart_editor" :hash 3216645846)
  :void (save bool))
@@ -47,6 +52,11 @@
  editor-undo-redo-manager)
 
 (defgmethod
+ (editor-interface+get-scene-paint-2d :class 'editor-interface :bind
+  "get_scene_paint_2d" :hash 4188778635)
+ scene-paint-2deditor)
+
+(defgmethod
  (editor-interface+make-mesh-previews :class 'editor-interface :bind
   "make_mesh_previews" :hash 878078554)
  array (meshes array) (preview-size int))
@@ -72,11 +82,6 @@
  control)
 
 (defgmethod
- (editor-interface+get-editor-main-screen :class 'editor-interface :bind
-  "get_editor_main_screen" :hash 1706218421)
- vbox-container)
-
-(defgmethod
  (editor-interface+get-script-editor :class 'editor-interface :bind
   "get_script_editor" :hash 90868003)
  script-editor)
@@ -92,9 +97,19 @@
  sub-viewport (idx int))
 
 (defgmethod
+ (editor-interface+get-editor-main-screen :class 'editor-interface :bind
+  "get_editor_main_screen" :hash 1706218421)
+ vbox-container)
+
+(defgmethod
  (editor-interface+set-main-screen-editor :class 'editor-interface :bind
   "set_main_screen_editor" :hash 83702148)
  :void (name string))
+
+(defgmethod
+ (editor-interface+get-dock-by-name :class 'editor-interface :bind
+  "get_dock_by_name" :hash 2597074523)
+ editor-dock (name string))
 
 (defgmethod
  (editor-interface+set-distraction-free-mode :class 'editor-interface :bind

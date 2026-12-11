@@ -117,7 +117,8 @@
 
 
 (defgenum (animation+interpolation-type :class 'animation) (:nearest 0)
- (:linear 1) (:cubic 2) (:linear-angle 3) (:cubic-angle 4))
+ (:linear 1) (:cubic 2) (:linear-angle 3) (:cubic-angle 4) (:makima 5)
+ (:makima-angle 6))
 
 
 (defgenum (animation+update-mode :class 'animation) (:continuous 0)
@@ -267,6 +268,25 @@
 (defgclass
  (animation-node-extension :bind "AnimationNodeExtension" :api :core
   :refcounted common-lisp:t))
+
+(defgclass
+ (animation-node-observer :bind "AnimationNodeObserver" :api :core
+  :instantiable common-lisp:nil :refcounted common-lisp:t))
+
+(defgclass
+ (animation-node-observer-blend-space :bind "AnimationNodeObserverBlendSpace"
+  :api :core :refcounted common-lisp:t)
+ (:signals (closest-point-changed closest-point-name string-name)))
+
+(defgclass
+ (animation-node-observer-one-shot :bind "AnimationNodeObserverOneShot" :api
+  :core :refcounted common-lisp:t)
+ (:signals (started) (fade-in-finished) (fade-out-started) (finished)))
+
+(defgclass
+ (animation-node-observer-transition :bind "AnimationNodeObserverTransition"
+  :api :core :refcounted common-lisp:t)
+ (:signals (state-started state string) (state-finished state string)))
 
 (defgclass
  (animation-node-one-shot :bind "AnimationNodeOneShot" :api :core :refcounted
@@ -799,7 +819,7 @@
  (:normal-mapping 1) (:rim 2) (:clearcoat 3) (:anisotropy 4)
  (:ambient-occlusion 5) (:height-mapping 6) (:subsurface-scattering 7)
  (:subsurface-transmittance 8) (:backlight 9) (:refraction 10) (:detail 11)
- (:bent-normal-mapping 12) (:max 13))
+ (:bent-normal-mapping 12) (:particles-animation 13) (:max 14))
 
 
 (defgenum (base-material-3d+blend-mode :class 'base-material-3d) (:mix 0)
@@ -878,7 +898,7 @@
 
 
 (defgenum (blit-material+blend-mode :class 'blit-material) (:mix 0) (:add 1)
- (:sub 2) (:mul 3) (:disabled 4))
+ (:sub 2) (:mul 3) (:disabled 4) (:premultiplied-alpha 5))
 
 (defgclass (bone-2d :bind "Bone2D" :api :core))
 
@@ -892,6 +912,8 @@
 
 (defgclass (bone-map :bind "BoneMap" :api :core :refcounted common-lisp:t)
  (:signals (bone-map-updated) (profile-updated)))
+
+(defgclass (bone-space-adjuster-3d :bind "BoneSpaceAdjuster3D" :api :core))
 
 (defgclass (bone-twist-disperser-3d :bind "BoneTwistDisperser3D" :api :core))
 
@@ -1412,7 +1434,7 @@
 
 (defgenum (control+size-flags :bitfield common-lisp:t :class 'control)
  (:shrink-begin 0) (:fill 1) (:expand 2) (:expand-fill 3) (:shrink-center 4)
- (:shrink-end 8))
+ (:shrink-end 8) (:maximize 16))
 
 
 (defgenum (control+mouse-filter :class 'control) (:stop 0) (:pass 1)
@@ -1534,7 +1556,7 @@
 (defgclass
  (display-server :bind "DisplayServer" :api :core :instantiable
   common-lisp:nil)
- (:signals (orientation-changed orientation int)))
+ (:signals (orientation-changed orientation display-server+sensor-orientation)))
 
 
 (defgconstant +display-server+invalid-screen+ :value -1 :bind "INVALID_SCREEN"
@@ -1569,6 +1591,10 @@
  "INVALID_INDICATOR_ID" :class 'display-server)
 
 
+(defgconstant +display-server+invalid-notification-id+ :value -1 :bind
+ "INVALID_NOTIFICATION_ID" :class 'display-server)
+
+
 (defgenum (display-server+feature :class 'display-server) (:global-menu 0)
  (:subwindows 1) (:touchscreen 2) (:mouse 3) (:mouse-warp 4) (:clipboard 5)
  (:virtual-keyboard 6) (:cursor-shape 7) (:custom-cursor-shape 8)
@@ -1580,7 +1606,8 @@
  (:screen-exclude-from-capture 28) (:window-embedding 29)
  (:native-dialog-file-mime 30) (:emoji-and-symbol-picker 31)
  (:native-color-picker 32) (:self-fitting-windows 33)
- (:accessibility-screen-reader 34) (:hdr-output 35) (:pip-mode 36))
+ (:accessibility-screen-reader 34) (:hdr-output 35) (:pip-mode 36)
+ (:embedded 37))
 
 
 (defgenum (display-server+accessibility-role :class 'display-server)
@@ -1638,6 +1665,10 @@
  (:sensor-landscape 4) (:sensor-portrait 5) (:sensor 6))
 
 
+(defgenum (display-server+sensor-orientation :class 'display-server)
+ (:undefined 0) (:portrait 1) (:landscape 2))
+
+
 (defgenum (display-server+virtual-keyboard-type :class 'display-server)
  (:default 0) (:multiline 1) (:number 2) (:number-decimal 3) (:phone 4)
  (:email-address 5) (:password 6) (:url 7))
@@ -1677,6 +1708,10 @@
 (defgenum (display-server+window-resize-edge :class 'display-server)
  (:top-left 0) (:top 1) (:top-right 2) (:left 3) (:right 4) (:bottom-left 5)
  (:bottom 6) (:bottom-right 7) (:max 8))
+
+
+(defgenum (display-server+notification-status :class 'display-server)
+ (:activated 0) (:dismissed 1) (:failed 2))
 
 
 (defgenum (display-server+vsync-mode :class 'display-server) (:disabled 0)
@@ -1785,12 +1820,13 @@
 
 
 (defgenum (editor-dock+dock-layout :bitfield common-lisp:t :class 'editor-dock)
- (:vertical 1) (:horizontal 2) (:floating 4) (:all 7))
+ (:vertical 1) (:horizontal 2) (:floating 4) (:main-screen 8) (:all 7))
 
 
 (defgenum (editor-dock+dock-slot :class 'editor-dock) (:none -1) (:left-ul 0)
  (:left-bl 1) (:left-ur 2) (:left-br 3) (:right-ul 4) (:right-bl 5)
- (:right-ur 6) (:right-br 7) (:bottom 8) (:bottom-l 9) (:bottom-r 10) (:max 11))
+ (:right-ur 6) (:right-br 7) (:bottom 8) (:bottom-l 9) (:bottom-r 10)
+ (:main-screen 11) (:max 12))
 
 (defgclass
  (editor-export-platform :bind "EditorExportPlatform" :api :editor
@@ -2218,7 +2254,8 @@
 
 (defgenum (file-dialog+customization :class 'file-dialog) (:hidden-files 0)
  (:create-folder 1) (:file-filter 2) (:file-sort 3) (:favorites 4) (:recent 5)
- (:layout 6) (:overwrite-warning 7) (:delete 8))
+ (:layout 6) (:overwrite-warning 7) (:delete 8) (:navigation-buttons 9)
+ (:drive-selector 10) (:filters 11))
 
 (defgclass
  (file-system-dock :bind "FileSystemDock" :api :editor :instantiable
@@ -2265,6 +2302,13 @@
  (font-variation :bind "FontVariation" :api :core :refcounted common-lisp:t))
 
 (defgclass (framebuffer-cache-rd :bind "FramebufferCacheRD" :api :core))
+
+(defgclass
+ (fuzzy-search :bind "FuzzySearch" :api :core :refcounted common-lisp:t))
+
+(defgclass
+ (fuzzy-search-match :bind "FuzzySearchMatch" :api :core :refcounted
+  common-lisp:t))
 
 (defgclass
  (gdextension :bind "GDExtension" :api :core :refcounted common-lisp:t))
@@ -2509,12 +2553,14 @@
  (:angular-force-limit 15) (:angular-erp 16)
  (:angular-motor-target-velocity 17) (:angular-motor-force-limit 18)
  (:angular-spring-stiffness 19) (:angular-spring-damping 20)
- (:angular-spring-equilibrium-point 21) (:max 22))
+ (:angular-spring-equilibrium-point 21) (:linear-drive-force-limit 22)
+ (:angular-drive-torque-limit 23) (:max 24))
 
 
 (defgenum (generic-6dofjoint-3d+flag :class 'generic-6dofjoint-3d)
  (:enable-linear-limit 0) (:enable-angular-limit 1) (:enable-linear-spring 3)
- (:enable-angular-spring 2) (:enable-motor 4) (:enable-linear-motor 5) (:max 6))
+ (:enable-angular-spring 2) (:enable-angular-motor 4) (:enable-motor 4)
+ (:enable-linear-motor 5) (:max 6))
 
 (defgclass (geometry-2d :bind "Geometry2D" :api :core))
 
@@ -2763,7 +2809,7 @@
  (:etc2-rgb8a1 32) (:etc2-ra-as-rg 33) (:dxt5-ra-as-rg 34) (:astc-4x4 35)
  (:astc-4x4-hdr 36) (:astc-8x8 37) (:astc-8x8-hdr 38) (:r16 39) (:rg16 40)
  (:rgb16 41) (:rgba16 42) (:r16i 43) (:rg16i 44) (:rgb16i 45) (:rgba16i 46)
- (:max 47))
+ (:astc-6x6 47) (:astc-6x6-hdr 48) (:max 49))
 
 
 (defgenum (image+interpolation :class 'image) (:nearest 0) (:bilinear 1)
@@ -2783,6 +2829,10 @@
 
 (defgenum (image+compress-source :class 'image) (:generic 0) (:srgb 1)
  (:normal 2))
+
+
+(defgenum (image+compress-profile :class 'image) (:automatic 0)
+ (:max-quality 1) (:compressed 2) (:max-compression 3) (:max 4))
 
 
 (defgenum (image+astcformat :class 'image) (:|4X4| 0) (:|8X8| 1))
@@ -3024,7 +3074,8 @@
  (:shadow-split-1-offset 10) (:shadow-split-2-offset 11)
  (:shadow-split-3-offset 12) (:shadow-fade-start 13) (:shadow-normal-bias 14)
  (:shadow-bias 15) (:shadow-pancake-size 16) (:shadow-opacity 17)
- (:shadow-blur 18) (:transmittance-bias 19) (:intensity 20) (:max 21))
+ (:shadow-blur 18) (:transmittance-bias 19) (:intensity 20)
+ (:contact-shadow-blur 21) (:max 22))
 
 
 (defgenum (light-3d+bake-mode :class 'light-3d) (:disabled 0) (:static 1)
@@ -3046,7 +3097,8 @@
 (defgenum (lightmap-gi+bake-error :class 'lightmap-gi) (:ok 0)
  (:no-scene-root 1) (:foreign-data 2) (:no-lightmapper 3) (:no-save-path 4)
  (:no-meshes 5) (:meshes-invalid 6) (:cant-create-image 7) (:user-aborted 8)
- (:texture-size-too-small 9) (:lightmap-too-small 10) (:atlas-too-small 11))
+ (:texture-size-too-small 9) (:lightmap-too-small 10) (:atlas-too-small 11)
+ (:texture-exceeds-device-limit 12))
 
 
 (defgenum (lightmap-gi+environment-mode :class 'lightmap-gi) (:disabled 0)
@@ -3084,6 +3136,21 @@
 
 (defgenum (line-2d+line-texture-mode :class 'line-2d) (:none 0) (:tile 1)
  (:stretch 2))
+
+(defgclass
+ (line-base-3d :bind "LineBase3D" :api :core :instantiable common-lisp:nil))
+
+
+(defgenum (line-base-3d+mesh-alignment :class 'line-base-3d) (:local 0)
+ (:billboard 1) (:max 2))
+
+
+(defgenum (line-base-3d+tiling-mode :class 'line-base-3d) (:mode-stretch 0)
+ (:mode-tile 1) (:max 2))
+
+
+(defgenum (line-base-3d+material-mode :class 'line-base-3d) (:mix 0) (:add 1)
+ (:custom 2) (:max 3))
 
 (defgclass (line-edit :bind "LineEdit" :api :core)
  (:signals (text-changed new-text string)
@@ -3230,7 +3297,7 @@
  (:compress-flags-base 25) (:flag-use-2d-vertices 33554432)
  (:flag-use-dynamic-update 67108864) (:flag-use-8-bone-weights 134217728)
  (:flag-uses-empty-vertex-array 268435456)
- (:flag-compress-attributes 536870912))
+ (:flag-compress-attributes 536870912) (:flag-use-storage-buffer 1073741824))
 
 
 (defgenum (mesh+blend-shape-mode :class 'mesh) (:normalized 0) (:relative 1))
@@ -3972,6 +4039,10 @@
   :api :core))
 
 (defgclass
+ (open-xrfoveated-inset-viewport :bind "OpenXRFoveatedInsetViewport" :api
+  :core))
+
+(defgclass
  (open-xrframe-synthesis-extension :bind "OpenXRFrameSynthesisExtension" :api
   :core))
 
@@ -4051,6 +4122,10 @@
 (defgenum (open-xrinterface+session-state :class 'open-xrinterface)
  (:unknown 0) (:idle 1) (:ready 2) (:synchronized 3) (:visible 4) (:focused 5)
  (:stopping 6) (:loss-pending 7) (:exiting 8))
+
+
+(defgenum (open-xrinterface+view-configuration :class 'open-xrinterface)
+ (:mono 0) (:stereo 1) (:stereo-with-inset 2) (:unset 254) (:unknown 255))
 
 
 (defgenum (open-xrinterface+hand :class 'open-xrinterface) (:left 0) (:right 1)
@@ -4253,6 +4328,35 @@
   "OpenXRSpatialComponentPolygon2DList" :api :core :refcounted common-lisp:t))
 
 (defgclass
+ (open-xrspatial-container-extension :bind "OpenXRSpatialContainerExtension"
+  :api :core)
+ (:signals
+  (spatial-container-bounds-changed spatial-container-rid rid
+   spatial-container-infinite-bounds bool spatial-container-bounds-mode int
+   spatial-container-bounds vector-3)
+  (spatial-container-bounds-mode-request-denied spatial-container-rid rid)
+  (spatial-container-closed spatial-container-rid rid)
+  (spatial-container-interactable-changed spatial-container-rid rid
+   spatial-container-interactable bool)
+  (spatial-container-visible-changed spatial-container-rid rid
+   spatial-container-visible bool)
+  (spatial-container-visible-request-denied spatial-container-rid rid)))
+
+(defgclass
+ (open-xrspatial-container-self-rendering-extension :bind
+  "OpenXRSpatialContainerSelfRenderingExtension" :api :core))
+
+(defgclass
+ (open-xrspatial-container-state :bind "OpenXRSpatialContainerState" :api :core
+  :refcounted common-lisp:t))
+
+
+(defgenum
+ (open-xrspatial-container-state+bounds-mode :class
+  'open-xrspatial-container-state)
+ (:bounded 0) (:immersive 1))
+
+(defgclass
  (open-xrspatial-context-persistence-config :bind
   "OpenXRSpatialContextPersistenceConfig" :api :core :refcounted common-lisp:t))
 
@@ -4279,6 +4383,13 @@
  (:plane-semantic-label 1000741003) (:marker 1000743000) (:anchor 1000762000)
  (:persistence 1000763000))
 
+
+(defgenum
+ (open-xrspatial-entity-extension+tracking-state :class
+  'open-xrspatial-entity-extension)
+ (:unsupported-capability -3) (:no-permission -2) (:setup-failed -1)
+ (:not-active 0) (:setting-up 1) (:enabled 2))
+
 (defgclass
  (open-xrspatial-entity-tracker :bind "OpenXRSpatialEntityTracker" :api :core
   :refcounted common-lisp:t)
@@ -4294,6 +4405,12 @@
 (defgclass
  (open-xrspatial-marker-tracking-capability :bind
   "OpenXRSpatialMarkerTrackingCapability" :api :core))
+
+
+(defgenum
+ (open-xrspatial-marker-tracking-capability+marker-type-flags :bitfield
+  common-lisp:t :class 'open-xrspatial-marker-tracking-capability)
+ (:qr-code 1) (:micro-qr-code 2) (:aruco 4) (:april-tag 8))
 
 (defgclass
  (open-xrspatial-plane-tracking-capability :bind
@@ -4388,7 +4505,7 @@
 (defgenum
  (particle-process-material+particle-flags :class 'particle-process-material)
  (:align-y-to-velocity 0) (:rotate-y 1) (:disable-z 2) (:damping-as-friction 3)
- (:inherit-emitter-scale 4) (:max 5))
+ (:inherit-emitter-scale 4) (:preserve-color 5) (:max 6))
 
 
 (defgenum
@@ -4451,7 +4568,8 @@
  (:navigation-3d-link-count 52) (:navigation-3d-polygon-count 53)
  (:navigation-3d-edge-count 54) (:navigation-3d-edge-merge-count 55)
  (:navigation-3d-edge-connection-count 56) (:navigation-3d-edge-free-count 57)
- (:navigation-3d-obstacle-count 58) (:monitor-max 59))
+ (:navigation-3d-obstacle-count 58) (:render-streaming-texture-mem-used 59)
+ (:monitor-max 60))
 
 
 (defgenum (performance+monitor-type :class 'performance) (:quantity 0)
@@ -4485,6 +4603,22 @@
   common-lisp:nil))
 
 (defgclass
+ (physics-cast-motion-result-2d :bind "PhysicsCastMotionResult2D" :api :core
+  :refcounted common-lisp:t))
+
+(defgclass
+ (physics-cast-motion-result-3d :bind "PhysicsCastMotionResult3D" :api :core
+  :refcounted common-lisp:t))
+
+(defgclass
+ (physics-collide-shape-result-2d :bind "PhysicsCollideShapeResult2D" :api
+  :core :refcounted common-lisp:t))
+
+(defgclass
+ (physics-collide-shape-result-3d :bind "PhysicsCollideShapeResult3D" :api
+  :core :refcounted common-lisp:t))
+
+(defgclass
  (physics-direct-body-state-2d :bind "PhysicsDirectBodyState2D" :api :core
   :instantiable common-lisp:nil))
 
@@ -4515,6 +4649,38 @@
 (defgclass
  (physics-direct-space-state-3dextension :bind
   "PhysicsDirectSpaceState3DExtension" :api :core))
+
+(defgclass
+ (physics-get-rest-info-result-2d :bind "PhysicsGetRestInfoResult2D" :api :core
+  :refcounted common-lisp:t))
+
+(defgclass
+ (physics-get-rest-info-result-3d :bind "PhysicsGetRestInfoResult3D" :api :core
+  :refcounted common-lisp:t))
+
+(defgclass
+ (physics-intersect-point-result-2d :bind "PhysicsIntersectPointResult2D" :api
+  :core :refcounted common-lisp:t))
+
+(defgclass
+ (physics-intersect-point-result-3d :bind "PhysicsIntersectPointResult3D" :api
+  :core :refcounted common-lisp:t))
+
+(defgclass
+ (physics-intersect-ray-result-2d :bind "PhysicsIntersectRayResult2D" :api
+  :core :refcounted common-lisp:t))
+
+(defgclass
+ (physics-intersect-ray-result-3d :bind "PhysicsIntersectRayResult3D" :api
+  :core :refcounted common-lisp:t))
+
+(defgclass
+ (physics-intersect-shape-result-2d :bind "PhysicsIntersectShapeResult2D" :api
+  :core :refcounted common-lisp:t))
+
+(defgclass
+ (physics-intersect-shape-result-3d :bind "PhysicsIntersectShapeResult3D" :api
+  :core :refcounted common-lisp:t))
 
 (defgclass
  (physics-material :bind "PhysicsMaterial" :api :core :refcounted
@@ -4674,12 +4840,14 @@
  (:angular-force-limit 15) (:angular-erp 16)
  (:angular-motor-target-velocity 17) (:angular-motor-force-limit 18)
  (:angular-spring-stiffness 19) (:angular-spring-damping 20)
- (:angular-spring-equilibrium-point 21) (:max 22))
+ (:angular-spring-equilibrium-point 21) (:linear-drive-force-limit 22)
+ (:angular-drive-torque-limit 23) (:max 24))
 
 
 (defgenum (physics-server-3d+g6dofjoint-axis-flag :class 'physics-server-3d)
  (:enable-linear-limit 0) (:enable-angular-limit 1) (:enable-angular-spring 2)
- (:enable-linear-spring 3) (:enable-motor 4) (:enable-linear-motor 5) (:max 6))
+ (:enable-linear-spring 3) (:enable-angular-motor 4) (:enable-motor 4)
+ (:enable-linear-motor 5) (:max 6))
 
 
 (defgenum (physics-server-3d+shape-type :class 'physics-server-3d)
@@ -5187,7 +5355,7 @@
 
 
 (defgenum (rendering-device+texture-slice-type :class 'rendering-device)
- (:|2D| 0) (:cubemap 1) (:|3D| 2))
+ (:|2D| 0) (:cubemap 1) (:|3D| 2) (:2d-array 3))
 
 
 (defgenum (rendering-device+sampler-filter :class 'rendering-device)
@@ -5337,11 +5505,13 @@
 (defgenum (rendering-device+features :class 'rendering-device)
  (:metalfx-spatial 3) (:metalfx-temporal 4) (:buffer-device-address 6)
  (:image-atomic-32-bit 7) (:ray-query 11) (:raytracing-pipeline 12)
- (:hdr-output 13) (:buffer-float32-atomics 14) (:buffer-float32-atomic-add 15)
- (:shared-float32-atomics 16) (:shared-float32-atomic-add 17)
- (:image-float32-atomics 18) (:image-float32-atomic-add 19)
- (:shader-subgroup-basic 20) (:shader-subgroup-vote 21)
- (:shader-subgroup-arithmetic 22) (:shader-subgroup-ballot 23))
+ (:hdr-output 13) (:rasterization-rate-map 14) (:buffer-float32-atomics 16)
+ (:buffer-float32-atomic-add 17) (:shared-float32-atomics 18)
+ (:shared-float32-atomic-add 19) (:image-float32-atomics 20)
+ (:image-float32-atomic-add 21) (:shader-subgroup-basic 22)
+ (:shader-subgroup-vote 23) (:shader-subgroup-arithmetic 24)
+ (:shader-subgroup-ballot 25) (:shader-maximal-reconvergence 26)
+ (:shader-subgroup-uniform-control-flow 27))
 
 
 (defgenum (rendering-device+limit :class 'rendering-device)
@@ -5515,9 +5685,9 @@
  (:compress-flags-base 25) (:flag-use-2d-vertices 33554432)
  (:flag-use-dynamic-update 67108864) (:flag-use-8-bone-weights 134217728)
  (:flag-uses-empty-vertex-array 268435456)
- (:flag-compress-attributes 536870912) (:flag-format-version-base 35)
- (:flag-format-version-shift 35) (:flag-format-version-1 0)
- (:flag-format-version-2 34359738368)
+ (:flag-compress-attributes 536870912) (:flag-use-storage-buffer 1073741824)
+ (:flag-format-version-base 35) (:flag-format-version-shift 35)
+ (:flag-format-version-1 0) (:flag-format-version-2 34359738368)
  (:flag-format-current-version 34359738368) (:flag-format-version-mask 255))
 
 
@@ -5557,7 +5727,7 @@
  (:shadow-split-2-offset 11) (:shadow-split-3-offset 12)
  (:shadow-fade-start 13) (:shadow-normal-bias 14) (:shadow-bias 15)
  (:shadow-pancake-size 16) (:shadow-opacity 17) (:shadow-blur 18)
- (:transmittance-bias 19) (:intensity 20) (:max 21))
+ (:transmittance-bias 19) (:intensity 20) (:contact-shadow-blur 21) (:max 22))
 
 
 (defgenum (rendering-server+light-bake-mode :class 'rendering-server)
@@ -5985,6 +6155,10 @@
   :refcounted common-lisp:t))
 
 (defgclass
+ (resource-importer-streamed-texture :bind "ResourceImporterStreamedTexture"
+  :api :editor :refcounted common-lisp:t))
+
+(defgclass
  (resource-importer-texture :bind "ResourceImporterTexture" :api :editor
   :refcounted common-lisp:t))
 
@@ -6067,6 +6241,12 @@
  (:tooltip 64) (:width-unit 128))
 
 
+(defgenum
+ (rich-text-label+resource-access-flag :bitfield common-lisp:t :class
+  'rich-text-label)
+ (:resources 1) (:userdata 2) (:filesystem 4) (:pipe 8) (:network 16))
+
+
 (defgenum (rich-text-label+image-unit :class 'rich-text-label) (:pixel 0)
  (:percent 1) (:em 2))
 
@@ -6123,6 +6303,11 @@
   (peer-packet id int packet packed-byte-array)))
 
 (defgclass
+ (scene-paint-2deditor :bind "ScenePaint2DEditor" :api :editor :instantiable
+  common-lisp:nil)
+ (:signals (scene-painted node node-2d)))
+
+(defgclass
  (scene-replication-config :bind "SceneReplicationConfig" :api :core
   :refcounted common-lisp:t))
 
@@ -6173,13 +6358,12 @@
 (defgclass
  (script-editor-base :bind "ScriptEditorBase" :api :editor :instantiable
   common-lisp:nil)
- (:signals (name-changed) (edited-script-changed)
-  (search-in-files-requested text string) (request-save-history)
-  (request-help topic string)
+ (:signals (name-changed) (request-help topic string)
   (request-open-script-at-line script object line int) (go-to-help what string)
-  (request-save-previous-state state dictionary)
-  (replace-in-files-requested text string)
-  (go-to-method script object method string)))
+  (go-to-method script object method string) (request-save-history)
+  (request-save-previous-state state dictionary) (edited-script-changed)
+  (search-in-files-requested text string)
+  (replace-in-files-requested text string)))
 
 (defgclass
  (script-extension :bind "ScriptExtension" :api :core :refcounted
@@ -6231,7 +6415,9 @@
 
 
 (defgenum (scroll-container+scroll-hint-mode :class 'scroll-container)
- (:disabled 0) (:all 1) (:top-and-left 2) (:bottom-and-right 3))
+ (:disabled 0) (:all 1) (:top-and-left 2) (:bottom-and-right 3)
+ (:top-and-bottom 4) (:left-and-right 5) (:top 6) (:bottom 7) (:left 8)
+ (:right 9))
 
 (defgclass
  (segment-shape-2d :bind "SegmentShape2D" :api :core :refcounted common-lisp:t))
@@ -6533,6 +6719,10 @@
 (defgclass
  (stream-peer-uds :bind "StreamPeerUDS" :api :core :refcounted common-lisp:t))
 
+(defgclass
+ (streamed-texture-2d :bind "StreamedTexture2D" :api :core :refcounted
+  common-lisp:t))
+
 (defgclass (style-box :bind "StyleBox" :api :core :refcounted common-lisp:t))
 
 (defgclass
@@ -6602,6 +6792,10 @@
 
 (defgenum (tab-bar+alignment-mode :class 'tab-bar) (:left 0) (:center 1)
  (:right 2) (:max 3))
+
+
+(defgenum (tab-bar+sizing-mode :class 'tab-bar) (:fit-content 0) (:uniform 1)
+ (:justify 2) (:expand 3) (:max 4))
 
 
 (defgenum (tab-bar+close-button-display-policy :class 'tab-bar) (:show-never 0)
@@ -6842,11 +7036,14 @@
  (:keep 2) (:keep-centered 3) (:keep-aspect 4) (:keep-aspect-centered 5)
  (:keep-aspect-covered 6))
 
+(defgclass (texture-streaming :bind "TextureStreaming" :api :core)
+ (:signals (flush-completed)))
+
 (defgclass (theme :bind "Theme" :api :core :refcounted common-lisp:t))
 
 
 (defgenum (theme+data-type :class 'theme) (:color 0) (:constant 1) (:font 2)
- (:font-size 3) (:icon 4) (:stylebox 5) (:max 6))
+ (:font-size 3) (:icon 4) (:stylebox 5) (:sound 6) (:max 7))
 
 (defgclass (theme-db :bind "ThemeDB" :api :core) (:signals (fallback-changed)))
 
@@ -6953,6 +7150,12 @@
 
 (defgenum (touch-screen-button+visibility-mode :class 'touch-screen-button)
  (:always 0) (:touchscreen-only 1))
+
+(defgclass (trail-3d :bind "Trail3D" :api :core))
+
+
+(defgenum (trail-3d+limit-mode :class 'trail-3d) (:lifetime 0) (:max-length 1)
+ (:max 2))
 
 (defgclass
  (translation :bind "Translation" :api :core :refcounted common-lisp:t))
@@ -7228,6 +7431,10 @@
  (:transform 7) (:max 8))
 
 (defgclass
+ (visual-shader-group :bind "VisualShaderGroup" :api :core :refcounted
+  common-lisp:t))
+
+(defgclass
  (visual-shader-node :bind "VisualShaderNode" :api :core :instantiable
   common-lisp:nil :refcounted common-lisp:t))
 
@@ -7444,8 +7651,20 @@
   :api :core :refcounted common-lisp:t))
 
 (defgclass
+ (visual-shader-node-group :bind "VisualShaderNodeGroup" :api :core :refcounted
+  common-lisp:t))
+
+(defgclass
  (visual-shader-node-group-base :bind "VisualShaderNodeGroupBase" :api :core
   :instantiable common-lisp:nil :refcounted common-lisp:t))
+
+(defgclass
+ (visual-shader-node-group-input :bind "VisualShaderNodeGroupInput" :api :core
+  :refcounted common-lisp:t))
+
+(defgclass
+ (visual-shader-node-group-output :bind "VisualShaderNodeGroupOutput" :api
+  :core :refcounted common-lisp:t))
 
 (defgclass
  (visual-shader-node-if :bind "VisualShaderNodeIf" :api :core :refcounted
@@ -8325,7 +8544,8 @@
 
 
 (defgenum (xrinterface+vrstexture-format :class 'xrinterface) (:unified 0)
- (:fragment-shading-rate 1) (:fragment-density-map 2))
+ (:fragment-shading-rate 1) (:fragment-density-map 2)
+ (:rasterization-rate-map 3))
 
 (defgclass
  (xrinterface-extension :bind "XRInterfaceExtension" :api :core :refcounted
@@ -8364,9 +8584,9 @@
   (tracker-removed tracker-name string-name type int) (world-origin-changed)))
 
 
-(defgenum (xrserver+tracker-type :class 'xrserver) (:head 1) (:controller 2)
+(defgenum (xrserver+tracker-type :class 'xrserver) (:camera 1) (:controller 2)
  (:basestation 4) (:anchor 8) (:hand 16) (:body 32) (:face 64) (:any-known 127)
- (:unknown 128) (:any 255))
+ (:unknown 128) (:any 255) (:head 1))
 
 
 (defgenum (xrserver+rotation-mode :class 'xrserver) (:reset-full-rotation 0)

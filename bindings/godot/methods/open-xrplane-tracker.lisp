@@ -50,6 +50,16 @@
  transform-3d)
 
 (defgmethod
+ (open-xrplane-tracker+get-vertices :class 'open-xrplane-tracker :bind
+  "get_vertices" :hash 2961356807)
+ packed-vector-2array)
+
+(defgmethod
+ (open-xrplane-tracker+get-indices :class 'open-xrplane-tracker :bind
+  "get_indices" :hash 1930428628)
+ packed-int-32array)
+
+(defgmethod
  (open-xrplane-tracker+get-mesh :class 'open-xrplane-tracker :bind "get_mesh"
   :hash 4081188045)
  mesh)

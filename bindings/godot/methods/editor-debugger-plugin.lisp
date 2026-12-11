@@ -2,6 +2,16 @@
 
 
 (defgmethod
+ (editor-debugger-plugin+get-session :class 'editor-debugger-plugin :bind
+  "get_session" :hash 3061968499)
+ editor-debugger-session (id int))
+
+(defgmethod
+ (editor-debugger-plugin+get-sessions :class 'editor-debugger-plugin :bind
+  "get_sessions" :hash 2915620761)
+ array)
+
+(defgmethod
  (editor-debugger-plugin+%setup-session :class 'editor-debugger-plugin :bind
   "_setup_session" :hash 1286410249 :virtual common-lisp:t)
  :void (session-id int))
@@ -31,13 +41,3 @@
  (editor-debugger-plugin+%breakpoint-set-in-tree :class 'editor-debugger-plugin
   :bind "_breakpoint_set_in_tree" :hash 2338735218 :virtual common-lisp:t)
  :void (script script) (line int) (enabled bool))
-
-(defgmethod
- (editor-debugger-plugin+get-session :class 'editor-debugger-plugin :bind
-  "get_session" :hash 3061968499)
- editor-debugger-session (id int))
-
-(defgmethod
- (editor-debugger-plugin+get-sessions :class 'editor-debugger-plugin :bind
-  "get_sessions" :hash 2915620761)
- array)

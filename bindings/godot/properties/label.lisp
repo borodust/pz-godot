@@ -39,6 +39,15 @@
 (defgproperty label+tab-stops 'label :get 'label+get-tab-stops :set
  'label+set-tab-stops)
 
+(defgproperty label+resize-font-to-fit 'label :get
+ 'label+is-resize-font-to-fit-enabled :set 'label+set-resize-font-to-fit)
+
+(defgproperty label+minimum-font-size 'label :get 'label+get-minimum-font-size
+ :set 'label+set-minimum-font-size)
+
+(defgproperty label+maximum-font-size 'label :get 'label+get-maximum-font-size
+ :set 'label+set-maximum-font-size)
+
 (defgproperty label+lines-skipped 'label :get 'label+get-lines-skipped :set
  'label+set-lines-skipped)
 

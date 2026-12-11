@@ -2,6 +2,32 @@
 
 
 (defgmethod
+ (editor-node-3dgizmo-plugin+create-material :class 'editor-node-3dgizmo-plugin
+  :bind "create_material" :hash 3486012546)
+ :void (name string) (color color) (billboard bool) (on-top bool)
+ (use-vertex-color bool))
+
+(defgmethod
+ (editor-node-3dgizmo-plugin+create-icon-material :class
+  'editor-node-3dgizmo-plugin :bind "create_icon_material" :hash 3804976916)
+ :void (name string) (texture texture-2d) (on-top bool) (color color))
+
+(defgmethod
+ (editor-node-3dgizmo-plugin+create-handle-material :class
+  'editor-node-3dgizmo-plugin :bind "create_handle_material" :hash 2486475223)
+ :void (name string) (billboard bool) (texture texture-2d))
+
+(defgmethod
+ (editor-node-3dgizmo-plugin+add-material :class 'editor-node-3dgizmo-plugin
+  :bind "add_material" :hash 1374068695)
+ :void (name string) (material standard-material-3d))
+
+(defgmethod
+ (editor-node-3dgizmo-plugin+get-material :class 'editor-node-3dgizmo-plugin
+  :bind "get_material" :hash 974464017)
+ standard-material-3d (name string) (gizmo editor-node-3dgizmo))
+
+(defgmethod
  (editor-node-3dgizmo-plugin+%has-gizmo :class 'editor-node-3dgizmo-plugin
   :bind "_has_gizmo" :hash 1905827158 :virtual common-lisp:t)
  bool (for-node-3d node-3d))
@@ -110,29 +136,3 @@
   :virtual common-lisp:t)
  :void (gizmo editor-node-3dgizmo) (ids packed-int-32array) (restores array)
  (cancel bool))
-
-(defgmethod
- (editor-node-3dgizmo-plugin+create-material :class 'editor-node-3dgizmo-plugin
-  :bind "create_material" :hash 3486012546)
- :void (name string) (color color) (billboard bool) (on-top bool)
- (use-vertex-color bool))
-
-(defgmethod
- (editor-node-3dgizmo-plugin+create-icon-material :class
-  'editor-node-3dgizmo-plugin :bind "create_icon_material" :hash 3804976916)
- :void (name string) (texture texture-2d) (on-top bool) (color color))
-
-(defgmethod
- (editor-node-3dgizmo-plugin+create-handle-material :class
-  'editor-node-3dgizmo-plugin :bind "create_handle_material" :hash 2486475223)
- :void (name string) (billboard bool) (texture texture-2d))
-
-(defgmethod
- (editor-node-3dgizmo-plugin+add-material :class 'editor-node-3dgizmo-plugin
-  :bind "add_material" :hash 1374068695)
- :void (name string) (material standard-material-3d))
-
-(defgmethod
- (editor-node-3dgizmo-plugin+get-material :class 'editor-node-3dgizmo-plugin
-  :bind "get_material" :hash 974464017)
- standard-material-3d (name string) (gizmo editor-node-3dgizmo))

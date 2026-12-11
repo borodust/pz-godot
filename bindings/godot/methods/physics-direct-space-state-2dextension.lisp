@@ -2,6 +2,12 @@
 
 
 (defgmethod
+ (physics-direct-space-state-2dextension+is-body-excluded-from-query :class
+  'physics-direct-space-state-2dextension :bind "is_body_excluded_from_query"
+  :hash 4155700596)
+ bool (body rid))
+
+(defgmethod
  (physics-direct-space-state-2dextension+%intersect-ray :class
   'physics-direct-space-state-2dextension :bind "_intersect_ray" :hash
   2840492092 :virtual common-lisp:t)
@@ -51,9 +57,3 @@
  bool (shape-rid rid) (transform transform-2d) (motion vector-2) (margin float)
  (collision-mask int) (collide-with-bodies bool) (collide-with-areas bool)
  (r-rest-info (:pointer physics-server-2dextension-shape-rest-info)))
-
-(defgmethod
- (physics-direct-space-state-2dextension+is-body-excluded-from-query :class
-  'physics-direct-space-state-2dextension :bind "is_body_excluded_from_query"
-  :hash 4155700596)
- bool (body rid))

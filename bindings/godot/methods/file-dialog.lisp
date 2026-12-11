@@ -117,16 +117,6 @@
  :void (path string))
 
 (defgmethod
- (file-dialog+set-mode-overrides-title :class 'file-dialog :bind
-  "set_mode_overrides_title" :hash 2586408642)
- :void (override bool))
-
-(defgmethod
- (file-dialog+is-mode-overriding-title :class 'file-dialog :bind
-  "is_mode_overriding_title" :hash 36873697)
- bool)
-
-(defgmethod
  (file-dialog+set-file-mode :class 'file-dialog :bind "set_file_mode" :hash
   3654936397)
  :void (mode file-dialog+file-mode))
@@ -249,3 +239,13 @@
  (file-dialog+invalidate :class 'file-dialog :bind "invalidate" :hash
   3218959716)
  :void)
+
+(defgmethod
+ (file-dialog+set-mode-overrides-title :class 'file-dialog :bind
+  "set_mode_overrides_title" :hash 2586408642)
+ :void (override bool))
+
+(defgmethod
+ (file-dialog+is-mode-overriding-title :class 'file-dialog :bind
+  "is_mode_overriding_title" :hash 36873697)
+ bool)

@@ -2,11 +2,6 @@
 
 
 (defgmethod
- (sub-viewport-container+%propagate-input-event :class 'sub-viewport-container
-  :bind "_propagate_input_event" :hash 3738334489 :virtual common-lisp:t)
- bool (event input-event))
-
-(defgmethod
  (sub-viewport-container+set-stretch :class 'sub-viewport-container :bind
   "set_stretch" :hash 2586408642)
  :void (enable bool))
@@ -35,3 +30,8 @@
  (sub-viewport-container+is-mouse-target-enabled :class 'sub-viewport-container
   :bind "is_mouse_target_enabled" :hash 2240911060)
  bool)
+
+(defgmethod
+ (sub-viewport-container+%propagate-input-event :class 'sub-viewport-container
+  :bind "_propagate_input_event" :hash 3738334489 :virtual common-lisp:t)
+ bool (event input-event))

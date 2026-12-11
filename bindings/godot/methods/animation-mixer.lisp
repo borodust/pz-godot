@@ -2,12 +2,6 @@
 
 
 (defgmethod
- (animation-mixer+%post-process-key-value :class 'animation-mixer :bind
-  "_post_process_key_value" :hash 2716908335 :virtual common-lisp:t)
- variant (animation animation) (track int) (value variant) (object-id int)
- (object-sub-idx int))
-
-(defgmethod
  (animation-mixer+add-animation-library :class 'animation-mixer :bind
   "add_animation_library" :hash 618909818)
  error (name string-name) (library animation-library))
@@ -207,3 +201,9 @@
  (animation-mixer+find-animation-library :class 'animation-mixer :bind
   "find_animation_library" :hash 1559484580)
  string-name (animation animation))
+
+(defgmethod
+ (animation-mixer+%post-process-key-value :class 'animation-mixer :bind
+  "_post_process_key_value" :hash 2716908335 :virtual common-lisp:t)
+ variant (animation animation) (track int) (value variant) (object-id int)
+ (object-sub-idx int))

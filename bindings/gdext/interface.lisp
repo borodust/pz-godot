@@ -541,7 +541,7 @@
  script-instance-data-ptr (p-object const-object-ptr) (p-language object-ptr))
 
 (defifun ("object_set_script_instance" object-set-script-instance) :void
- (p-object object-ptr) (p-script-instance script-instance-data-ptr))
+ (p-object object-ptr) (p-script-instance script-instance-ptr))
 
 (defifun ("callable_custom_create" callable-custom-create) :void
  (r-callable uninitialized-type-ptr)

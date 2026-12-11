@@ -226,6 +226,41 @@
  array)
 
 (defgmethod
+ (label+set-resize-font-to-fit :class 'label :bind "set_resize_font_to_fit"
+  :hash 2586408642)
+ :void (enabled bool))
+
+(defgmethod
+ (label+is-resize-font-to-fit-enabled :class 'label :bind
+  "is_resize_font_to_fit_enabled" :hash 36873697)
+ bool)
+
+(defgmethod
+ (label+set-minimum-font-size :class 'label :bind "set_minimum_font_size" :hash
+  1286410249)
+ :void (size int))
+
+(defgmethod
+ (label+get-minimum-font-size :class 'label :bind "get_minimum_font_size" :hash
+  3905245786)
+ int)
+
+(defgmethod
+ (label+set-maximum-font-size :class 'label :bind "set_maximum_font_size" :hash
+  1286410249)
+ :void (size int))
+
+(defgmethod
+ (label+get-maximum-font-size :class 'label :bind "get_maximum_font_size" :hash
+  3905245786)
+ int)
+
+(defgmethod
+ (label+get-rendered-font-size :class 'label :bind "get_rendered_font_size"
+  :hash 3905245786)
+ int)
+
+(defgmethod
  (label+get-character-bounds :class 'label :bind "get_character_bounds" :hash
   3327874267)
  rect-2 (pos int))

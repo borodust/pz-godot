@@ -12,6 +12,34 @@
  horizontal-alignment)
 
 (defgmethod
+ (spin-box+set-format :class 'spin-box :bind "set_format" :hash 83702148) :void
+ (format string))
+
+(defgmethod
+ (spin-box+get-format :class 'spin-box :bind "get_format" :hash 201670096)
+ string)
+
+(defgmethod
+ (spin-box+set-plural-format :class 'spin-box :bind "set_plural_format" :hash
+  83702148)
+ :void (format string))
+
+(defgmethod
+ (spin-box+get-plural-format :class 'spin-box :bind "get_plural_format" :hash
+  201670096)
+ string)
+
+(defgmethod
+ (spin-box+set-format-auto-translate-mode :class 'spin-box :bind
+  "set_format_auto_translate_mode" :hash 776149714)
+ :void (mode node+auto-translate-mode))
+
+(defgmethod
+ (spin-box+get-format-auto-translate-mode :class 'spin-box :bind
+  "get_format_auto_translate_mode" :hash 2498906432)
+ node+auto-translate-mode)
+
+(defgmethod
  (spin-box+set-suffix :class 'spin-box :bind "set_suffix" :hash 83702148) :void
  (suffix string))
 

@@ -40,3 +40,13 @@
  (editor-inspector+create-default-inspector :class 'editor-inspector :bind
   "create_default_inspector" :hash 2419746798 :static common-lisp:t)
  editor-inspector (filter-line-edit line-edit))
+
+(defgmethod
+ (editor-inspector+set-property-clipboard :class 'editor-inspector :bind
+  "set_property_clipboard" :hash 1114965689 :static common-lisp:t)
+ :void (value variant))
+
+(defgmethod
+ (editor-inspector+get-property-clipboard :class 'editor-inspector :bind
+  "get_property_clipboard" :hash 1460262497 :static common-lisp:t)
+ variant)

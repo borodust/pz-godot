@@ -24,7 +24,8 @@
   (advance float)
   (font-rid rid)
   (font-size int)
-  (index :int32))(cffi:defctype glyph (:struct glyph))
+  (index :int32)
+  (span-index int))(cffi:defctype glyph (:struct glyph))
 
 (cffi:defcstruct object-id
   (id :uint64))(cffi:defctype object-id (:struct object-id))

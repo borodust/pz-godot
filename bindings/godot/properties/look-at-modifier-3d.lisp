@@ -61,6 +61,10 @@
  :get 'look-at-modifier-3d+is-using-angle-limitation :set
  'look-at-modifier-3d+set-use-angle-limitation)
 
+(defgproperty look-at-modifier-3d+use-rest-for-limitation 'look-at-modifier-3d
+ :get 'look-at-modifier-3d+is-using-rest-for-limitation :set
+ 'look-at-modifier-3d+set-use-rest-for-limitation)
+
 (defgproperty look-at-modifier-3d+symmetry-limitation 'look-at-modifier-3d :get
  'look-at-modifier-3d+is-limitation-symmetry :set
  'look-at-modifier-3d+set-symmetry-limitation)

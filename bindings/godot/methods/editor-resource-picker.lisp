@@ -2,16 +2,6 @@
 
 
 (defgmethod
- (editor-resource-picker+%set-create-options :class 'editor-resource-picker
-  :bind "_set_create_options" :hash 3975164845 :virtual common-lisp:t)
- :void (menu-node object))
-
-(defgmethod
- (editor-resource-picker+%handle-menu-selected :class 'editor-resource-picker
-  :bind "_handle_menu_selected" :hash 3067735520 :virtual common-lisp:t)
- bool (id int))
-
-(defgmethod
  (editor-resource-picker+set-base-type :class 'editor-resource-picker :bind
   "set_base_type" :hash 83702148)
  :void (base-type string))
@@ -60,3 +50,13 @@
  (editor-resource-picker+is-editable :class 'editor-resource-picker :bind
   "is_editable" :hash 36873697)
  bool)
+
+(defgmethod
+ (editor-resource-picker+%set-create-options :class 'editor-resource-picker
+  :bind "_set_create_options" :hash 3975164845 :virtual common-lisp:t)
+ :void (menu-node object))
+
+(defgmethod
+ (editor-resource-picker+%handle-menu-selected :class 'editor-resource-picker
+  :bind "_handle_menu_selected" :hash 3067735520 :virtual common-lisp:t)
+ bool (id int))

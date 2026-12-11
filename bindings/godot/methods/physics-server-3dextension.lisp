@@ -2,6 +2,18 @@
 
 
 (defgmethod
+ (physics-server-3dextension+body-test-motion-is-excluding-body :class
+  'physics-server-3dextension :bind "body_test_motion_is_excluding_body" :hash
+  4155700596)
+ bool (body rid))
+
+(defgmethod
+ (physics-server-3dextension+body-test-motion-is-excluding-object :class
+  'physics-server-3dextension :bind "body_test_motion_is_excluding_object"
+  :hash 1116898809)
+ bool (object int))
+
+(defgmethod
  (physics-server-3dextension+%world-boundary-shape-create :class
   'physics-server-3dextension :bind "_world_boundary_shape_create" :hash
   529393457 :virtual common-lisp:t)
@@ -1068,6 +1080,20 @@
  (flag physics-server-3d+g6dofjoint-axis-flag))
 
 (defgmethod
+ (physics-server-3dextension+%generic-6dof-joint-set-angular-target-rotation
+  :class 'physics-server-3dextension :bind
+  "_generic_6dof_joint_set_angular_target_rotation" :hash 514574805 :virtual
+  common-lisp:t)
+ :void (joint rid) (target-rotation quaternion))
+
+(defgmethod
+ (physics-server-3dextension+%generic-6dof-joint-get-angular-target-rotation
+  :class 'physics-server-3dextension :bind
+  "_generic_6dof_joint_get_angular_target_rotation" :hash 3909263396 :virtual
+  common-lisp:t)
+ quaternion (joint rid))
+
+(defgmethod
  (physics-server-3dextension+%joint-get-type :class 'physics-server-3dextension
   :bind "_joint_get_type" :hash 4290791900 :virtual common-lisp:t)
  physics-server-3d+joint-type (joint rid))
@@ -1148,15 +1174,3 @@
   'physics-server-3dextension :bind "_get_process_info" :hash 1332958745
   :virtual common-lisp:t)
  int (process-info physics-server-3d+process-info))
-
-(defgmethod
- (physics-server-3dextension+body-test-motion-is-excluding-body :class
-  'physics-server-3dextension :bind "body_test_motion_is_excluding_body" :hash
-  4155700596)
- bool (body rid))
-
-(defgmethod
- (physics-server-3dextension+body-test-motion-is-excluding-object :class
-  'physics-server-3dextension :bind "body_test_motion_is_excluding_object"
-  :hash 1116898809)
- bool (object int))

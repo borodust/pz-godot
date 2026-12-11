@@ -68,6 +68,12 @@
 (defgproperty light-3d+shadow-caster-mask 'light-3d :get
  'light-3d+get-shadow-caster-mask :set 'light-3d+set-shadow-caster-mask)
 
+(defgproperty light-3d+shadow-contact-shadows-allow 'light-3d :get
+ 'light-3d+get-allow-contact-shadows :set 'light-3d+set-allow-contact-shadows)
+
+(defgproperty light-3d+shadow-contact-shadows-blur 'light-3d :index 21 :get
+ 'light-3d+get-param :set 'light-3d+set-param)
+
 (defgproperty light-3d+distance-fade-enabled 'light-3d :get
  'light-3d+is-distance-fade-enabled :set 'light-3d+set-enable-distance-fade)
 

@@ -11,6 +11,11 @@
  string)
 
 (defgmethod
+ (text-server+get-short-name :class 'text-server :bind "get_short_name" :hash
+  201670096)
+ string)
+
+(defgmethod
  (text-server+get-features :class 'text-server :bind "get_features" :hash
   3905245786)
  int)

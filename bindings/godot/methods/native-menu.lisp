@@ -164,6 +164,11 @@
  bool (rid rid) (idx int))
 
 (defgmethod
+ (native-menu+is-item-indeterminate :class 'native-menu :bind
+  "is_item_indeterminate" :hash 3120086654)
+ bool (rid rid) (idx int))
+
+(defgmethod
  (native-menu+is-item-checkable :class 'native-menu :bind "is_item_checkable"
   :hash 3120086654)
  bool (rid rid) (idx int))
@@ -242,6 +247,11 @@
  (native-menu+set-item-checked :class 'native-menu :bind "set_item_checked"
   :hash 2658558584)
  :void (rid rid) (idx int) (checked bool))
+
+(defgmethod
+ (native-menu+set-item-indeterminate :class 'native-menu :bind
+  "set_item_indeterminate" :hash 2658558584)
+ :void (rid rid) (idx int) (indeterminate bool))
 
 (defgmethod
  (native-menu+set-item-checkable :class 'native-menu :bind "set_item_checkable"

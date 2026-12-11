@@ -218,3 +218,13 @@
  (lightmap-gi+get-camera-attributes :class 'lightmap-gi :bind
   "get_camera_attributes" :hash 3921283215)
  camera-attributes)
+
+(defgmethod
+ (lightmap-gi+set-specular-intensity :class 'lightmap-gi :bind
+  "set_specular_intensity" :hash 373806689)
+ :void (specular-intensity float))
+
+(defgmethod
+ (lightmap-gi+get-specular-intensity :class 'lightmap-gi :bind
+  "get_specular_intensity" :hash 1740695150)
+ float)

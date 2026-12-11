@@ -38,5 +38,8 @@
 (defgproperty soft-body-3d+ray-pickable 'soft-body-3d :get
  'soft-body-3d+is-ray-pickable :set 'soft-body-3d+set-ray-pickable)
 
+(defgproperty soft-body-3d+point-count 'soft-body-3d :get
+ 'soft-body-3d+get-point-count)
+
 (defgproperty soft-body-3d+disable-mode 'soft-body-3d :get
  'soft-body-3d+get-disable-mode :set 'soft-body-3d+set-disable-mode)

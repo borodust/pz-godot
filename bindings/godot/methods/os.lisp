@@ -220,6 +220,11 @@
  string)
 
 (defgmethod
+ (os+get-preferred-locales :class 'os :bind "get_preferred_locales" :hash
+  1139954409)
+ packed-string-array)
+
+(defgmethod
  (os+get-locale-language :class 'os :bind "get_locale_language" :hash
   201670096)
  string)

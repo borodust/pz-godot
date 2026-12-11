@@ -155,14 +155,24 @@
  vector-3 (bone-idx int))
 
 (defgmethod
+ (skeleton-3d+set-bone-skin-scale :class 'skeleton-3d :bind
+  "set_bone_skin_scale" :hash 1530502735)
+ :void (bone-idx int) (skin-scale vector-3))
+
+(defgmethod
+ (skeleton-3d+get-bone-skin-scale :class 'skeleton-3d :bind
+  "get_bone_skin_scale" :hash 711720468)
+ vector-3 (bone-idx int))
+
+(defgmethod
  (skeleton-3d+reset-bone-pose :class 'skeleton-3d :bind "reset_bone_pose" :hash
-  1286410249)
- :void (bone-idx int))
+  4023243586)
+ :void (bone-idx int) (reset-bone-skin-scale bool))
 
 (defgmethod
  (skeleton-3d+reset-bone-poses :class 'skeleton-3d :bind "reset_bone_poses"
-  :hash 3218959716)
- :void)
+  :hash 107499316)
+ :void (reset-bone-skin-scale bool))
 
 (defgmethod
  (skeleton-3d+is-bone-enabled :class 'skeleton-3d :bind "is_bone_enabled" :hash

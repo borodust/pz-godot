@@ -2,6 +2,11 @@
 
 
 (defgmethod
+ (movie-writer+add-writer :class 'movie-writer :bind "add_writer" :hash
+  4023702871 :static common-lisp:t)
+ :void (writer movie-writer))
+
+(defgmethod
  (movie-writer+%get-audio-mix-rate :class 'movie-writer :bind
   "_get_audio_mix_rate" :hash 3905245786 :virtual common-lisp:t)
  int)
@@ -29,14 +34,9 @@
 (defgmethod
  (movie-writer+%write-frame :class 'movie-writer :bind "_write_frame" :hash
   2784607037 :virtual common-lisp:t)
- error (frame-image image) (audio-frame-block (:pointer :void)))
+ error (frame-image image) (audio-frame-block (:pointer :int32)))
 
 (defgmethod
  (movie-writer+%write-end :class 'movie-writer :bind "_write_end" :hash
   3218959716 :virtual common-lisp:t)
  :void)
-
-(defgmethod
- (movie-writer+add-writer :class 'movie-writer :bind "add_writer" :hash
-  4023702871 :static common-lisp:t)
- :void (writer movie-writer))

@@ -170,6 +170,32 @@
   :hash 1139954409)
  packed-string-array)
 
+(defgmethod (theme+set-sound :class 'theme :bind "set_sound" :hash 2577918927)
+ :void (name string-name) (theme-type string-name) (sound audio-stream))
+
+(defgmethod (theme+get-sound :class 'theme :bind "get_sound" :hash 1175136407)
+ audio-stream (name string-name) (theme-type string-name))
+
+(defgmethod (theme+has-sound :class 'theme :bind "has_sound" :hash 471820014)
+ bool (name string-name) (theme-type string-name))
+
+(defgmethod
+ (theme+rename-sound :class 'theme :bind "rename_sound" :hash 642128662) :void
+ (old-name string-name) (name string-name) (theme-type string-name))
+
+(defgmethod
+ (theme+clear-sound :class 'theme :bind "clear_sound" :hash 3740211285) :void
+ (name string-name) (theme-type string-name))
+
+(defgmethod
+ (theme+get-sound-list :class 'theme :bind "get_sound_list" :hash 4291131558)
+ packed-string-array (theme-type string))
+
+(defgmethod
+ (theme+get-sound-type-list :class 'theme :bind "get_sound_type_list" :hash
+  1139954409)
+ packed-string-array)
+
 (defgmethod
  (theme+set-default-base-scale :class 'theme :bind "set_default_base_scale"
   :hash 373806689)

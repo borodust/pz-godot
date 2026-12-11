@@ -2,16 +2,6 @@
 
 
 (defgmethod
- (astar-grid-2d+%estimate-cost :class 'astar-grid-2d :bind "_estimate_cost"
-  :hash 2153177966 :virtual common-lisp:t)
- float (from-id vector-2i) (end-id vector-2i))
-
-(defgmethod
- (astar-grid-2d+%compute-cost :class 'astar-grid-2d :bind "_compute_cost" :hash
-  2153177966 :virtual common-lisp:t)
- float (from-id vector-2i) (to-id vector-2i))
-
-(defgmethod
  (astar-grid-2d+set-region :class 'astar-grid-2d :bind "set_region" :hash
   1763793166)
  :void (region rect-2i))
@@ -173,3 +163,13 @@
  (astar-grid-2d+get-id-path :class 'astar-grid-2d :bind "get_id_path" :hash
   1918132273)
  array (from-id vector-2i) (to-id vector-2i) (allow-partial-path bool))
+
+(defgmethod
+ (astar-grid-2d+%estimate-cost :class 'astar-grid-2d :bind "_estimate_cost"
+  :hash 2153177966 :virtual common-lisp:t)
+ float (from-id vector-2i) (end-id vector-2i))
+
+(defgmethod
+ (astar-grid-2d+%compute-cost :class 'astar-grid-2d :bind "_compute_cost" :hash
+  2153177966 :virtual common-lisp:t)
+ float (from-id vector-2i) (to-id vector-2i))

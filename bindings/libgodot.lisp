@@ -1,7 +1,8 @@
 (cl:defpackage :%libgodot
   (:use)
   (:export #:create-godot-instance
-           #:destroy-godot-instance))
+           #:destroy-godot-instance
+           #:godot-exit-code))
 (cl:in-package :%libgodot)
 
 
@@ -32,5 +33,17 @@
  *
  * Destroys an existing Godot instance.
  *
- * @param p_godot_instance The reference to the GodotInstance object to destroy."
+ * @param p_godot_instance The reference to the GodotInstance object to destroy.
+"
   (godot-instance %gdext:object-ptr))
+
+
+(cffi:defcfun ("libgodot_exit_code" godot-exit-code)
+    :int
+"
+ * @name libgodot_exit_code
+ *
+ * Gets the exit code the engine would end its own process with.
+ *
+ * @return The exit code.
+")
